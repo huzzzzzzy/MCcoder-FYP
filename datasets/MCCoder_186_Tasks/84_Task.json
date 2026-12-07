@@ -1,0 +1,5 @@
+{
+    "TaskId": 84,
+    "Instruction": "Write C++ code to record and execute an API buffer: if IO input bit 3.5 equals 0, move Axis 8 by +200; otherwise move it by -140. Use a trapezoidal profile. Wait until the selected relative move has physically completed before halting and freeing the API buffer. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "guidance_version": "task49-trigger-sequence-explicit-v3",
+  "language": "en",
+  "task_ids": [
+    49
+  ],
+  "task_count": 1,
+  "status": "prepared_not_injected_or_executed",
+  "tasks": [
+    {
+      "task_id": 49,
+      "prompt_file": "experiment/M2/prompts/task49_trigger_sequence_v3/tasks/task49_resume_en.txt",
+      "prompt_sha256": "b78d2f39e50aeba5c9a066fd93208dd10924a84d561b84cb921ac6c1eb459bd1",
+      "language": "en",
+      "source_directory": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task49",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task49/Program.cpp": "6f09ae25c3e0bc05dafe33a188f5e0da4148aed7ea9dbc132fcb0d8728a04946",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task49/execution_report.json": "4d0af68adda9b1a792e2aaead9ac5aca157ce2cceb4b0f0c447b2dc3c0d1858c",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task49/execution_events.jsonl": "7c123efe4a92dace513c71587852319c13fc96f6f5a1efaa81b6492f46da7543",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task49/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task49--/m2-task49-c82c48f4b8c44d608d9c4f0fc843bba7/session.jsonl": "6f115a5c20577c7d0a58e8700f012ec219c6e66c7601ab23cc2462b6ee36fb5c",
+        "datasets/unified/49_Task.json": "236465d310583e1f2ea33003fa22cb621a188a909c56dd80855c47c0e6042c93"
+      },
+      "source_stop_state": {
+        "prior_cumulative_main_steps": 60,
+        "prior_cumulative_submissions": 6,
+        "execution_ok": true,
+        "known_task_behavior_issue": true
+      },
+      "provenance": "Explicit scheduling skeleton derived from the task reference control flow and local API documentation, adapted to the TriggerEvents overload already compiled in the previous Agent candidate. No reference log or strict score injected.",
+      "previous_guidance": "experiment/M2/prompts/failed4_guidance_v2/tasks/task49_resume_en.txt"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+第75题：恢复被禁用的Normal E-CAM主体，修表配置和启动接口
+
+原会话24步、1次失败提交。那次编译报告AdvSync::ECAMData不存在；此后你又加入ProbeEcamParameterType及StartECAM(0,nullptr)，并用#if 0禁用了实际E-CAM实现，但没有再次提交。先删除新加探针和临时禁用段，恢复完整编译单元；旧编译输出不能代表当前未提交代码的状态。
+
+保留RunTrapezoidalMove和既有任务参数：master Axis2、slave Axis1，先把Axis2移到-100，启用Normal E-CAM后再移到300，速度1000，加减速度10000，梯形起止速度0。表的七组坐标必须原样保留：(-100,100)、(-50,150)、(0,100)、(50,50)、(100,100)、(150,50)、(250,150)。使用MasterCommandPos且不使用clutch，不能用主线程采样插值或普通从轴定位替代E-CAM。
+
+现有资料中的ECAMData配置方式已经被当前编译反馈否定，应集中核对“表的创建/写入、主从轴及选项配置、表与启动接口的关联”这一条链路，不要继续轮流猜ECAMData/ECAMDataEx的命名空间。若启动形参是表ID或整数数组，先弄清元素意义及上游配置接口；不能把旧结构指针强转成整数数组。本次未确认可直接替换的表配置签名，资料不足时如实标出具体缺口。
+
+保留master完成后StopECAM、再检查slave状态和资源清理；WaitForSlaveToSettle当前只打印错误继续，应把必要等待失败作为任务失败处理。争取新增第8步前以恢复后的完整任务提交，避免再次提交纯探针或禁用任务的程序。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md

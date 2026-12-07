@@ -1,0 +1,5 @@
+{
+    "TaskId": 103,
+    "Instruction": "Write C++ code that moves Axis 3 and 4 to position 36 and 45 at the same time with a speed of 900, then moves 6 to 108 with the same speed. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

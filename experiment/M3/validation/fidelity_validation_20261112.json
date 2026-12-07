@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-11-12T02:27:49.505110+08:00",
+  "method_version": "m3-reasoningbank-wmx3-v3-fidelity-20261112",
+  "status": "offline_checks_passed",
+  "tests": {
+    "m3_core_matts_fidelity": 55,
+    "model_adapter_llm_api_common_base_unified_entry": 108,
+    "training_import": 16,
+    "total_passed": 179,
+    "notes": "Grouped runs. Three training-import fixtures were pinned to their recorded deepseek-v4-flash source instead of the changed default model. Local loopback tests run with sandbox permission and fake credentials."
+  },
+  "offline_validation_model_calls": 0,
+  "offline_validation_embedding_calls": 0,
+  "offline_validation_real_device_calls": 0,
+  "old_pilot_replay": [
+    {
+      "task_id": 1,
+      "evidence_bytes": 87842,
+      "full_final_code": true,
+      "assistant_messages": 14,
+      "assistant_messages_truncated": 0,
+      "actions_truncated": 0,
+      "tool_results_truncated": 7,
+      "tool_result_excerpt_chars": 2000,
+      "old_pilot_program_memory_and_requests_unchanged": true
+    },
+    {
+      "task_id": 9,
+      "evidence_bytes": 89540,
+      "full_final_code": true,
+      "assistant_messages": 10,
+      "assistant_messages_truncated": 0,
+      "actions_truncated": 0,
+      "tool_results_truncated": 9,
+      "tool_result_excerpt_chars": 1000,
+      "old_pilot_program_memory_and_requests_unchanged": true
+    },
+    {
+      "task_id": 101,
+      "evidence_bytes": 86135,
+      "full_final_code": true,
+      "assistant_messages": 12,
+      "assistant_messages_truncated": 0,
+      "actions_truncated": 0,
+      "tool_results_truncated": 11,
+      "tool_result_excerpt_chars": 1000,
+      "old_pilot_program_memory_and_requests_unchanged": true
+    }
+  ],
+  "protected_M1_M2_files_verified": 255,
+  "source_hashes": {
+    "experiment/M3/implementation/mccoder/src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiment/M3/implementation/mccoder/src/app_MCCoder_M3_eval.py": "a6df7746d34853540badb329bbee70fa0ae9935c6dd2746f5ad3834dddf07569",
+    "experiment/M3/implementation/mccoder/src/learn_m2_trajectories.py": "45f7e4303e74120f3482c22687fe2136dfb3b07b93c4e7ffcfea62ab180fe6e9",
+    "experiment/M3/implementation/mccoder/src/learning.py": "48232326b8a6d88ce9add401d8e09e0c65d05fa38be61b11128cc9a3089a39fa",
+    "experiment/M3/implementation/mccoder/src/m3_experiment.py": "09193431c8e65aaf336b1951981cf8aaa595b25615d4ed9e57f241dd52fbf9b5",
+    "experiment/M3/implementation/mccoder/src/matts.py": "4e8938f1ceb88d55d44ec57ec422c7f4e2e3c10c561d1a745ad107b1f6e91d0d",
+    "experiment/M3/implementation/mccoder/src/memory.py": "2296898461f10c7cd6dbf99f2da5a3bedf9a334eba83850958fee4e40259020c",
+    "experiment/M3/implementation/mccoder/src/prompting.py": "78440ece4ab309ff2c1bdd2e5b0d7f6fb49fe84e7cf64c8423e661567bd09e7f"
+  },
+  "authorized_live_rerun": "run_results/M3/pilot3_proxy_flash41_v3_20261112_recovered",
+  "live_rerun_result": "See recovery_summary.json. Task 1 and task 9 execution reused from the initial v3 run; task 9 self-judgment was retried after length cutoff. A task101 branch with the wrong initial snapshot is quarantined and excluded; its reported cost is retained.",
+  "learning_max_tokens": 16384,
+  "config_sha256": "b4ae2dfbe161aab00068deafe168949661d672ca67dec12d577cd36569c6d7ec",
+  "post_budget_fix_targeted_checks_passed": 3,
+  "live_validation": {
+    "status": "complete_with_documented_recovery",
+    "logical_order": [
+      1,
+      9,
+      101
+    ],
+    "strict_passes": 3,
+    "independent_review_passes": 3,
+    "final_memory_items": 9,
+    "valid_device_submissions": 3,
+    "snapshot_continuity_verified": true,
+    "raw_v2_pilot_unchanged": true,
+    "M1_M2_protected_hashes_unchanged": 255,
+    "summary": "run_results/M3/pilot3_proxy_flash41_v3_20261112_recovered/comparison_with_v2.json"
+  }
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 143,
+    "Instruction": "Write C++ code to execute an absolute triggered position command. Start an absolute position command for Axis 10 to move to position -1000 with a velocity of 600, when the remaining distance is 500, trigger Axis 10 to move to -300 with a velocity of 1000; Before starting Axis 10, set and enable an event that triggers to start the movement of Axis 2 to -200 when Axis 10 moves to the position of 100; Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for the event-triggered Axis 2 move.",
+    "Difficulty": 3
+}

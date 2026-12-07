@@ -1,0 +1,11 @@
+Task 231: Keep the forward/reverse geometry generator; check Profile type ownership first
+
+You have implemented BuildForwardPath, BuildReversePath, and CircularIntermediateTarget and combined 18 forward and 18 reverse segments in one command. Keep this data-driven generator: it already exchanges start/end points, preserves centers and normals, and reverses arcDirection.
+
+Check MakePathProfile first. Its return type, local variable, and subsequent constants use AdvMotion::Profile, while the interface directory declares Profile under wmx3Api, and PathIntpl3DCommand.profile contains that Profile type. Use the documented Profile/wmx3Api::Profile consistently. Do not keep searching for a nonexistent AdvMotion/Profile page. Actual compilation in the current SDK will establish compatibility.
+
+The coordinate order is Axis6,7,4; resultant velocity is 260, acceleration/deceleration 2000, and starting/ending velocities 0. Forward normals in the three planes are +Z,+Y,-X. The current 45-degree point uses the start radius and normal cross radius; reverse traversal uses a negative sweep. Do not also flip the normal, which could reverse the direction twice.
+
+Check that FillPathIntpl3DCommand still fills 36 segments, with enableConstProfile=1 and automatic smoothing disabled. Do not omit the 18 reverse segments merely because the forward path returns to the origin. This task requires rest at the beginning and end of the complete path; do not add a requirement to stop after forward segment 18. Keep the existing geometry checks and fix the interface type first rather than deleting checks to let the program continue.
+
+Retain one bounded completion wait and at least 50ms final observation, then submit after resolving the type. Targeted documents: wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md and AdvMotion/PathIntpl3DCommand.md.

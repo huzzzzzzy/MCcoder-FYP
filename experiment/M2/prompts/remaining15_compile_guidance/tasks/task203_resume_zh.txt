@@ -1,0 +1,17 @@
+第203题：修IO声明，纠正用事件消失代替动作证据的等待方式
+
+原会话24步、1次失败提交。WriteTaskOutput、WaitForTaskOutput等函数和RunTask仍使用Io，事件输入使用IoEventInput，产生了大量连带未声明错误。集中核对并统一为当前可用的IO、IOEventInput及嵌套枚举，已有训练编译经验支持大写；不要逐条重写本已存在的辅助函数。
+
+本题固定Output0.3、事件ID5、Axis12相对-200、速度650、加减速度6000、梯形起止0。保持高电平至少40ms，在高电平期间创建并启用事件，随后同地址置低至少40ms；保留读回确认、日志地址登记和末态至少50ms。
+
+当前EventOption.singleShot=1会让事件触发后自动删除，而后面的while(TaskEventExists)以“事件消失”推断动作发生，再尝试显式RemoveEvent。题面要求运动完成后移除事件，建议改为singleShot=false、disableAfterActivate=true，保留事件到动作完成后显式删除；随后同时修改等待分支，不能只改这两个选项却仍等待事件自动消失。
+
+触发完成应依据已禁用的事件状态、轴离开起点/运行状态及最终起点-200等真实证据确认，不能把任意GetEventOption失败当作已触发。识别明确的不存在返回与其他查询错误，保留真实错误。共用30s完成期限，避免每次轮询或新阶段重新获得完整30s。
+
+保留RemoveTaskEventNoThrow异常清理及正常路径检查，争取新增第5步前提交。此题除了改类型，还要把一次触发的生命周期和等待条件一起收好。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetEventOption.md

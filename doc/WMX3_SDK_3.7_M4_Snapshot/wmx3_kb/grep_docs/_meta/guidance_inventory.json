@@ -1,0 +1,177 @@
+[
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "687a6e6d98e4850396e631184e279a8bd6f5272434800469ffd7a0b11b5e4948",
+    "task_id": 111
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "9c4138caa2f0783b62c03b0bd82394507f7c387e48a38891e416bf5f9888504b",
+    "task_id": 112
+  },
+  {
+    "classification": "task_specific_or_requires_further_evidence",
+    "guidance_sha256": "82037946a55147d1465e146af119fbaa348f5eb0d753ec9b1c1fd580fd2b2140",
+    "task_id": 132
+  },
+  {
+    "classification": "task_specific_or_requires_further_evidence",
+    "guidance_sha256": "c185c716430aef0784a67cdf413c0ea1b9485602a76f573a00db7ca714b1ec89",
+    "task_id": 140
+  },
+  {
+    "classification": "task_specific_or_requires_further_evidence",
+    "guidance_sha256": "f1a76981b0f2c963a94019228510a3c19c23b7d6e3a51b42f9513fcf93cdf688",
+    "task_id": 141
+  },
+  {
+    "classification": "task_specific_or_requires_further_evidence",
+    "guidance_sha256": "c3d8878ef6e65f87a3cae133730a6e3700a349625a9f8b0bd291fe70ff4f0ca1",
+    "task_id": 143
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "58e94f80318c072f2bd00d679ff24db078b34b21a404c18650df4c775ee51218",
+    "task_id": 19
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "744760db4280925f5e3c1c17f262c93cd082cba447150f97160b713cca7c8d36",
+    "task_id": 199
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "7f83d2ea60d1aef777e858e20a47f8b8c4e7b42e4fee5d68fd74f7833e26c3e8",
+    "task_id": 200
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "00be95911018a150b106dfbf5a83f0b793c6a93f48a791eca12f1277e751ae30",
+    "task_id": 201
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "30124e2eea29d7e08b08af9125d7bd36e2ef66f6a72ae32fbf24b7781d125b04",
+    "task_id": 202
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "23cfd0be361a508375cffa6366c4945bf57734aab8ff01b2f22cf4d219851ec7",
+    "task_id": 203
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "bc4788666200d20da4b052af261e5d1826a444050d951d4cb6b51f5c86f16fbd",
+    "task_id": 204
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "c95914ec670259b98f5c680ebcb43ca25e921601b32791404b67f9e046bfa01e",
+    "task_id": 229
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "d465d5b6a5c47ed734744ca5b3dfad0b6f5ffa6fac639e39eb61e9f67c0c8857",
+    "task_id": 230
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "267f23511342b39c46d97f910fb8e0b7323ae5b818523d92d51f9713c4f2b585",
+    "task_id": 231
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "bc3138b58ccfd2b35e39bb8699cc9b5e2e108827fa77045e6d3223d1cb32e968",
+    "task_id": 232
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "140634f754ea08ff9753c389d2b0d104bf719e915154113ba7888d8f5977ba31",
+    "task_id": 283
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "b70f21f977b7934c61dfc8efc284618e7d6bd7c4550d82c4f71490a824a68fed",
+    "task_id": 284
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "5adc460d793e7d597c70049f02a3808f3de10acb5c411b3ddb24e8e5675eaf70",
+    "task_id": 285
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "d38b9cf54e6c358c9183f91e7759b2369ad60ed2ffe2167f72681c4f0f68cdf1",
+    "task_id": 286
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "0a301503196cb8642ce676cd0de7fc3eb7e720ce1df3280ed0f8141f8136e823",
+    "task_id": 287
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "14d865c741b6a142bb7ee6196d84d8e5ec4dafd060fab3b4d9dc587218d2d808",
+    "task_id": 288
+  },
+  {
+    "classification": "task_specific_or_requires_further_evidence",
+    "guidance_sha256": "01e2f353f0479f2804f40b4537e1776033f99e25394660006354dd511f6791c7",
+    "task_id": 32
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "9310d587dd1864e1211cc065a9214665d07b0b1d88c457623421126172a7a6b3",
+    "task_id": 38
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "a9f60a57131feb0d24ace646959763e1d07f3841f3fb9d22cc898ef363505f02",
+    "task_id": 40
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "0787345c64c33c4445b4ea481a3586752a1492db22ff9fffdfe95e6f1b3e306b",
+    "task_id": 44
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "b78d2f39e50aeba5c9a066fd93208dd10924a84d561b84cb921ac6c1eb459bd1",
+    "task_id": 49
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "f0f9ae815666591654906b9c295b60860bd6baae609176ea6e09057388849d1f",
+    "task_id": 64
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "51427644e34046ef291d85b32c82e6420d5f9950d3ccc8892ae63a28774f3c3d",
+    "task_id": 68
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "15b0ccb8682af12ddb31e2db1a6c9acce2f5931ac4a0e3a4b1e70acc0cd68621",
+    "task_id": 75
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "da689e2c9182d5c8593eb4a28488880e8fb7e2ce1711896d3395b5d75a2e51a0",
+    "task_id": 77
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "1339090e2831ef05bf698333f034f97583a8212a76d244a0a61ad61a083a5e9c",
+    "task_id": 78
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "641cb7bd2e48556f0549045681db0d49c9987a9b9dad36632daeea633f11940a",
+    "task_id": 80
+  },
+  {
+    "classification": "general_facts_extracted",
+    "guidance_sha256": "a901b77bc6bb4fe8de0f27dd19fe61c6f456ce9c72f9396110e2e844e0295522",
+    "task_id": 89
+  }
+]

@@ -1,0 +1,5 @@
+{
+    "TaskId": 20,
+    "Instruction": "Write C++ code to read IO input bit 0.3. If it is 1, set IO output bit 0.3 to 0, otherwise, set it to 1.",
+    "Difficulty": 1
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 11,
+    "Instruction": "Write C++ code to jog Axis 11 for 1.1 seconds with a velocity of 100 and an acceleration of 1000, then stop with a deceleration of 3000. Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

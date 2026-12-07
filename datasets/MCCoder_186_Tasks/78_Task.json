@@ -1,0 +1,5 @@
+{
+    "TaskId": 78,
+    "Instruction": "Write C++ code to establish a Repeat type E-CAM motion for master Axis 7 and slave Axis 2. Move Axis 7 to -300 at a velocity of 1000. Set up an E-CAM table with the pairs (0, 25), (50, 75), (100, 50), and (150, 100), and start the E-CAM motion. Finally, move Axis 7 to 300. Use the master-axis command position as the E-CAM source and do not use a clutch. For the initial move, use equal acceleration and deceleration of 1000 axis units per second squared. For the final move, use equal acceleration and deceleration of 10000 axis units per second squared. Both moves use a Trapezoidal profile and start and end at zero velocity.",
+    "Difficulty": 1
+}

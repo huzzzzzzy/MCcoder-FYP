@@ -1,0 +1,11 @@
+第 202 题：先修诊断函数的 C++ 参数类型，再核对已有事件等待
+
+你已经把 Output3.2、事件4、Axis11相对-180 的整个流程写出来了，主线无需推倒。先处理一个明确的 C++ 类型问题：VerifyTriggerOutput 的第二个参数声明是 const char*，但调用处传了 "high while event " + std::to_string(ownedEventId) + " is armed"，表达式结果是 std::string。把这个诊断参数统一改成 const std::string& 是最直接的修法，原有字符串字面量调用也能继续使用；不要为了绕过报错删掉整个检查或事件逻辑。
+
+接着将当前 Io/IoEventInput 旧 SDK 类型与3.7环境的 IO/IOEventInput 核对，相关嵌套枚举按实际声明处理。现有 EventOption.singleShot=false、disableAfterActivate=true 的“触发一次、之后显式删除”方案与清理需求相容，可以保留。
+
+WriteTriggerOutput/VerifyTriggerOutput/事件输入/IOOutputs 都应继续使用3.2。Axis11 的命令仍是相对-180，StartSingleMov.target 的负号不能丢；速度600、加减速6000、起止0。只由事件4发起运动，主线程负责先保持高40ms、建事件并启用、再拉低。
+
+WaitForEventMotionStart 目前只等 opState 不是Idle。为避免一次轮询晚了就漏掉已经起动甚至完成的动作，可以同时使用起动前后的 posCmd 变化或有依据的事件状态，随后用 completionDeadline 的剩余时间等待结束。不要为每个阶段重新给30秒而把总期限不断延长。当前低电平补足40ms、末态50ms和 ownedEventId 的清理归属可以沿用。
+
+完成这些局部修正后首次提交，按真实编译反馈继续处理；不要把尚未编译的候选描述为已经跑通。

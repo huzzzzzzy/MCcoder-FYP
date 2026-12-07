@@ -1,0 +1,1148 @@
+{
+  "date": "2026-10-22",
+  "task_count": 19,
+  "all_used_24_steps": true,
+  "finish_reason_counts": {
+    "blocked": 19
+  },
+  "total_submit_calls": 0,
+  "all_programs_modified": false,
+  "empty_task_body_ids": [
+    112,
+    132,
+    140,
+    283,
+    284,
+    285,
+    288
+  ],
+  "last_step_mutation_ids": [
+    32,
+    80,
+    132,
+    201,
+    202,
+    233,
+    234,
+    287,
+    288
+  ],
+  "aggregate_tool_calls": {
+    "read": 320,
+    "grep": 275,
+    "vector_search": 34,
+    "edit": 53
+  },
+  "records": [
+    {
+      "task_id": 32,
+      "source_task_id": 32,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 15,
+        "grep": 13,
+        "vector_search": 2,
+        "edit": 3
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 4,
+          "call_id": "call_01_gzZxFHKEAPHaFuEWRpjj7549",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Profile.md'"
+        },
+        {
+          "step": 22,
+          "call_id": "call_00_iiPjHf3VqdU48M1vx1eO3764",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/AxisStatus.md'"
+        }
+      ],
+      "first_mutation_step": 21,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 16544,
+          "step": 22,
+          "name": "grep",
+          "call_id": "call_00_iiPjHf3VqdU48M1vx1eO3764",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/AxisStatus.md",
+          "query": "posCmd|actualPos"
+        },
+        {
+          "seq": 16601,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_00_ET_3xuOMrKqnHyarkDBqrzS7719",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "Data member: double actualPos|Data member: double posCmd"
+        },
+        {
+          "seq": 16756,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_Vpj9NVLh4qaS2tfkMU6a0104",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task32",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task32/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task32--/m2-task32-17ca8c0ddb58490cbfb46c84770942a8/session.jsonl",
+      "task_file": "datasets/unified/32_Task.json",
+      "instruction": "Write C++ code to start a counterclockwise circular interpolation motion command for Axis 2 and 3, with a center position of (50, 0), an arc length of 180, and a velocity of 1000. Then start a counterclockwise circular interpolatio with a center position of (75, 0) and an arc length of 180. Then start a clockwise circular interpolatio with a center position of (25, 0) and an arc length of 180. Then start a clockwise circular interpolatio with a center position of (50, 0) and an arc length of 180. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Use the stated velocity of 1000 for all four circular segments."
+    },
+    {
+      "task_id": 64,
+      "source_task_id": 64,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 16,
+        "vector_search": 3,
+        "grep": 11,
+        "edit": 4
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 1,
+      "last_tool_errors": [
+        {
+          "step": 21,
+          "call_id": "call_00_kv3lLb41FC23SJEBPXL08952",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/Stop.md'"
+        }
+      ],
+      "first_mutation_step": 13,
+      "last_mutation_step": 15,
+      "last_tools": [
+        {
+          "seq": 17528,
+          "step": 22,
+          "name": "grep",
+          "call_id": "call_00_ET_qosWbc0dcG8thirnswkz0142",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "Motion::Stop"
+        },
+        {
+          "seq": 17566,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_ET_Qb08HANRZIh1rQtUmXaH4396",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/Motion/Stop.md",
+          "query": null
+        },
+        {
+          "seq": 18137,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_00_x7igCE2m39LExLob7EDi8076",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "maxPathInterpolateAppendPoints"
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task64",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task64/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task64--/m2-task64-648e8b6db0934090878719024e2de4b8/session.jsonl",
+      "task_file": "datasets/unified/64_Task.json",
+      "instruction": "Write C++ code to execute a 3D path interpolation for Axis 4, 5, and 2 with a velocity of 300. Perform the following interpolations: Linear to (90, 0, 0), Circular to (100, 10, 0) with center (97.071, 2.929, 0), Linear to (100, 90, 0), Circular to (90, 100, 0) with center (97.071, 97.071, 0), Linear to (10, 100, 0), Circular to (0, 90, 0) with center (2.929, 97.071, 0), Linear to (0, 0, 0), Linear to (90, 0, 0), Circular to (100, 0, -10) with center (97.071, 0, -2.929), Linear to (100, 0, -90), Circular to (90, 0, -100) with center (97.071, 0, -97.071), Linear to (10, 0, -100), Circular to (0, 0, -90) with center (2.929, 0, -97.071), Linear to (0, 0, 0), Linear to (0, 90, 0), Circular to (0, 100, -10) with center (0, 97.071, -2.929), Linear to (0, 100, -90), Circular to (0, 90, -100) with center (0, 97.071, -97.071), Linear to (0, 10, -100), Circular to (0, 0, -90) with center (0, 2.929, -97.071), Linear to (0, 0, 0). Then, reverse the entire sequence from step 21 back to step 1. Use a Trapezoidal motion profile. The acceleration and deceleration are both 2000 axis units per second squared. Start the motion from rest and finish at zero velocity."
+    },
+    {
+      "task_id": 68,
+      "source_task_id": 68,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "grep": 11,
+        "read": 16,
+        "vector_search": 1,
+        "edit": 4
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 3,
+          "call_id": "call_01_NfsrL2eWRXvNI5aHi2TT7245",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/Profile.md'"
+        },
+        {
+          "step": 21,
+          "call_id": "call_00_JChjverc74AxBZDjWIRP8941",
+          "message": "Error: Grep may search documentation or Program.cpp, not ProgramTemplate.cpp"
+        }
+      ],
+      "first_mutation_step": 16,
+      "last_mutation_step": 20,
+      "last_tools": [
+        {
+          "seq": 14137,
+          "step": 22,
+          "name": "grep",
+          "call_id": "call_00_ET_cWcbcqYmVH4sBNGrNvti2184",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "SetSingleTurn"
+        },
+        {
+          "seq": 14196,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_VTHKm7NE1UftVGftMcds0565",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 14354,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_00_ifQqCAYizGX09hOiS68I4799",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task68",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task68/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task68--/m2-task68-c8430175a7e2484d8141042377cc4691/session.jsonl",
+      "task_file": "datasets/unified/68_Task.json",
+      "instruction": "Write C++ code to execute a path interpolation with rotation for Axis 8 and Axis 9, using Axis 0 as the rotational axis and Axis 1 as the Z axis. The center of rotation is (30, 30) and the velocity is 1000. The five absolute segments are: linear to (50, 50) with a Z coordinate of 25; counterclockwise circular to (100, 100) around center (20, 20) with a Z coordinate of 50; linear to (150, 150) with a Z coordinate of 75; counterclockwise circular to (200, 200) around center (40, 40) with a Z coordinate of 100; and linear to (300, 300) with a Z coordinate of 125. On the WMX3 evaluation configuration, one encoder pulse equals one Axis 0 user-angle unit, so configure the 360-degree single-turn range with an encoder count of 360. For every path segment, use a Trapezoidal profile with velocity 1000 axis units per second and equal acceleration and deceleration of 2000 axis units per second squared. Use a Trapezoidal angle-correction profile with velocity 1000 and equal acceleration and deceleration of 1800. Both profiles start and end at zero velocity."
+    },
+    {
+      "task_id": 80,
+      "source_task_id": 80,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 23,
+        "vector_search": 2,
+        "grep": 10,
+        "edit": 4
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 5,
+          "call_id": "call_00_N4QDUHQjMu42sGvLpOzw8266",
+          "message": "Error: Grep may search documentation or Program.cpp, not ProgramTemplate.cpp"
+        },
+        {
+          "step": 9,
+          "call_id": "call_00_ET_euNjSAYfsCfPUubOqgCF6638",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBufferCondition/RemainingTime.md'"
+        }
+      ],
+      "first_mutation_step": 22,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 7577,
+          "step": 22,
+          "name": "edit",
+          "call_id": "call_01_d2T1wJ93exha55a7t0XD0092",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 8366,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_ET_nAlbVe1jy5iQWZtCiGtq3647",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 9388,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_ET_R3XeC7563rbKN2wEQBvo6996",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task80",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task80/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task80--/m2-task80-0a87b1076f8740bdbb5fd8b25f938b83/session.jsonl",
+      "task_file": "datasets/unified/80_Task.json",
+      "instruction": "Write C++ code to record and execute an API buffer with the following sequence: First, move Axis 3 to a target position of 111 at a speed of 1000. When the remaining time is 8 ms, move to the target position of 222 at a speed of 2000. Finally, when the remaining time is 9 ms, move to the target position of 333 at a speed of 3000. Use Trapezoidal profiles. For the three buffered moves, use acceleration and deceleration values of 1000, 10000, and 10000 axis units per second squared, respectively. Use starting velocities of 0, 1000, and 2000 and ending velocities of 1000, 2000, and 0, respectively, so adjacent moves remain velocity-continuous."
+    },
+    {
+      "task_id": 112,
+      "source_task_id": 112,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 13,
+        "vector_search": 3,
+        "grep": 17
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 4,
+      "last_tool_errors": [
+        {
+          "step": 14,
+          "call_id": "call_00_G7VIxgvpn8USG71IqMJK5831",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile.md'"
+        },
+        {
+          "step": 22,
+          "call_id": "call_00_jhzGUOwdXMMbE6z3t9dq6912",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/IoEventInput.md'"
+        },
+        {
+          "step": 24,
+          "call_id": "call_00_VJJHcNzSgRK4j9vF16Aa6961",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/Motion'"
+        }
+      ],
+      "first_mutation_step": null,
+      "last_mutation_step": null,
+      "last_tools": [
+        {
+          "seq": 11748,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_00_ET_6MImx8L57Qd4Uka5iGnG5481",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/EventControl/Event",
+          "query": "IOBit"
+        },
+        {
+          "seq": 11998,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_00_VJJHcNzSgRK4j9vF16Aa6961",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/Motion/LinearIntplCommand.md",
+          "query": "axisCount|axis\\[|target\\[|profile|Data member"
+        },
+        {
+          "seq": 12000,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_01_bgH6iL28PVHWZrxXHftQ9619",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer",
+          "query": "WMX3APIFUNC Wait"
+        }
+      ],
+      "program_modified_from_template": false,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task112",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task112/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task112--/m2-task112-3fbef4b357584fa794120a92de9a4489/session.jsonl",
+      "task_file": "datasets/unified/112_Task.json",
+      "instruction": "1. Write C++ code to Record and execute an API buffer: move Axis 2 to position 150; 2. set an event that triggers a relative position command for Axis 2 with a distance of 260 and a velocity of 1100 when IO Output 1.2 equals 1. The event ID is 5. 3. execute linear interpolation of Axis 1 and Axis 3 to (80, 110) at a velocity of 1500; 4. set IO output bit 1.2 to 1, wait 0.2 seconds,then set it to 0. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use a velocity of 1000 axis units per second for the initial buffered Axis 2 move."
+    },
+    {
+      "task_id": 132,
+      "source_task_id": 132,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 17,
+        "grep": 18,
+        "vector_search": 1,
+        "edit": 2
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 13,
+          "call_id": "call_01_rtRIsns25aK2V6ReECsw5163",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile.md'"
+        },
+        {
+          "step": 16,
+          "call_id": "call_00_PtvmtdLI93OF74pbbpYz3531",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/MotionProfile'"
+        }
+      ],
+      "first_mutation_step": 24,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 7510,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_00_EslIsTSbQ74FR7IAlFz55653",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/EventControl",
+          "query": "EventControl \\(|EventControl\\(|SetEvent \\(|EnableEvent \\(|RemoveEvent \\("
+        },
+        {
+          "seq": 8809,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_YcEfS5bfV9VUYznnC9Tm4704",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 8811,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_01_QWzGfeVfWz3YqsOdw7vn2267",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task132",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task132/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task132--/m2-task132-73d299bbe18d4af2b1c67e706fe5a611/session.jsonl",
+      "task_file": "datasets/unified/132_Task.json",
+      "instruction": "Write C++ code to set and enable the input event to monitor if the RemainingTime of Axis 2's movement is 1000ms，then move Axis 1 to the position 500 at a speed of 1000. Start the Axis 2 move to 2000 only after the event is enabled. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for the Axis 2 source move."
+    },
+    {
+      "task_id": 140,
+      "source_task_id": 140,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 19,
+        "grep": 14
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 1,
+      "last_tool_errors": [
+        {
+          "step": 17,
+          "call_id": "call_00_ET_1r0TQpVLaxSPnHasGhTl5906",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Profile.md'"
+        }
+      ],
+      "first_mutation_step": null,
+      "last_mutation_step": null,
+      "last_tools": [
+        {
+          "seq": 4732,
+          "step": 22,
+          "name": "read",
+          "call_id": "call_00_f167ASOJijUr2RKn6uHN5081",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+          "query": null
+        },
+        {
+          "seq": 4809,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_VRVGM2p6Wnpor2s54ARr3665",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 5916,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_00_Gpv7eiwIC4aWP0TCHN1U9719",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+          "query": "Data member"
+        }
+      ],
+      "program_modified_from_template": false,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task140",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task140/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task140--/m2-task140-9e6ad96bb4f540cf8f323ea5a4cd24bc/session.jsonl",
+      "task_file": "datasets/unified/140_Task.json",
+      "instruction": "Write C++ code to set the input event to monitor if the DistanceToTarget of Axis 3's movement is 500，then move Axis 1 to the position -200 at a speed of 1000. Move Axis 3 to 1200; Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Interpret the event condition as Axis 3 being no more than 500 path units from its target while the axis is moving. Disable triggering while Axis 3 is idle, and enable the event before starting Axis 3."
+    },
+    {
+      "task_id": 199,
+      "source_task_id": 199,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 17,
+        "vector_search": 2,
+        "grep": 13,
+        "edit": 5
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 2,
+          "call_id": "call_01_nBSXoULJhPnaUDzh5O1o8588",
+          "message": "Error: Grep may search documentation or Program.cpp, not ProgramTemplate.cpp"
+        },
+        {
+          "step": 7,
+          "call_id": "call_01_wlvjIcso3Gd28dww43VD0493",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/Motion'"
+        }
+      ],
+      "first_mutation_step": 15,
+      "last_mutation_step": 23,
+      "last_tools": [
+        {
+          "seq": 13377,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_ET_QOZRIzX3S2KZB6j1m77r2795",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 13570,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_00_NvN3VwOh531MvDsOZdUA5915",
+          "file_path": "Program.cpp",
+          "query": "CheckCoreMotion|CheckWmx3|CheckLog"
+        },
+        {
+          "seq": 13572,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_01_fTYcOPP07Kgu3lgm91jU8726",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "Io::ErrorToString|EventControl::ErrorToString"
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task199",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task199/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task199--/m2-task199-c3967dcfb58241408c770f8369797287/session.jsonl",
+      "task_file": "datasets/unified/199_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Drive IO Output 0.7 high and hold it high for 40 ms. While it is high, create and arm a one-shot event with ID 1: when this output becomes low, start a relative position command for Axis 8 by distance 120. Use a Trapezoidal profile with velocity 450, acceleration 6000, deceleration 6000, and zero starting and ending velocities. After arming, drive the same output low and keep it low for at least 40 ms. Wait for the event action and motion to complete, then remove the event. Record the same output address throughout. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 201,
+      "source_task_id": 10015,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 18,
+        "vector_search": 2,
+        "grep": 16,
+        "edit": 3
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 0,
+      "last_tool_errors": [],
+      "first_mutation_step": 23,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 11439,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_P0IGQhlT0VO37dScM8Qf1061",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 11441,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_01_ElOxq7pdhcxJq1m3iupz5118",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 13659,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_sA32GNfRyonyv7xO5Rbi1424",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task201",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task201/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-M1_similar_tasks_120_20261020-M2-deepseek-v4-flash-M2-task10015--/m2-task10015-45aa7a93f6bf443b922615e3c257e5ad/session.jsonl",
+      "task_file": "datasets/unified/201_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Drive IO Output 2.1 high and hold it high for 40 ms. While it is high, create and arm a one-shot event with ID 3: when this output becomes low, start a relative position command for Axis 10 by distance 160. Use a Trapezoidal profile with velocity 550, acceleration 6000, deceleration 6000, and zero starting and ending velocities. After arming, drive the same output low and keep it low for at least 40 ms. Wait for the event action and motion to complete, then remove the event. Record the same output address throughout. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 202,
+      "source_task_id": 202,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 16,
+        "vector_search": 3,
+        "grep": 12,
+        "edit": 5
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 0,
+      "last_tool_errors": [],
+      "first_mutation_step": 20,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 13445,
+          "step": 22,
+          "name": "edit",
+          "call_id": "call_00_ET_vy6VLjoZC56Owy8A08E96363",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 15481,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_ET_jNQVH5QUhqrG1Duqa72E3866",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 16674,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_PZblWhYz6vBudVo9qkm76604",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task202",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task202/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task202--/m2-task202-9cf679d736964e2f8878cfbe284e0276/session.jsonl",
+      "task_file": "datasets/unified/202_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Drive IO Output 3.2 high and hold it high for 40 ms. While it is high, create and arm a one-shot event with ID 4: when this output becomes low, start a relative position command for Axis 11 by distance -180. Use a Trapezoidal profile with velocity 600, acceleration 6000, deceleration 6000, and zero starting and ending velocities. After arming, drive the same output low and keep it low for at least 40 ms. Wait for the event action and motion to complete, then remove the event. Record the same output address throughout. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 231,
+      "source_task_id": 231,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 13,
+        "vector_search": 1,
+        "grep": 20,
+        "edit": 5
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 3,
+      "last_tool_errors": [
+        {
+          "step": 5,
+          "call_id": "call_00_WEASRTkmMHIiZyWg80du3529",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/Profile.md'"
+        },
+        {
+          "step": 10,
+          "call_id": "call_00_32z76zoU6iviW7f1HuVN7391",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus.md'"
+        },
+        {
+          "step": 23,
+          "call_id": "call_01_8vs3hJx3ryGjUMNiBi9D0679",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AxisSelection.md'"
+        }
+      ],
+      "first_mutation_step": 20,
+      "last_mutation_step": 22,
+      "last_tools": [
+        {
+          "seq": 19594,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_00_9m7bFoI5iE8Y8NocXisf2613",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "max3DPathInterpolateDimensions"
+        },
+        {
+          "seq": 19596,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_01_8vs3hJx3ryGjUMNiBi9D0679",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/AxisSelection.md",
+          "query": "Data member|axisCount"
+        },
+        {
+          "seq": 19645,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_00_ET_jGaqcMe90OYGJHZlK57I3708",
+          "file_path": "wmx3_kb/grep_docs/api",
+          "query": "axisCount"
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task231",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task231/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task231--/m2-task231-672319f144f64f0f8bdc7c246b48094b/session.jsonl",
+      "task_file": "datasets/unified/231_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Execute absolute 3D path interpolation on Axes 6, 7, 4 in that coordinate order, using a Trapezoidal profile with velocity 260, acceleration 2000, deceleration 2000, and zero starting and ending velocities with composite path velocity. The forward segments are: 1: line to (105, 0, 0); 2: positive 90-degree arc to (140, 35, 0), center (105, 35, 0), right-hand unit normal (0, 0, 1); 3: line to (140, 105, 0); 4: positive 90-degree arc to (105, 140, 0), center (105, 105, 0), right-hand unit normal (0, 0, 1); 5: line to (0, 140, 0); 6: line to (0, 0, 0); 7: line to (105, 0, 0); 8: positive 90-degree arc to (140, 0, -35), center (105, 0, -35), right-hand unit normal (0, 1, 0); 9: line to (140, 0, -105); 10: positive 90-degree arc to (105, 0, -140), center (105, 0, -105), right-hand unit normal (0, 1, 0); 11: line to (0, 0, -140); 12: line to (0, 0, 0); 13: line to (0, 105, 0); 14: positive 90-degree arc to (0, 140, -35), center (0, 105, -35), right-hand unit normal (-1, 0, 0); 15: line to (0, 140, -105); 16: positive 90-degree arc to (0, 105, -140), center (0, 105, -105), right-hand unit normal (-1, 0, 0); 17: line to (0, 0, -140); 18: line to (0, 0, 0). Complete all 18 forward segments, then retrace the complete geometric path in exactly reverse segment order: each reversed line returns to its prior start, and each reversed circular arc keeps its center and radius while reversing its angular direction. Complete all 18 reverse segments. Start and finish the complete path at rest; do not replace the reversed path with a direct line to the origin. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 233,
+      "source_task_id": 233,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 12,
+        "grep": 17,
+        "vector_search": 2,
+        "edit": 5
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 0,
+      "last_tool_errors": [],
+      "first_mutation_step": 20,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 18573,
+          "step": 22,
+          "name": "read",
+          "call_id": "call_00_oznkYjyddip9BjuQ7j8h8180",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 18606,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_ET_BIuzYG2DBrEIuc4bgw8z4590",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 19976,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_JFbTiF9UEyeMc10WMMD46058",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task233",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task233/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task233--/m2-task233-3f2f39da9f3249c1a4c4a26c5295e2b6/session.jsonl",
+      "task_file": "datasets/unified/233_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Execute absolute 3D path interpolation on Axes 8, 9, 6 in that coordinate order, using a Trapezoidal profile with velocity 300, acceleration 2000, deceleration 2000, and zero starting and ending velocities with composite path velocity. The forward segments are: 1: line to (135, 0, 0); 2: positive 90-degree arc to (180, 45, 0), center (135, 45, 0), right-hand unit normal (0, 0, 1); 3: line to (180, 135, 0); 4: positive 90-degree arc to (135, 180, 0), center (135, 135, 0), right-hand unit normal (0, 0, 1); 5: line to (0, 180, 0); 6: line to (0, 0, 0); 7: line to (135, 0, 0); 8: positive 90-degree arc to (180, 0, -45), center (135, 0, -45), right-hand unit normal (0, 1, 0); 9: line to (180, 0, -135); 10: positive 90-degree arc to (135, 0, -180), center (135, 0, -135), right-hand unit normal (0, 1, 0); 11: line to (0, 0, -180); 12: line to (0, 0, 0); 13: line to (0, 135, 0); 14: positive 90-degree arc to (0, 180, -45), center (0, 135, -45), right-hand unit normal (-1, 0, 0); 15: line to (0, 180, -135); 16: positive 90-degree arc to (0, 135, -180), center (0, 135, -135), right-hand unit normal (-1, 0, 0); 17: line to (0, 0, -180); 18: line to (0, 0, 0). Complete all 18 forward segments, then retrace the complete geometric path in exactly reverse segment order: each reversed line returns to its prior start, and each reversed circular arc keeps its center and radius while reversing its angular direction. Complete all 18 reverse segments. Start and finish the complete path at rest; do not replace the reversed path with a direct line to the origin. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 234,
+      "source_task_id": 234,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 14,
+        "grep": 13,
+        "vector_search": 1,
+        "edit": 4
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 5,
+          "call_id": "call_01_VuEXIs3DxS4nRBhgt6ia0055",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/Profile.md'"
+        },
+        {
+          "step": 14,
+          "call_id": "call_00_iCil20BRT6fvta4rLeVi1069",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/Motion'"
+        }
+      ],
+      "first_mutation_step": 21,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 14317,
+          "step": 22,
+          "name": "edit",
+          "call_id": "call_00_hbSs36FE8efzGm4avn751118",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 14622,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_ET_VQwVLrFnV14jPkyt9dzQ8378",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 14807,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_2nptc602FOBWCMhNQFGt6410",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task234",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task234/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task234--/m2-task234-c707eecf66be46058da4af9c3193b316/session.jsonl",
+      "task_file": "datasets/unified/234_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Execute absolute 3D path interpolation on Axes 9, 10, 7 in that coordinate order, using a Trapezoidal profile with velocity 320, acceleration 2000, deceleration 2000, and zero starting and ending velocities with composite path velocity. The forward segments are: 1: line to (150, 0, 0); 2: positive 90-degree arc to (200, 50, 0), center (150, 50, 0), right-hand unit normal (0, 0, 1); 3: line to (200, 150, 0); 4: positive 90-degree arc to (150, 200, 0), center (150, 150, 0), right-hand unit normal (0, 0, 1); 5: line to (0, 200, 0); 6: line to (0, 0, 0); 7: line to (150, 0, 0); 8: positive 90-degree arc to (200, 0, -50), center (150, 0, -50), right-hand unit normal (0, 1, 0); 9: line to (200, 0, -150); 10: positive 90-degree arc to (150, 0, -200), center (150, 0, -150), right-hand unit normal (0, 1, 0); 11: line to (0, 0, -200); 12: line to (0, 0, 0); 13: line to (0, 150, 0); 14: positive 90-degree arc to (0, 200, -50), center (0, 150, -50), right-hand unit normal (-1, 0, 0); 15: line to (0, 200, -150); 16: positive 90-degree arc to (0, 150, -200), center (0, 150, -150), right-hand unit normal (-1, 0, 0); 17: line to (0, 0, -200); 18: line to (0, 0, 0). Complete all 18 forward segments, then retrace the complete geometric path in exactly reverse segment order: each reversed line returns to its prior start, and each reversed circular arc keeps its center and radius while reversing its angular direction. Complete all 18 reverse segments. Start and finish the complete path at rest; do not replace the reversed path with a direct line to the origin. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 283,
+      "source_task_id": 283,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 19,
+        "grep": 18
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 7,
+          "call_id": "call_01_BfGx8jtWV95IgS8kZMqd7322",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/EventOutput.md'"
+        },
+        {
+          "step": 14,
+          "call_id": "call_01_eES2vIvpcuiux8rkYJUr0949",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile.md'"
+        }
+      ],
+      "first_mutation_step": null,
+      "last_mutation_step": null,
+      "last_tools": [
+        {
+          "seq": 5714,
+          "step": 22,
+          "name": "grep",
+          "call_id": "call_01_373OOd96hPS5VSEax4x97366",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus",
+          "query": "commandPos|opState|inPos"
+        },
+        {
+          "seq": 5793,
+          "step": 23,
+          "name": "grep",
+          "call_id": "call_00_ErfCSXibATCwqzpsJE4w9033",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus",
+          "query": "Pos|Velocity"
+        },
+        {
+          "seq": 5847,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_00_ET_HjIn5amalc6wLyfwQKNm4533",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": false,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task283",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task283/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task283--/m2-task283-908d4b942a3248b29c69cccfb44a2df9/session.jsonl",
+      "task_file": "datasets/unified/283_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 1 that monitors the remaining movement time of Axis 2. When that remaining time falls to 300 ms, the event must start Axis 1 to absolute position 320. Start Axis 2 to absolute position 2700. Use a Trapezoidal profile with velocity 550, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 284,
+      "source_task_id": 284,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 21,
+        "vector_search": 1,
+        "grep": 13
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 0,
+      "last_tool_errors": [],
+      "first_mutation_step": null,
+      "last_mutation_step": null,
+      "last_tools": [
+        {
+          "seq": 3894,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_AYnEsi1q13UlEcPMsuiR6054",
+          "file_path": "SampleCode/WMX3API_MCEval_Samplecodes_cpp.txt",
+          "query": null
+        },
+        {
+          "seq": 3980,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_00_HbZRX7tOFhiUCM7w2dGA0349",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+          "query": null
+        },
+        {
+          "seq": 3982,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_01_FTiqljW3DX1u9eQEIfEL8548",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": false,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task284",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task284/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task284--/m2-task284-04a6d911023e4771a9160b3b0516d8e4/session.jsonl",
+      "task_file": "datasets/unified/284_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 2 that monitors the remaining movement time of Axis 3. When that remaining time falls to 350 ms, the event must start Axis 2 to absolute position 340. Start Axis 3 to absolute position 2900. Use a Trapezoidal profile with velocity 600, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 285,
+      "source_task_id": 285,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 15,
+        "vector_search": 3,
+        "grep": 15
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 3,
+      "last_tool_errors": [
+        {
+          "step": 15,
+          "call_id": "call_00_iy8OVhdBDX4e1PO08d4s0627",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/PosCommand/_overview.md'"
+        },
+        {
+          "step": 17,
+          "call_id": "call_01_ET_s2khvk8z3gfBwOMJZ8rk5910",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Profile.md'"
+        },
+        {
+          "step": 18,
+          "call_id": "call_00_ET_zwot1tZvUTl7jEZyCJFh8252",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Profile'"
+        }
+      ],
+      "first_mutation_step": null,
+      "last_mutation_step": null,
+      "last_tools": [
+        {
+          "seq": 3117,
+          "step": 22,
+          "name": "grep",
+          "call_id": "call_00_ET_tAEMq3Ccnpj1QZZOYSRL8840",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/Profile",
+          "query": "SetupTrapezoidal|Setup"
+        },
+        {
+          "seq": 3197,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_Zs7smUkHAxKgz5EBZkai7527",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+          "query": null
+        },
+        {
+          "seq": 3259,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_00_rYTze58mMF6Sm1xeABQg8502",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": false,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task285",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task285/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task285--/m2-task285-d12b05fe6b244ccd89659e05b5f96581/session.jsonl",
+      "task_file": "datasets/unified/285_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 3 that monitors the remaining movement time of Axis 4. When that remaining time falls to 400 ms, the event must start Axis 3 to absolute position 360. Start Axis 4 to absolute position 3100. Use a Trapezoidal profile with velocity 650, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 286,
+      "source_task_id": 286,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 22,
+        "vector_search": 3,
+        "grep": 12,
+        "edit": 5
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 2,
+      "last_tool_errors": [
+        {
+          "step": 3,
+          "call_id": "call_00_xKHKA2bsNFvAjlXMQqkb6464",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/EventOption'"
+        },
+        {
+          "step": 16,
+          "call_id": "call_00_tz68a6VCXD6ABPr99Fti1475",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/WaitCondition'"
+        }
+      ],
+      "first_mutation_step": 21,
+      "last_mutation_step": 23,
+      "last_tools": [
+        {
+          "seq": 15259,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_vZCsS0HxcKbK5Vnf5CUp4291",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 15400,
+          "step": 24,
+          "name": "read",
+          "call_id": "call_00_7un35By6neub06zCSsVA1914",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 15402,
+          "step": 24,
+          "name": "grep",
+          "call_id": "call_01_g2Fdukrnm53AvYiz4Hqt7613",
+          "file_path": "Program.cpp",
+          "query": "^#include|GetAxisStatus|StopTaskAxesNoThrow|taskSucceeded = true"
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task286",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task286/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task286--/m2-task286-62fec00e0ca346139dfe61dec0edc421/session.jsonl",
+      "task_file": "datasets/unified/286_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 4 that monitors the remaining movement time of Axis 5. When that remaining time falls to 450 ms, the event must start Axis 4 to absolute position -380. Start Axis 5 to absolute position 3300. Use a Trapezoidal profile with velocity 700, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 287,
+      "source_task_id": 287,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 14,
+        "vector_search": 4,
+        "grep": 21,
+        "edit": 3
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 3,
+      "last_tool_errors": [
+        {
+          "step": 9,
+          "call_id": "call_01_ET_mYJFUTug0sRZtv5lchua5739",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/OperationState.md'"
+        },
+        {
+          "step": 12,
+          "call_id": "call_01_aUd2BN0uN5FvfKyv7tOt1185",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/WaitCondition'"
+        },
+        {
+          "step": 19,
+          "call_id": "call_00_hI6EdzRubOuTTxcjrjer0695",
+          "message": "Error: ENOENT: no such file or directory, lstat '/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Profile.md'"
+        }
+      ],
+      "first_mutation_step": 23,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 9887,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_00_lQWksuBTucmINXcbu8SF9193",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 9889,
+          "step": 23,
+          "name": "edit",
+          "call_id": "call_01_d6EVSINH5pLowiK4KE0t1325",
+          "file_path": "Program.cpp",
+          "query": null
+        },
+        {
+          "seq": 11331,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_9uO6zWmNwvRNEPUpO1Nx7156",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": true,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task287",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task287/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task287--/m2-task287-5334faa4f2fc403aada34369ff5f63b9/session.jsonl",
+      "task_file": "datasets/unified/287_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 5 that monitors the remaining movement time of Axis 6. When that remaining time falls to 500 ms, the event must start Axis 5 to absolute position -400. Start Axis 6 to absolute position 3500. Use a Trapezoidal profile with velocity 750, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    },
+    {
+      "task_id": 288,
+      "source_task_id": 288,
+      "main_model_calls": 24,
+      "finish_reason": "blocked",
+      "tool_call_counts": {
+        "read": 20,
+        "grep": 11,
+        "edit": 1
+      },
+      "wmx3_submit_calls": 0,
+      "tool_error_count": 0,
+      "last_tool_errors": [],
+      "first_mutation_step": 24,
+      "last_mutation_step": 24,
+      "last_tools": [
+        {
+          "seq": 6761,
+          "step": 22,
+          "name": "read",
+          "call_id": "call_01_EuJMVtAD2gA48EzDcAMm0256",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetEventOption.md",
+          "query": null
+        },
+        {
+          "seq": 7127,
+          "step": 23,
+          "name": "read",
+          "call_id": "call_00_LPdNKCOIhl7W8wxmXmBI7436",
+          "file_path": "wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md",
+          "query": null
+        },
+        {
+          "seq": 10475,
+          "step": 24,
+          "name": "edit",
+          "call_id": "call_00_WnjDgk0evKc5DLJI3SAw0187",
+          "file_path": "Program.cpp",
+          "query": null
+        }
+      ],
+      "program_modified_from_template": true,
+      "task_body_marker_found": true,
+      "task_body_contains_noncomment_text": false,
+      "source_directory": "experiment/M2/runs/deepseek-v4-flash-M2/task288",
+      "session_file": "experiment/M2/runs/deepseek-v4-flash-M2/task288/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task288--/m2-task288-b09bc02027774f9b9f7d45b938ba2f84/session.jsonl",
+      "task_file": "datasets/unified/288_Task.json",
+      "instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 6 that monitors the remaining movement time of Axis 7. When that remaining time falls to 550 ms, the event must start Axis 6 to absolute position -420. Start Axis 7 to absolute position 3700. Use a Trapezoidal profile with velocity 800, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails."
+    }
+  ],
+  "source_policy": "Original M2 saved sessions and task text only; no canonical reference code, GT or test traces read",
+  "source_files_modified": false,
+  "model_calls": 0,
+  "new_vm_submissions": 0
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 57,
+    "Instruction": "Write C++ code to execute a AT command for Axis 7 using points in the format (Acceleration, time): (700, 0), (-700, 100), (700, 200), (-700, 300), (0, 400).",
+    "Difficulty": 1
+}

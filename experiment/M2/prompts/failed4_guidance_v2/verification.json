@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "scope": "Local preparation checks only; no new compilation or execution.",
+  "task_count": 4,
+  "tasks": [
+    {
+      "task_id": 49,
+      "english_body_checked": true,
+      "source_hashes_match": true,
+      "required_task_parameters_and_failure_tokens_present": true,
+      "local_api_references_resolve": true,
+      "current_index_selects_v2": true,
+      "prompt_sha256": "105a137322bfa8b7e09d4fe616980bc441e6f05c7fe2b29a5be77047f5ff614b"
+    },
+    {
+      "task_id": 75,
+      "english_body_checked": true,
+      "source_hashes_match": true,
+      "required_task_parameters_and_failure_tokens_present": true,
+      "local_api_references_resolve": true,
+      "current_index_selects_v2": true,
+      "prompt_sha256": "8186076471f4f5edd631cb10fb71d4026be84777bc023dff60590948ecfa134b"
+    },
+    {
+      "task_id": 77,
+      "english_body_checked": true,
+      "source_hashes_match": true,
+      "required_task_parameters_and_failure_tokens_present": true,
+      "local_api_references_resolve": true,
+      "current_index_selects_v2": true,
+      "prompt_sha256": "3d7318f7f463b4e4ce6a99ff0a90f00c27326dcfde5031187caf9dcba27cd5fc"
+    },
+    {
+      "task_id": 78,
+      "english_body_checked": true,
+      "source_hashes_match": true,
+      "required_task_parameters_and_failure_tokens_present": true,
+      "local_api_references_resolve": true,
+      "current_index_selects_v2": true,
+      "prompt_sha256": "9f59831f14497faebe876c056744a0fb4e96346928b407a573e64492b47c5191"
+    }
+  ],
+  "protected_original_files_compared": 509,
+  "protected_original_files_changed": [],
+  "old_actually_used_english_prompts_unchanged": true,
+  "historical_sessions_runtime_code_logs_and_scores_unchanged": true,
+  "training_experience_and_selected_source_indexes_unchanged": true,
+  "all_37_current_english_paths_and_hashes_checked": true,
+  "new_guidance_injected": false,
+  "model_calls": 0,
+  "embedding_calls": 0,
+  "vm_submissions": 0,
+  "new_sdk_inspections": 0,
+  "remaining_uncertainty": "Task49 TriggerEvents* parameter is compiler-confirmed; its initialization and runtime sequencing are untested. The E-CAM configuration/initialization contract remains unverified; the prompts require evidence rather than an invented signature."
+}

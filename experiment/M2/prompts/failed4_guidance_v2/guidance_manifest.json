@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "guidance_version": "failed4-latest-failure-guidance-v2",
+  "language": "en",
+  "task_ids": [
+    49,
+    75,
+    77,
+    78
+  ],
+  "task_count": 4,
+  "status": "prepared_not_injected_or_executed",
+  "tasks": [
+    {
+      "task_id": 49,
+      "guidance_version": "v2-latest-failure-specific",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/failed4_guidance_v2/tasks/task49_resume_en.txt",
+      "prompt_sha256": "105a137322bfa8b7e09d4fe616980bc441e6f05c7fe2b29a5be77047f5ff614b",
+      "previous_actual_guidance": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task49_resume_en.txt",
+      "previous_guidance_sha256": "3c020c04794f33ee0ee1c0a9ed2a5d51c9d950561229d37ada13483773c3fd2a",
+      "source_directory": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49/Program.cpp": "6dc7b50cc24b584a65a10842dc750a42c41f2cf35e1cf42f53aa30a25a101727",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49/execution_report.json": "388b3f5e2b2e0e09c03f3098bdbe8ff3b120baa81468be6be7d3ade757b1c689",
+        "datasets/unified/49_Task.json": "236465d310583e1f2ea33003fa22cb621a188a909c56dd80855c47c0e6042c93",
+        "experiment/M2/prompts/remaining15_compile_guidance/tasks/task49_resume_en.txt": "3c020c04794f33ee0ee1c0a9ed2a5d51c9d950561229d37ada13483773c3fd2a",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33"
+      },
+      "source_stop_state": {
+        "cumulative_main_steps": 47,
+        "new_submissions_in_previous_guided_batch": 2,
+        "total_historical_submissions": 5,
+        "last_error_kind": "wmx3_build",
+        "build_returncode": 2,
+        "run_returncode": null
+      },
+      "observed_problem": "C2665: StartPos expects TriggerEvents* but receives Trigger*.",
+      "revision_focus": "Replace the descriptor with an explicit TriggerEvents object; preserve controller-side CompletedTime and ordered waits.",
+      "code_anchors": [
+        {
+          "needle": "RunTriggeredVelocitySequence",
+          "matches": [
+            {
+              "line": 590,
+              "text": "void RunTriggeredVelocitySequence() {"
+            },
+            {
+              "line": 666,
+              "text": "RunTriggeredVelocitySequence<wmx3Api::Trigger>();"
+            },
+            {
+              "line": 673,
+              "text": "RunTriggeredVelocitySequence<wmx3Api::Motion::Trigger>();"
+            }
+          ]
+        },
+        {
+          "needle": "AxisTriggerType trigger",
+          "matches": [
+            {
+              "line": 601,
+              "text": "AxisTriggerType trigger{};"
+            }
+          ]
+        },
+        {
+          "needle": "StartPos(&triggeredPos, &trigger)",
+          "matches": [
+            {
+              "line": 626,
+              "text": "Wmx3Lib_cm.motion->StartPos(&triggeredPos, &trigger),"
+            }
+          ]
+        },
+        {
+          "needle": "__if_exists",
+          "matches": [
+            {
+              "line": 664,
+              "text": "__if_exists(wmx3Api::Trigger) {"
+            },
+            {
+              "line": 671,
+              "text": "__if_exists(wmx3Api::Motion::Trigger) {"
+            }
+          ]
+        }
+      ],
+      "actual_feedback": [
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49/wmx3_calls/01_failed.txt",
+          "sha256": "141a02c779e087328ba47dc278c1b72f7e017f89a40b4e6cf1b7ca6ccdd04da7",
+          "selected_lines": []
+        },
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task49/wmx3_calls/02_failed.txt",
+          "sha256": "67ee2f46aef627de4b656c01ced1fb52c39dd0081df8aab89593dc3eebad77e9",
+          "selected_lines": [
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143934_5d7b25f6\\Program.cpp(626): error C2665: “wmx3Api::Motion::StartPos”: 没有重载函数可以转换所有参数类型",
+            "C:\\Program Files\\SoftServo\\WMX3\\Include\\CoreMotionApi.h(2722): note: 可能是“int wmx3Api::Motion::StartPos(unsigned int,wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143934_5d7b25f6\\Program.cpp(626): note: “int wmx3Api::Motion::StartPos(unsigned int,wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”: 无法将参数 1 从“wmx3Api::Motion::PosCommand *”转换为“unsigned int”",
+            "C:\\Program Files\\SoftServo\\WMX3\\Include\\CoreMotionApi.h(2719): note: 或    “int wmx3Api::Motion::StartPos(wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143934_5d7b25f6\\Program.cpp(626): note: “int wmx3Api::Motion::StartPos(wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”: 无法将参数 2 从“AxisTriggerType *”转换为“wmx3Api::TriggerEvents *”"
+          ]
+        }
+      ],
+      "candidate_log_evidence": null,
+      "api_documents": [
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+          "sha256": "50ddb3ee64090cc0bae43f13368ee9899bfc35ac1600ca2e7dff37dcf50b52d8"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/TriggerEvents/_overview.md",
+          "sha256": "67cb20722e2e7d1c815500b976d2b90e82a4a271dbbe6882298458f448d74257"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/TriggerEvent/_overview.md",
+          "sha256": "31fdea5980634b4eab7cf3e880534c40b2244b13a8d1662e1c1c836b1ad7ea0e"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/TriggerEvent/TriggerEventInputFunctionArguments/CompletedTime.md",
+          "sha256": "7e9b5d29081c25fa01f68848aa17b97023df8055199b10012f6cbdc71f9c1380"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/TriggerEventInputFunction/_overview.md",
+          "sha256": "caf968aa84ff709d6dfd19382b858e78ecdd1f02d04b2ff13e78dc047597938b"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/TriggerEventOutputFunction/_overview.md",
+          "sha256": "fffd6130a5c79802f2b122d263d847a14067d26fe13aac6ccfb5e6e292de0393"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+          "sha256": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9"
+        }
+      ],
+      "remaining_interface_uncertainty": "TriggerEvents* signature is compiler-confirmed; nested setup and execution ordering still need the next complete-task compilation/run.",
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    },
+    {
+      "task_id": 75,
+      "guidance_version": "v2-latest-failure-specific",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/failed4_guidance_v2/tasks/task75_resume_en.txt",
+      "prompt_sha256": "8186076471f4f5edd631cb10fb71d4026be84777bc023dff60590948ecfa134b",
+      "previous_actual_guidance": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task75_resume_en.txt",
+      "previous_guidance_sha256": "8410343553167cdf40f5e74211e927c2159504d1d4fdb17c1b2980f9dde54c27",
+      "source_directory": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/Program.cpp": "eb6d1025e2f64a13aafbbc421def64084d2901027c8df1e21e4e62380be1ec12",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/execution_report.json": "ce7582802437e6f82272a1dab594f9ddfddfae8f1939f48017d6d1b785b2ed44",
+        "datasets/unified/75_Task.json": "476f807b2ec0c16827b77bde83c5a48d6e4c266b67426f78f857cb96554b125d",
+        "experiment/M2/prompts/remaining15_compile_guidance/tasks/task75_resume_en.txt": "8410343553167cdf40f5e74211e927c2159504d1d4fdb17c1b2980f9dde54c27",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/wmx3_task_log.txt": "52e4c58a806c2c5b704ff20425235d7e948883ea3de8089f7793f8e1fb1b0a8f"
+      },
+      "source_stop_state": {
+        "cumulative_main_steps": 48,
+        "new_submissions_in_previous_guided_batch": 2,
+        "total_historical_submissions": 3,
+        "last_error_kind": "wmx3_run",
+        "build_returncode": 0,
+        "run_returncode": 1
+      },
+      "observed_problem": "StopECAM returns 65568 and the candidate slave command position stays zero.",
+      "revision_focus": "Replace wildcard/fallback activation with explicit table/axis configuration and verify actual slave following; retain the stop failure.",
+      "code_anchors": [
+        {
+          "needle": "EcamConfigurationWildcard",
+          "matches": [
+            {
+              "line": 743,
+              "text": "struct EcamConfigurationWildcard {"
+            },
+            {
+              "line": 798,
+              "text": "ecam_detail::EcamConfigurationWildcard>();"
+            }
+          ]
+        },
+        {
+          "needle": "CanStartWithConfiguration",
+          "matches": [
+            {
+              "line": 761,
+              "text": "struct CanStartWithConfiguration : std::false_type {};"
+            },
+            {
+              "line": 764,
+              "text": "struct CanStartWithConfiguration<"
+            },
+            {
+              "line": 774,
+              "text": "if constexpr (CanStartWithConfiguration<Wildcard>::value) {"
+            }
+          ]
+        },
+        {
+          "needle": "StartECAM(EcamChannel)",
+          "matches": [
+            {
+              "line": 787,
+              "text": "Wmx3Lib_adv.advSync->StartECAM(EcamChannel),"
+            }
+          ]
+        },
+        {
+          "needle": "ecamActive = true",
+          "matches": [
+            {
+              "line": 799,
+              "text": "ecamActive = true;"
+            }
+          ]
+        },
+        {
+          "needle": "StopECAM(EcamChannel)",
+          "matches": [
+            {
+              "line": 566,
+              "text": "const int errorCode = Wmx3Lib_adv.advSync->StopECAM(EcamChannel);"
+            },
+            {
+              "line": 809,
+              "text": "Wmx3Lib_adv.advSync->StopECAM(EcamChannel),"
+            }
+          ]
+        }
+      ],
+      "actual_feedback": [
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/wmx3_calls/01_failed.txt",
+          "sha256": "969bf515fe8ec0bfe64cb39809b4636eda5d17e331c2449fdd232285be77de32",
+          "selected_lines": [
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143720_b6791307\\Program.cpp(608): error C3556: “wmx3Api::AdvSync::StartECAM”: “decltype”的参数不正确",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143720_b6791307\\Program.cpp(614): error C2065: “ConfigurationParameter”: 未声明的标识符"
+          ]
+        },
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/wmx3_calls/02_failed.txt",
+          "sha256": "0609ff84d9f4c35afd548b6590447b11c0cbd98230266476ed49328ae3d98f48",
+          "selected_lines": [
+            "E-CAM started: master Axis 2, slave Axis 1.",
+            "E-CAM master move: Axis 2 reached 300.",
+            "StopECAM (channel 0) failed: 65568: CoreMotionApi Error: One or more axes are not in ECAM operation state.",
+            "StopECAM cleanup failed: 65568: CoreMotionApi Error: One or more axes are not in ECAM operation state."
+          ]
+        }
+      ],
+      "candidate_log_evidence": {
+        "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task75/wmx3_task_log.txt",
+        "sha256": "52e4c58a806c2c5b704ff20425235d7e948883ea3de8089f7793f8e1fb1b0a8f",
+        "row_count": 740,
+        "candidate_command_position_ranges": {
+          "CMDPOS1": {
+            "first": 0.0,
+            "last": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "CMDPOS2": {
+            "first": 0.0,
+            "last": 300.0,
+            "min": -100.0,
+            "max": 300.0
+          }
+        }
+      },
+      "api_documents": [
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+          "sha256": "33f2879277d18799b9b5863e76d6841931425cb36d71527187f35a91640a2a2a"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md",
+          "sha256": "2928a6907b16e16bd1a49d358eecaf6c4a8a4b37ef70c36aaf0a791cd933ae01"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMOptions.md",
+          "sha256": "f32369d088dbf1bbc1c878e6d11a8098a616ae3a3463b781c5703446aa50798b"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMSourceOptions.md",
+          "sha256": "f7b3ef8ed243092bc3999723f06b2588abb5998a1cde0ff083ce268d03d82251"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMClutchOptions.md",
+          "sha256": "dc5a7b081fc6b3ef946879cdfd3bba6c1fc26144770a0d4613ff56b566f36ff3"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md",
+          "sha256": "77006d7a81368fa49c81664515b49b98f48f198de8f4321b37f354f04249bd4d"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+          "sha256": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9"
+        }
+      ],
+      "remaining_interface_uncertainty": "The actual E-CAM configuration/initialization and overload argument meanings remain unverified; no replacement signature or packed layout is invented.",
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    },
+    {
+      "task_id": 77,
+      "guidance_version": "v2-latest-failure-specific",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/failed4_guidance_v2/tasks/task77_resume_en.txt",
+      "prompt_sha256": "3d7318f7f463b4e4ce6a99ff0a90f00c27326dcfde5031187caf9dcba27cd5fc",
+      "previous_actual_guidance": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task77_resume_en.txt",
+      "previous_guidance_sha256": "725cf6ac506ceb995d928644903a4211c8cb5a6c5842ead7d97586f0e9cf66e6",
+      "source_directory": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77/Program.cpp": "3bb4944c039df81cc3c03534a732bfce6ed2fbcebe7e3fda7637bea83e0d99b9",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77/execution_report.json": "cf0d06e08cd3796fbd29750c06a66f57cdc2bd0c4c10360e2a5fd1c637893b3d",
+        "datasets/unified/77_Task.json": "e969b983b7871df4a493d20b880065bb737b7fa0b800a3b2aa4c4854cc10ea4d",
+        "experiment/M2/prompts/remaining15_compile_guidance/tasks/task77_resume_en.txt": "725cf6ac506ceb995d928644903a4211c8cb5a6c5842ead7d97586f0e9cf66e6",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33"
+      },
+      "source_stop_state": {
+        "cumulative_main_steps": 46,
+        "new_submissions_in_previous_guided_batch": 2,
+        "total_historical_submissions": 5,
+        "last_error_kind": "wmx3_build",
+        "build_returncode": 2,
+        "run_returncode": null
+      },
+      "observed_problem": "C3556, C2065, and C2039 from overload/type probes; the real task is still disabled.",
+      "revision_focus": "Remove the probe forest and disabled-task wrapper, restore complete Periodic E-CAM behavior, and preserve/restore actual single-turn settings.",
+      "code_anchors": [
+        {
+          "needle": "ProbeTypePrinter",
+          "matches": [
+            {
+              "line": 54,
+              "text": "struct ProbeTypePrinter;"
+            },
+            {
+              "line": 581,
+              "text": "ProbeTypePrinter<ECAMData> probe01;"
+            },
+            {
+              "line": 582,
+              "text": "ProbeTypePrinter<wmx3Api::CoreMotion::ECAMData> probe02;"
+            },
+            {
+              "line": 583,
+              "text": "ProbeTypePrinter<wmx3Api::AdvancedMotion::ECAMData> probe03;"
+            },
+            {
+              "line": 584,
+              "text": "ProbeTypePrinter<wmx3Api::AdvSync::ECAMTableData> probe04;"
+            }
+          ]
+        },
+        {
+          "needle": "// PROBE",
+          "matches": [
+            {
+              "line": 580,
+              "text": "// PROBE"
+            }
+          ]
+        },
+        {
+          "needle": "#if 0",
+          "matches": [
+            {
+              "line": 663,
+              "text": "#if 0"
+            }
+          ]
+        },
+        {
+          "needle": "StartECAM(0.5)",
+          "matches": [
+            {
+              "line": 656,
+              "text": "wmx3LibAdv.advSync->StartECAM(0.5);"
+            }
+          ]
+        },
+        {
+          "needle": "SetSingleTurn",
+          "matches": [
+            {
+              "line": 679,
+              "text": "Wmx3Lib_cm.config->SetSingleTurn("
+            },
+            {
+              "line": 683,
+              "text": "\"SetSingleTurn enable (Axis \" + std::to_string(MasterAxis) + \")\");"
+            },
+            {
+              "line": 740,
+              "text": "Wmx3Lib_cm.config->SetSingleTurn("
+            },
+            {
+              "line": 744,
+              "text": "\"SetSingleTurn restore (Axis \" + std::to_string(MasterAxis) + \")\");"
+            },
+            {
+              "line": 755,
+              "text": "const int restoreResult = Wmx3Lib_cm.config->SetSingleTurn("
+            }
+          ]
+        }
+      ],
+      "actual_feedback": [
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77/wmx3_calls/01_failed.txt",
+          "sha256": "18bc0de20624ed92a9f5c23199a46760785a4eb9d601c3b1c8e88240f2ca6f8c",
+          "selected_lines": [
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(581): error C3556: “wmx3Api::AdvSync::StartECAM”: “decltype”的参数不正确",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(582): error C3556: “wmx3Api::AdvSync::StopECAM”: “decltype”的参数不正确",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(583): error C2039: \"GetECAM\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(583): error C2065: “GetECAM”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(584): error C2039: \"SetECAMTable\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(584): error C2065: “SetECAMTable”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(585): error C2039: \"SetECAMTableData\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(585): error C2065: “SetECAMTableData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(586): error C2039: \"SetECAMData\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(586): error C2065: “SetECAMData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(587): error C2039: \"SetECAMOptions\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143702_19c7dbcb\\Program.cpp(587): error C2065: “SetECAMOptions”: 未声明的标识符"
+          ]
+        },
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task77/wmx3_calls/02_failed.txt",
+          "sha256": "98e5a521548a42d8658a987612fbb2be3b669c4561e368a97666cd5accc4c1a1",
+          "selected_lines": [
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(581): error C2065: “ECAMData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(582): error C2039: \"ECAMData\": 不是 \"wmx3Api::CoreMotion\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(582): error C2065: “ECAMData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(583): error C2039: \"ECAMData\": 不是 \"wmx3Api::AdvancedMotion\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(583): error C2065: “ECAMData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(584): error C2039: \"ECAMTableData\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(584): error C2065: “ECAMTableData”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(585): error C2039: \"ECAMPoint\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(585): error C2065: “ECAMPoint”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(586): error C2039: \"ECAMStatus\": 不是 \"wmx3Api::AdvSync\" 的成员",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(586): error C2065: “ECAMStatus”: 未声明的标识符",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143857_77545f12\\Program.cpp(598): error C2039: \"SetECAMTablePoint\": 不是 \"wmx3Api::AdvSync\" 的成员"
+          ]
+        }
+      ],
+      "candidate_log_evidence": null,
+      "api_documents": [
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+          "sha256": "33f2879277d18799b9b5863e76d6841931425cb36d71527187f35a91640a2a2a"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md",
+          "sha256": "fe41deb69ea7f9a4ba622452f39fbc3606c2e5cfed8bdc45fc7562fdd9feeb7b"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMSourceOptions.md",
+          "sha256": "f7b3ef8ed243092bc3999723f06b2588abb5998a1cde0ff083ce268d03d82251"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMClutchOptions.md",
+          "sha256": "dc5a7b081fc6b3ef946879cdfd3bba6c1fc26144770a0d4613ff56b566f36ff3"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md",
+          "sha256": "77006d7a81368fa49c81664515b49b98f48f198de8f4321b37f354f04249bd4d"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Config/GetSingleTurn.md",
+          "sha256": "c4b1b0d25962773ba47810e2439135a4ca0fc7a97639da8009148285b41dc15d"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md",
+          "sha256": "6f7e09a07d77aa6f9a2af29b1ba83f85ef5a22a55c31ed65c71e31eb643a5ae1"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+          "sha256": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9"
+        }
+      ],
+      "remaining_interface_uncertainty": "The actual E-CAM configuration/initialization and overload argument meanings remain unverified; no replacement signature or packed layout is invented.",
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    },
+    {
+      "task_id": 78,
+      "guidance_version": "v2-latest-failure-specific",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/failed4_guidance_v2/tasks/task78_resume_en.txt",
+      "prompt_sha256": "9f59831f14497faebe876c056744a0fb4e96346928b407a573e64492b47c5191",
+      "previous_actual_guidance": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task78_resume_en.txt",
+      "previous_guidance_sha256": "48e33c864a9f421796f43f145b8467a716c2a4ad5f77f151c34aa831d3ea1aa3",
+      "source_directory": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/Program.cpp": "d9e3be685b6f8bcea633023ccc12f664405951e0cf66f3a618b2015706c09825",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/execution_report.json": "d2b0b1329fdec9bf6b3d25d9dd290574a63bb583344426337f36ab3a1f960b25",
+        "datasets/unified/78_Task.json": "66614d85c17605ab84cfbce6e37912f22615db674caa18383ef3edcc087f3601",
+        "experiment/M2/prompts/remaining15_compile_guidance/tasks/task78_resume_en.txt": "48e33c864a9f421796f43f145b8467a716c2a4ad5f77f151c34aa831d3ea1aa3",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+        "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/wmx3_task_log.txt": "0413cfd6638745fa0b12181761992d783349d08c18da14ecc10fbc4b78b1d908"
+      },
+      "source_stop_state": {
+        "cumulative_main_steps": 39,
+        "new_submissions_in_previous_guided_batch": 3,
+        "total_historical_submissions": 6,
+        "last_error_kind": "wmx3_run",
+        "build_returncode": 0,
+        "run_returncode": 1
+      },
+      "observed_problem": "StartECAM returns 1585 for argument 0 and 1553 for argument 1; the invented packed arrays never start E-CAM.",
+      "revision_focus": "Remove guessed layouts/channel retries, establish the actual setup/start/stop contract, then preserve the full Repeat task.",
+      "code_anchors": [
+        {
+          "needle": "BuildEcamDataTable",
+          "matches": [
+            {
+              "line": 618,
+              "text": "std::vector<int> BuildEcamDataTable(bool withLeadingChannelCount) {"
+            },
+            {
+              "line": 692,
+              "text": "BuildEcamDataTable(variant.withLeadingChannelCount);"
+            }
+          ]
+        },
+        {
+          "needle": "EcamStartVariant",
+          "matches": [
+            {
+              "line": 640,
+              "text": "struct EcamStartVariant {"
+            },
+            {
+              "line": 682,
+              "text": "const EcamStartVariant variants[] = {"
+            },
+            {
+              "line": 690,
+              "text": "for (const EcamStartVariant& variant : variants) {"
+            }
+          ]
+        },
+        {
+          "needle": "StartEcamRepeat",
+          "matches": [
+            {
+              "line": 681,
+              "text": "void StartEcamRepeat() {"
+            },
+            {
+              "line": 752,
+              "text": "StartEcamRepeat();"
+            }
+          ]
+        },
+        {
+          "needle": "withLeadingChannelCount",
+          "matches": [
+            {
+              "line": 618,
+              "text": "std::vector<int> BuildEcamDataTable(bool withLeadingChannelCount) {"
+            },
+            {
+              "line": 621,
+              "text": "if (withLeadingChannelCount) {"
+            },
+            {
+              "line": 642,
+              "text": "bool withLeadingChannelCount;"
+            },
+            {
+              "line": 692,
+              "text": "BuildEcamDataTable(variant.withLeadingChannelCount);"
+            }
+          ]
+        },
+        {
+          "needle": "RunEcamRepeatTask",
+          "matches": [
+            {
+              "line": 735,
+              "text": "void RunEcamRepeatTask() {"
+            },
+            {
+              "line": 787,
+              "text": "RunEcamRepeatTask();"
+            }
+          ]
+        }
+      ],
+      "actual_feedback": [
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/wmx3_calls/01_failed.txt",
+          "sha256": "b2db13c07173c98baef55105260403c422319a3d4c7f5a6915fb01a03256b27e",
+          "selected_lines": [
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143956_7d8dd666\\Program.cpp(643): error C2665: “wmx3Api::Motion::StartPos”: 没有重载函数可以转换所有参数类型",
+            "C:\\Program Files\\SoftServo\\WMX3\\Include\\CoreMotionApi.h(2719): note: 可能是“int wmx3Api::Motion::StartPos(wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”",
+            "C:\\Users\\hu\\Desktop\\Mccoder_agent\\wmx3_cpp_remote_runs\\run_20261026_143956_7d8dd666\\Program.cpp(643): note: “int wmx3Api::Motion::StartPos(wmx3Api::Motion::PosCommand *,wmx3Api::TriggerEvents *)”: 无法将参数 1 从“wmx3Api::Motion::PosCommand”转换为“wmx3Api::Motion::PosCommand *”"
+          ]
+        },
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/wmx3_calls/02_failed.txt",
+          "sha256": "5db3af67da7c4e0acf569c1329f9c1f8e5e26285d0037ee25018fa103a44ea78",
+          "selected_lines": [
+            "Master Axis 7 reached -300 (move to -300 before E-CAM).",
+            "StartECAM (Repeat, channel 0) failed: 1585: WMX3Api Error: Channel count is out of range."
+          ]
+        },
+        {
+          "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/wmx3_calls/03_failed.txt",
+          "sha256": "7ce9565349f9269f0adcfa97dc56a977c33e5f3a8c6cebea1256ba4ff705ac4b",
+          "selected_lines": [
+            "Master Axis 7 reached -300 (move to -300 before E-CAM).",
+            "StartECAM rejected: 0-based channel, ECAMData field order, channel argument 0, error 1585: WMX3Api Error: Channel count is out of range.",
+            "StartECAM rejected: 1-based channel, ECAMData field order, channel argument 1, error 1553: WMX3Api Error: Channel has not been initialized.",
+            "StartECAM rejected: 0-based channel, leading channel count, channel argument 0, error 1585: WMX3Api Error: Channel count is out of range.",
+            "StartECAM rejected: 1-based channel, leading channel count, channel argument 1, error 1553: WMX3Api Error: Channel has not been initialized.",
+            "StartECAM (Repeat, master Axis 7, slave Axis 2) failed: 1553: WMX3Api Error: Channel has not been initialized."
+          ]
+        }
+      ],
+      "candidate_log_evidence": {
+        "file": "运行结果/M2/指导恢复/remaining15_guided_en/runtime/deepseek-v4-flash-M2/task78/wmx3_task_log.txt",
+        "sha256": "0413cfd6638745fa0b12181761992d783349d08c18da14ecc10fbc4b78b1d908",
+        "row_count": 1144,
+        "candidate_command_position_ranges": {
+          "CMDPOS7": {
+            "first": 0.0,
+            "last": -300.0,
+            "min": -300.0,
+            "max": 0.0
+          },
+          "CMDPOS2": {
+            "first": 0.0,
+            "last": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "api_documents": [
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+          "sha256": "33f2879277d18799b9b5863e76d6841931425cb36d71527187f35a91640a2a2a"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md",
+          "sha256": "2928a6907b16e16bd1a49d358eecaf6c4a8a4b37ef70c36aaf0a791cd933ae01"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMOptions.md",
+          "sha256": "f32369d088dbf1bbc1c878e6d11a8098a616ae3a3463b781c5703446aa50798b"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md",
+          "sha256": "fe41deb69ea7f9a4ba622452f39fbc3606c2e5cfed8bdc45fc7562fdd9feeb7b"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMSourceOptions.md",
+          "sha256": "f7b3ef8ed243092bc3999723f06b2588abb5998a1cde0ff083ce268d03d82251"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMClutchOptions.md",
+          "sha256": "dc5a7b081fc6b3ef946879cdfd3bba6c1fc26144770a0d4613ff56b566f36ff3"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md",
+          "sha256": "77006d7a81368fa49c81664515b49b98f48f198de8f4321b37f354f04249bd4d"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+          "sha256": "50ddb3ee64090cc0bae43f13368ee9899bfc35ac1600ca2e7dff37dcf50b52d8"
+        },
+        {
+          "file": "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+          "sha256": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9"
+        }
+      ],
+      "remaining_interface_uncertainty": "The actual E-CAM configuration/initialization and overload argument meanings remain unverified; no replacement signature or packed layout is invented.",
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    }
+  ],
+  "generation_basis": "Current task statements, latest saved candidate code, actual compiler/runtime feedback, candidate logs, and targeted local API pages.",
+  "reference_programs_read": false,
+  "reference_trajectory_files_read": false,
+  "strict_batch_summary_inspected_for_status": true,
+  "strict_verdicts_or_reference_outputs_in_prompts": false,
+  "new_sdk_inspection_performed": false,
+  "external_api_calls": 0,
+  "embedding_calls": 0,
+  "vm_submissions": 0,
+  "original_prompts_and_runs_preserved": true,
+  "runtime_code_modified": false,
+  "dataset_or_training_source_selection_modified": false,
+  "execution_scope": "Prompt revision only. No experiment rerun or extension of historical execution authorization is performed."
+}

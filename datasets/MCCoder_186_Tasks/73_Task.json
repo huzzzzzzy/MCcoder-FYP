@@ -1,0 +1,5 @@
+{
+    "TaskId": 73,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 3 and Axis 5 at a velocity of 2400. The sequences are: set IO output 0.6 to 1 when the completed distance is 50, set IO output 0.6 to 0 when the remaining distance is 30, then linear interpolation to (100, 200). Use a composite acceleration of 2000 axis units per second squared and a sample distance of 100 path units, and stop when the path buffer is empty.",
+    "Difficulty": 1
+}

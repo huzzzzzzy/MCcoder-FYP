@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "task_count": 15,
+  "unique_task_prompts": 15,
+  "current_instruction_matches": 15,
+  "source_program_and_session_bindings": 15,
+  "source_anchor_checks": 49,
+  "api_files_checked": 27,
+  "protected_hashes_checked": 904,
+  "post_submission_changes_identified": [
+    75,
+    89,
+    111
+  ],
+  "original_submission_budget_exhausted": [
+    49,
+    77,
+    78
+  ],
+  "prompt_sha256": {
+    "19": "58e94f80318c072f2bd00d679ff24db078b34b21a404c18650df4c775ee51218",
+    "38": "9310d587dd1864e1211cc065a9214665d07b0b1d88c457623421126172a7a6b3",
+    "40": "a9f60a57131feb0d24ace646959763e1d07f3841f3fb9d22cc898ef363505f02",
+    "44": "0787345c64c33c4445b4ea481a3586752a1492db22ff9fffdfe95e6f1b3e306b",
+    "49": "3c020c04794f33ee0ee1c0a9ed2a5d51c9d950561229d37ada13483773c3fd2a",
+    "75": "8410343553167cdf40f5e74211e927c2159504d1d4fdb17c1b2980f9dde54c27",
+    "77": "725cf6ac506ceb995d928644903a4211c8cb5a6c5842ead7d97586f0e9cf66e6",
+    "78": "48e33c864a9f421796f43f145b8467a716c2a4ad5f77f151c34aa831d3ea1aa3",
+    "89": "a901b77bc6bb4fe8de0f27dd19fe61c6f456ce9c72f9396110e2e844e0295522",
+    "111": "687a6e6d98e4850396e631184e279a8bd6f5272434800469ffd7a0b11b5e4948",
+    "141": "f1a76981b0f2c963a94019228510a3c19c23b7d6e3a51b42f9513fcf93cdf688",
+    "143": "c3d8878ef6e65f87a3cae133730a6e3700a349625a9f8b0bd291fe70ff4f0ca1",
+    "200": "268755427fd5552d7cf7588838efb95fe34923abba9d66243fb5ddc138b5c56a",
+    "203": "e4607e31839de888f093dd4c5d002abac3c7163c63fa21fa24a8b89613c58a18",
+    "204": "bc4788666200d20da4b052af261e5d1826a444050d951d4cb6b51f5c86f16fbd"
+  },
+  "guidance_manifest_sha256": "c5656678500103c216bbe0308a7c289607ab9b15664e03c3ddceffa4a9817f7c",
+  "prepared_only": false,
+  "guidance_injected": true,
+  "new_model_calls": 202,
+  "new_compilations": 23,
+  "new_wmx3_submissions": 23,
+  "original_training_records_unchanged": true,
+  "target_references_used": false,
+  "guidance_language": "en",
+  "english_only_prompts": 15,
+  "completed_recovery": "运行结果/M2/指导恢复/remaining15_guided_en/summary.json",
+  "preparation_model_calls": 0,
+  "preparation_wmx3_submissions": 0,
+  "new_main_model_calls": 185,
+  "new_compaction_model_calls": 17
+}

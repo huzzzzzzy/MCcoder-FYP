@@ -1,0 +1,5 @@
+{
+    "TaskId": 39,
+    "Instruction": "Write C++ code to set an event that triggers an absolute position command for Axis 9 to move to 160 with a velocity of 1000 when IO Output 0.3 equals 0. The event ID is 9. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

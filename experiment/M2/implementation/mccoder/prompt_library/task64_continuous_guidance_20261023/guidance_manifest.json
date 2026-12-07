@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": 64,
+  "dataset_version": "2026-10-23-v6-group64-continuous",
+  "intended_use": "Append to a preserved copy of the latest Task64 Session with current task and Program.cpp, then record guided recovery separately.",
+  "session_id": "m2-task64-8aac7d591eb040a2a156f83782281080",
+  "resume_from_main_model_steps": 24,
+  "observed_stop": {
+    "tool_calls": 36,
+    "read_or_search_calls": 32,
+    "edit_calls": 4,
+    "wmx3_submissions": 0,
+    "task_body_empty": true
+  },
+  "current_guidance_inputs": {
+    "datasets/unified/64_Task.json": "c3c7882753245a040b3dc1bebbff34b3f3b36aca056b01a29cfd8040fe8c17ab",
+    "experiment/M2/runs/deepseek-v4-flash-M2/task64/Program.cpp": "9111f93956c0c5a305bad3dea5068a669c5795deff5d86ff3ee9b2dee436e257",
+    "experiment/M2/runs/deepseek-v4-flash-M2/task64/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+    "experiment/M2/runs/deepseek-v4-flash-M2/task64/execution_events.jsonl": "38f78104194b55d400a03d335252414ba423e578d3942a47e822b7418e8995ba",
+    "experiment/M2/runs/deepseek-v4-flash-M2/task64/execution_report.json": "241d06f6543dd9f5bfb0752acec9d6882c8c5e040caa662be05464b5b7e11439",
+    "experiment/M2/runs/deepseek-v4-flash-M2/task64/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-deepseek-v4-flash-M2-task64--/m2-task64-8aac7d591eb040a2a156f83782281080/session.jsonl": "1c19aa891851948a80ea5690a306a69dc116b716fad8585878a812489508ee24",
+    "experiment/M2/runs/deepseek-v4-flash-M2/_batch_evidence/task64_rerun_continuous_20261023/summary.json": "4b4bd74bd593ef08f97f9d5ad9ec6449df40f526ff95ad6c369a383a6045493f"
+  },
+  "api_sources": {
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md": "43552b7e62d2d4bd9dc42d07d627f20412201258d1204dffc283d0cb2b6231e2",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md": "49facbbc408007f53d87c93f268fca297d64388d0c614d7f14f1f43d35f31276",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplSegmentType.md": "8c0d4754ab239966cdb9e27a8cf17af453642e2265b11220d9b64f633947172f",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md": "ff793a4403cdfea61a9d1d5499fae08327700248d4e9c289e5ab8537a8e6eb37",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md": "e60b01918527b65da8e175a30c2f28940b0fa7e678685c825d8bd4cb6e6c9eac",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/GetStatus.md": "66ecaa49e2cac98910f11433c362f32ba01826d0ef5a1a5d8b1709f302915a58",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md": "635e317ce2e40736c872ff8b4e22bfc97a32a9dae5653f87029c6740c72aeb15"
+  },
+  "replaces_for_this_session_only": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task64_resume_zh.txt",
+  "reference_program_or_log_included_in_prompt": false,
+  "extra_step_budget": {
+    "batch": "experiment/M2/recovery/task64_continuous_guided_20261023",
+    "additional_step_limit": 24,
+    "cumulative_step_limit": 48,
+    "new_steps": 5,
+    "cumulative_steps": 29
+  },
+  "language": "en",
+  "status": "english_translation_prepared_not_executed",
+  "prompt_sha256": "989505811aae2fa0066f40aaf758373cca467c201e3f0ab480c29a77897a1130",
+  "translation_source": "experiment/M2/prompts/task64_continuous_guidance_20261023/task64_resume_zh.txt",
+  "translation_source_sha256": "f9f9db1d02a64482432e9a7f02b0f8ff15851917621a609047f556a3d21b2fe6",
+  "guidance_injected": false,
+  "model_calls_for_translation": 0,
+  "vm_submissions_for_translation": 0,
+  "guidance_version": "task64-continuous-guidance-v1-20261023-en",
+  "updated_on": "2026-10-26",
+  "prompt_file": "task64_resume_en.txt",
+  "old_guidance_and_runs_preserved": true,
+  "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/task64_continuous_guidance_20261023/guidance_manifest.json",
+  "actual_model_api_calls": 0,
+  "actual_vm_runs": 0,
+  "actual_main_model_calls": 0,
+  "actual_compaction_calls": 0,
+  "actual_wmx3_submissions": 0
+}

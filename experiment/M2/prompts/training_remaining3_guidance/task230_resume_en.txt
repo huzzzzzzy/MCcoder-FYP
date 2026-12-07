@@ -1,0 +1,37 @@
+Task 230: Axis metadata and AdvancedMotion exist; implement the path and RunTask call now
+
+Continue task230's current session stopped after 24 steps. There have been 0 wmx3_submit calls and no compilation/runtime feedback. Program.cpp contains only preparatory edits: Axes{5,6,3} and AdvancedMotion Wmx3Lib_adv{&Wmx3Lib} declared after Wmx3Lib. TASK_MEMBERS and TASK_BODY remain placeholder comments. Step24 just added the module object. Implement the body next rather than checking the module name/lifetime again or rereading the whole template.
+
+Reuse the axis group and Wmx3Lib_adv. Put the task's 18 forward segments in a small table of line/arc type, endpoint, center, and right-hand unit normal. Accumulate starts from (0,0,0). Velocity is 240 and acceleration/deceleration 2000. Dimensions 0,1,2 map to Axis5,Axis6,Axis3. Do not copy velocities 220 or 280 from other tasks or change the order.
+
+The task's center is a real center; circleIntermediateTarget is a point on the arc. For a forward 90-degree arc, set u=start-center and n to the task's unit normal, then compute the 45-degree point as mid=center+(u+cross(n,u))/sqrt(2). Use normals +Z,+Y,-X for the three planes. Segment2 starts at (90,0,0), has center (90,30,0), and ends at (120,30,0), giving mid approximately (111.21320344,8.78679656,0). This number checks geometry direction and is not runtime data.
+
+Generate the 18 forward segments and retain each start, target, and arc mid. Generate 18 return segments for forward indices 17 down to 0: target is the original start, type is unchanged, and arc mid is reused. Exchanging endpoints and retaining the same intermediate point already describes reverse traversal of the same arc. Do not invent another center or a direction field absent from the SDK. The first return segment goes from the origin to (0,0,-120), the second to (0,90,-120), and the final one to the origin. Keep all lines and arcs; do not replace the return path with a straight line.
+
+Implement the table, required 3D calculations, and command filler in TASK_MEMBERS, then actually call the path function in TASK_BODY. Use AdvMotion::PathIntpl3DCommand with target and arc intermediate arrays indexed [coordinate dimension][segment index]. Set:
+- axis[0]=5, axis[1]=6, axis[2]=3, numPoints=36; there are 12 arcs across forward and reverse.
+- enableConstProfile=1, enableAutoSmooth=0, with no added Pause segments.
+- profile[0]=wmx3Api::Profile::SetupTrapezoidal(240.0,2000.0,2000.0,0.0,0.0). Profile is under wmx3Api. This function returns a Profile object, not a WMX3 error code; do not pass its result to CheckApi.
+
+Call Wmx3Lib_adv.advMotion->StartPathIntpl3DPos(&path) exactly once and check it with CheckApi<AdvancedMotion>. All 36 segments share one resultant-velocity profile. Do not split submissions, wait for rest, dwell, or restart the profile at the forward/reverse junction.
+
+Use a non-const AxisSelection with axisCount=3 and axis[0..2]={5,6,3}, then Wmx3Lib_cm.motion->Wait(&selection,timeoutMs), checked by CheckCoreMotion. The correct document is wmx3Api/AxisSelection/_overview.md. Wait takes AxisSelection*, so do not pass a const object's address or switch to an unbounded overload. After waiting, hold at least 50ms, then use existing GetAxisStatus to report posCmd, velocityCmd, and opState and confirm origin and rest. The member is neither commandPos nor cmdPos; the Idle enum is OperationState::Idle.
+
+The template already includes <cmath>, <vector>, <algorithm>, and <thread>. Add <array> or <memory> only if using std::array or smart pointers. Do not expand the edit for style. Reuse GetAxisStatus, CheckCoreMotion, CheckApi, and unified failure-stop cleanup, without another initialization or sampling system.
+
+36 segments fit the default 512-point path buffer. CreatePathIntplBuffer documentation says the first path command attempts default allocation when no buffer exists. Do not continue exploring buffer management before the first submission; address an actual allocation/capacity error if returned.
+
+Write the complete implementation and RunTask entry to Program.cpp, confirm it is saved, then call native wmx3_submit with no arguments. Defining helpers without calling them is insufficient. Do not submit a placeholder and accept template return code 0 as completion. Make targeted repairs and resubmit after actual compilation/runtime errors. Preserve all actions, the bounded timeout, and final observation. Do not manually modify the original template, original 24-step records, or logs.
+
+Confirmed documents:
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md
+wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md
+
+This prompt does not add or reset Steps. Continue from the original Session copy only when the recovery runner supplies additional budget; record original 24 steps and new steps separately. This is engineering guidance, with no post-guidance compilation/runtime result at its preparation point.

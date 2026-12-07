@@ -1,0 +1,5 @@
+{
+    "TaskId": 68,
+    "Instruction": "Write C++ code to execute a path interpolation with rotation for Axis 8 and Axis 9, using Axis 0 as the rotational axis and Axis 1 as the Z axis. The center of rotation is (30, 30) and the velocity is 1000. The five absolute segments are: linear to (50, 50) with a Z coordinate of 25; counterclockwise circular to (100, 100) around center (20, 20) with a Z coordinate of 50; linear to (150, 150) with a Z coordinate of 75; counterclockwise circular to (200, 200) around center (40, 40) with a Z coordinate of 100; and linear to (300, 300) with a Z coordinate of 125. On the WMX3 evaluation configuration, one encoder pulse equals one Axis 0 user-angle unit, so configure the 360-degree single-turn range with an encoder count of 360. For every path segment, use a Trapezoidal profile with velocity 1000 axis units per second and equal acceleration and deceleration of 2000 axis units per second squared. Use a Trapezoidal angle-correction profile with velocity 1000 and equal acceleration and deceleration of 1800. Both profiles start and end at zero velocity.",
+    "Difficulty": 1
+}

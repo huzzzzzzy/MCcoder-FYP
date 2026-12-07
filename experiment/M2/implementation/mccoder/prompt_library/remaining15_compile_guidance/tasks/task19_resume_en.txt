@@ -1,0 +1,13 @@
+Task 19: Fix the IO type alias and preserve the five output pulses
+
+Continue the existing Session, which used 24 model steps and made two submissions. The current source matches the last submitted source. The first substantive compiler error is the alias using IoModule = wmx3Api::Io. The undeclared Wmx3Lib_Io and CheckApi errors follow from that declaration.
+
+Focus on the actual IO module type. Existing training compilation evidence supports wmx3Api::IO. Correct the alias, module instance, and CheckApi type argument consistently. Keep your variable name Wmx3Lib_Io and the template's IoBitAddress type; do not globally replace every identifier containing Io. IOApi.h is already included. Preserve initialization, logging, and cleanup.
+
+Keep OutputByte=1, OutputBit=1, CycleCount=5, and the 200 ms high interval. Each cycle must write 1, wait 0.2 seconds, and write 0. Leave the output low at the end. The existing candidate also waits 200 ms at low level: that is an extra interval already in the candidate, not an explicit timing requirement in the task. Do not change timing to fit an external waveform. Register the same output address in IOOutputs and check every SetOutBit result.
+
+This is a local declaration repair. Aim to call wmx3_submit within three new steps. After compilation succeeds, use actual feedback to establish five high pulses and a final low state. A completion message alone is not execution evidence. Search again only if a new diagnostic identifies a specific unresolved declaration.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/Io/_overview.md

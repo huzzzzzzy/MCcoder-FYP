@@ -1,0 +1,15 @@
+Task 75: Restore the Normal E-CAM implementation and repair table/start configuration
+
+The Session used 24 steps and one failed submission, which rejected AdvSync::ECAMData. Afterward the source was changed again: ProbeEcamParameterType with StartECAM(0,nullptr) was added and #if 0 disabled the real E-CAM implementation. Those edits were never submitted. Remove the probe and temporary disabling region and restore a complete compilation unit. The old diagnostic does not certify the current edited source.
+
+Preserve RunTrapezoidalMove, master Axis 2, slave Axis 1, the initial master move to -100, and the final master move to 300 after starting Normal E-CAM. Velocity is 1000; acceleration/deceleration are 10000; profiles are Trapezoidal with zero starting/ending velocities. Preserve all seven table pairs: (-100,100),(-50,150),(0,100),(50,50),(100,100),(150,50),(250,150). Use MasterCommandPos and no clutch. Do not replace E-CAM with host-side interpolation or ordinary slave positioning.
+
+The ECAMData configuration expression has already been rejected. Focus on the actual table creation/write, master/slave/options configuration, and association with the start interface. Do not repeatedly guess namespaces for ECAMData/ECAMDataEx. If a start parameter is a table identifier or integer array, establish its meaning and the required upstream configuration; never cast the old structure pointer to an integer array. No replacement configuration signature is certified by this review. Identify the precise missing declaration if the available material is insufficient.
+
+Retain master completion, StopECAM, slave-state checks, and resource cleanup. WaitForSlaveToSettle currently only prints an error; failure of a required wait must remain a task failure. Aim to submit the restored complete task within eight new steps, without another standalone probe or disabled-task submission.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md

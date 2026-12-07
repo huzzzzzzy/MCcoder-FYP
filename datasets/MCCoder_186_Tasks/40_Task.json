@@ -1,0 +1,5 @@
+{
+    "TaskId": 40,
+    "Instruction": "Write C++ code to execute an absolute triggered position command. Start an absolute position command for Axis 0 to move to position -66.6 with a velocity of 600. When the remaining time is 100 ms, trigger Axis 0 to move to 66.6 with a velocity of 1000. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

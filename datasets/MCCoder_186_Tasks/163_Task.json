@@ -1,0 +1,5 @@
+{
+    "TaskId": 163,
+    "Instruction": "Write C++ code to jog Axis 3 for 0.5s seconds with a velocity of 90; then get the Axis status for Axis 3. Get the axis status of Actual Pos, if it is more than 20, then move it to 150, otherwise move to -150; Write C++ code to start an absolute linear interpolation for Axes 1 and 3 to position (100, 0) with a velocity of 1000. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

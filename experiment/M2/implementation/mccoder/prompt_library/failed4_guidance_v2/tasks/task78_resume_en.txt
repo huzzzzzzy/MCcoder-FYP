@@ -1,0 +1,28 @@
+Task 78, guidance v2: Remove guessed E-CAM array packing and repair the configuration/initialization path
+
+Resume the latest complete Program.cpp and original recovery Session. The full template has already been restored and the final two submissions compiled; do not restore the old783-byte probe-only file again. The last run moved master Axis7 to-300, then tried four combinations of first argument0/1 and invented ECAMData array layouts. Argument0 returned1585, "Channel count is out of range"; argument1 returned1553, "Channel has not been initialized". Start never succeeded. The actual log ended at CMDPOS7=-300 with CMDPOS2 unchanged at0; the final master move was never reached.
+
+Remove BuildEcamDataTable(bool withLeadingChannelCount), EcamStartVariant, and the retry loop that guesses0-based/1-based channels and leading-count packing. Its comments claim the installed SDK uses packed ECAMData declaration order, but neither the saved compiler signature nor the runtime errors establish that layout. An int[] parameter does not mean serialized master/slave/table fields. Likewise, "Channel count" must not be silently relabeled "channel index". These errors establish invalid count/uninitialized-channel behavior, not a correct layout or initializer.
+
+Use a single explicit, documented configuration/activation path: establish the actual control entity or initialized channel; register/bind the Repeat table, master7, slave2, MasterCommandPos, and no clutch; then activate the configured entity using the verified count/list or configuration-pointer contract. Determine which arguments are counts, identifiers, or arrays from available API documentation and compiler feedback. Do not invent an initialization function, pass slave-axis IDs as channel IDs, cast a struct to int[], or scan many channel numbers at runtime. If the exact setup declaration is unavailable, identify that missing interface; do not manufacture a successful alternative. No Windows SDK inspection is requested.
+
+Retain LogEcamTable, MoveMasterAxis, RunEcamRepeatTask, and template initialization/logging, replacing only the unsupported E-CAM setup/start/stop wrappers. The exact task remains:
+- Axes{7,2}; master Axis7 first moves to absolute-300 at velocity1000, Trapezoidal, acc=dec=1000, starting/ending velocities0.
+- Configure Repeat E-CAM for slave Axis2 using(0,25),(50,75),(100,50),(150,100), source MasterCommandPos, clutch None. Do not change the table origin, replace Repeat with Periodic, or manually command slave positions.
+- After real activation, move master Axis7 to absolute+300 at velocity1000, Trapezoidal, acc=dec=10000, starting/ending velocities0. Spell both zero profile velocities explicitly rather than relying on an unverified default overload.
+- Wait with finite timeouts, complete the documented stop procedure for the entity that actually started, and confirm both axes' final stopped state. Do not skip the second move or report success at-300.
+
+Set configuration/started flags only after the corresponding required calls succeed, and retain the exact entity/list used for activation for the matching stop call. Remove the current StopEcam fallback that tries another channel argument after an error; it repeats the same unsupported convention. Preserve the first meaningful failure during cleanup. A slave being servo-enabled and alarm-free is a prerequisite, not evidence of E-CAM following. Use real position/status evidence to confirm table following and do not derive a success verdict from LogEcamTable prints.
+
+Save focused changes and submit the complete program with native wmx3_submit only under an authorized runner continuation budget. Use actual feedback for repairs without weakening the task or editing logs. The old attempt counts remain historical; this prompt does not reset any allowance and has not been tested in a new run.
+
+Focused documents under wmx3_kb/grep_docs/api/wmx3Api/:
+- AdvSync/StartECAM.md
+- AdvSync/ECAMData.md
+- AdvSync/ECAMOptions.md
+- AdvSync/ECAMType.md
+- AdvSync/ECAMSourceOptions.md
+- AdvSync/ECAMClutchOptions.md
+- AdvSync/StopECAM.md
+- Motion/StartPos.md
+- Motion/Wait.md

@@ -1,0 +1,5 @@
+{
+    "TaskId": 23,
+    "Instruction": "Write C++ code to start a relative linear interpolation motion for Axes 3 and 4 with a distance of (-100, 100) and a velocity of 900. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

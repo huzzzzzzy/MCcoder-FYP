@@ -1,0 +1,5 @@
+{
+    "TaskId": 75,
+    "Instruction": "Write C++ code to establish a Normal type E-CAM motion for master Axis 2 and slave Axis 1. Move Axis 2 to -100 with a velocity of 1000. E-CAM table is (-100, 100), (-50, 150), (0, 100), (50, 50), (100, 100), (150, 50) and (250, 150). Start the E-CAM motion. Then, move Axis 2 to 300. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use the master-axis command position as the E-CAM source and do not use a clutch.",
+    "Difficulty": 1
+}

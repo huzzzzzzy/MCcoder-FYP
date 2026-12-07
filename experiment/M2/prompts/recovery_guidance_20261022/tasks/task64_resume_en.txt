@@ -1,0 +1,11 @@
+Task 64: Resolve the center-to-intermediate-point mapping, then retain the 21-segment forward and reverse structure
+
+You have already defined Axes{4,5,2}, 22 endpoints, 21 segment definitions, and BuildPathCommand(reverse), and connected both forward and reverse calls. The next issue is the geometric meaning of PathSegmentSpec, rather than further queries about Stop or capacity limits.
+
+The original task calls coordinates such as (97.071,2.929,0) circle centers, but you store them directly in circleIntermediateTarget. PathIntpl3DCommand explicitly defines this field as a point on the arc, not its center. The code comment that maps the task's center directly to that API field is unsupported. Distinguish S (segment start), E (segment end), C (center), and M (intermediate point on the arc). Under the literal center interpretation, derive the actual M from S, E, C, and the selected arc direction before filling the API. Do not use C unchanged as M. The original task does not specify every arc normal or major/minor-arc choice. If that prevents a unique interpretation, disclose the assumption or task ambiguity instead of silently redefining "center."
+
+Preserve PathWaypoints order and coordinate dimensions: X maps to Axis 4, Y to Axis 5, and Z to Axis 2. Traverse forward segments 21 through 1 in reverse order. Each reverse target is the corresponding forward start; preserve the segment type and arc geometry and pass through its intermediate point in the opposite direction. Do not merely change the last endpoint to the origin or omit consecutive linear segments.
+
+The entire path retains resultant velocity 300, acceleration and deceleration 2000, and starting and ending velocities 0. Keeping enableConstProfile=1 is appropriate. Resolve the geometry first, then check numPoints and array capacities. Submit an implementation supported by the available evidence. If task wording and API semantics conflict, preserve the specific conflict rather than hiding a path difference behind a final return to zero.
+
+Key document: wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md. Focus on circleIntermediateTarget, target, and enableConstProfile; do not reread the entire advanced-motion interface.

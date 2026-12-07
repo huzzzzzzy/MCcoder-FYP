@@ -1,0 +1,25 @@
+Task 77, guidance v2: Remove the compiler-probe forest and implement one explicit Periodic E-CAM setup
+
+Resume the latest saved Program.cpp and Session. The previous English-guided continuation used24 new steps and made two submissions, both build failures. The saved source still contains ProbeTypePrinter, dozens of guessed type/member names, calls such as StartECAM(0.5), and a #if 0 region around the actual task. Do not treat removal of one diagnostic as restoration of the task, or accept an empty body that returns0.
+
+Delete the incomplete ProbeTypePrinter declaration and all its instantiations, the entire PROBE/END PROBE region, fractional-argument overload tests, and the task-disabling #if 0/#endif wrapper. Retain the useful task constants and motion structure and connect the real behavior to RunTask. The previous C3556 errors on decltype(&AdvSync::StartECAM) came from trying to take an overloaded function's address without resolving an overload. The C2065/C2039 errors then came from guessed names. Repeating those probes will not implement E-CAM.
+
+Construct one explicit configuration path whose actual declaration supports table registration, master/slave binding, mode/source/clutch settings, and activation. Saved compiler feedback identifies a StartECAM(int,int[]) overload but does not define an ECAMData memory layout. Do not cast the old struct to int[], pack its documented fields into arbitrary integers, assume the first parameter means channel0, or invent another list of SetECAM* functions. Use only supported declarations from accessible documentation and existing compiler evidence. If the exact setup contract is absent, state which declaration is missing instead of turning an unsupported guess into executable code. No Windows SDK investigation is requested.
+
+Keep all task requirements: master Axis6, slave Axis9, Periodic table(50,100),(100,200),(200,300), MasterCommandPos source, and clutch None. Axis6 starts at command position0, has positive-direction single-turn behavior with encoder range0 to360000 pulses, and moves to absolute300 at velocity1000. Use Trapezoidal, acc=dec=1000, startingVelocity=endVelocity=0. Keep Axes{6,9}. Do not rescale the table to360000, switch to Repeat or Normal, or substitute independent slave positioning.
+
+Read and retain the actual prior single-turn configuration before changing it. The current disabled candidate assumes restoration means SetSingleTurn(false,...); replace that assumption with restoration of the saved settings. Check the documented GetSingleTurn/SetSingleTurn parameters and positive-direction convention. Restore on normal completion and on errors, preserving the first task error if cleanup also fails.
+
+The executable sequence is: save/apply temporary single-turn settings; configure the actual table and master/slave association; start Periodic E-CAM; issue the absolute master move; wait with a finite timeout; stop the actual E-CAM control entity; confirm slave rest; restore single-turn settings. Verify that the slave actually follows the varying table rather than accepting a start print. All required calls must check return codes, and taskSucceeded may become true only after the complete sequence succeeds. Do not hide a failed start, stop, wait, or restore.
+
+Spend continuation steps on this complete implementation and focused feedback repairs. Submit the saved full Program.cpp with native wmx3_submit only if the runner supplies authorized additional budget. Do not use new submissions to enumerate namespaces or overloads, and do not claim the old24-step allowance has reset. The new guidance has not yet been executed.
+
+Focused documents under wmx3_kb/grep_docs/api/wmx3Api/:
+- AdvSync/StartECAM.md
+- AdvSync/ECAMType.md
+- AdvSync/ECAMSourceOptions.md
+- AdvSync/ECAMClutchOptions.md
+- AdvSync/StopECAM.md
+- Config/GetSingleTurn.md
+- Config/SetSingleTurn.md
+- Motion/Wait.md

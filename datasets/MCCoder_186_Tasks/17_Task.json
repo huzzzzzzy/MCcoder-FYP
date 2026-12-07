@@ -1,0 +1,5 @@
+{
+    "TaskId": 17,
+    "Instruction": "Write C++ code to start one relative path interpolation motion command for Axes 7 and 5 with a velocity of 1000. For index values 0, 1, 2, 3, and 4, add a linear point at (10 * j, -10 * j). Each point is a coordinate relative to the common position at which the path command starts; the points are not successive incremental displacements. The expected final relative coordinate is therefore (40, -40). Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

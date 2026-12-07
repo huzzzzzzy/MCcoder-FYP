@@ -1,0 +1,5 @@
+{
+    "TaskId": 80,
+    "Instruction": "Write C++ code to record and execute an API buffer with the following sequence: First, move Axis 3 to a target position of 111 at a speed of 1000. When the remaining time is 8 ms, move to the target position of 222 at a speed of 2000. Finally, when the remaining time is 9 ms, move to the target position of 333 at a speed of 3000. Use Trapezoidal profiles. For the three buffered moves, use acceleration and deceleration values of 1000, 10000, and 10000 axis units per second squared, respectively. Use starting velocities of 0, 1000, and 2000 and ending velocities of 1000, 2000, and 0, respectively, so adjacent moves remain velocity-continuous.",
+    "Difficulty": 2
+}

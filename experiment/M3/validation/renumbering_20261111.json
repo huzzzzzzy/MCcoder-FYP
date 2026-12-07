@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "change": "ReasoningBank method M7 renamed to M3",
+  "old_directory": "experiment/M7",
+  "new_directory": "experiment/M3",
+  "entrypoint": "python eval_test.py --agent m3",
+  "environment_prefix": "M3_",
+  "registry_order": [
+    "m1",
+    "m2",
+    "m3",
+    "m6",
+    "m8"
+  ],
+  "algorithm_changed": false,
+  "normalized_source_matches_before": [
+    "experiment/M3/implementation/mccoder/src/matts.py",
+    "experiment/M3/implementation/mccoder/src/memory.py",
+    "experiment/M3/implementation/mccoder/src/learn_m2_trajectories.py",
+    "experiment/M3/implementation/mccoder/src/__init__.py",
+    "experiment/M3/implementation/mccoder/src/app_MCCoder_M3_eval.py",
+    "experiment/M3/implementation/mccoder/src/learning.py",
+    "experiment/M3/implementation/mccoder/src/m3_experiment.py"
+  ],
+  "m1_m2_source_files_unchanged": 257,
+  "official_vendor_bytes_unchanged": true,
+  "old_task_results_migrated": false,
+  "historical_archives_modified": false,
+  "verification": {
+    "offline_tests_passed": 209,
+    "test_failures": 0,
+    "html_qa_passed": true,
+    "html_slide_count": 9,
+    "real_model_or_device_calls": false
+  },
+  "note": "Existing dated validation JSON retains original M7 names and pre-rename hashes; new runs use M3."
+}

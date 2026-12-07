@@ -1,0 +1,5 @@
+{
+    "TaskId": 120,
+    "Instruction": "Write C++ code to move Axis 7 to the position 550 at a speed of 100000, acceleration of 10000,deceleration of 20000, starting Velocity of 0,and end Velocity of 0, using the native WMX3 Sin profile as the smooth trigonometric implementation of the requested cosine-shaped motion.",
+    "Difficulty": 2
+}

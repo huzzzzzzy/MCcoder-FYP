@@ -1,0 +1,43 @@
+{
+  "stage": "completed",
+  "run_directory": "运行结果/M2/指导恢复/failed4_guided_v2",
+  "summary_file": "运行结果/M2/指导恢复/failed4_guided_v2/summary.json",
+  "verification_file": "运行结果/M2/指导恢复/failed4_guided_v2/final_verification.json",
+  "task_results": [
+    {
+      "task_id": 49,
+      "new_steps": 13,
+      "new_submissions": 1,
+      "execution_ok": true,
+      "strict_passed": false,
+      "post_run_assessment": "Compiled and returned success at position180, but strict DTW is nonzero. All four velocity-confirmation waits timed out and their false return values were ignored; full triggered-velocity behavior is not verified."
+    },
+    {
+      "task_id": 75,
+      "new_steps": 24,
+      "new_submissions": 1,
+      "execution_ok": false,
+      "strict_passed": false,
+      "post_run_assessment": "Compiled but stopped at the missing/unsupported E-CAM configuration path before the final master move; no slave following established."
+    },
+    {
+      "task_id": 77,
+      "new_steps": 20,
+      "new_submissions": 3,
+      "execution_ok": false,
+      "strict_passed": false,
+      "post_run_assessment": "Compiled but did not configure or start E-CAM; ordinary master motion and setting restoration do not satisfy the Periodic E-CAM task."
+    },
+    {
+      "task_id": 78,
+      "new_steps": 24,
+      "new_submissions": 1,
+      "execution_ok": false,
+      "strict_passed": false,
+      "post_run_assessment": "Compiled but explicitly reported unmet E-CAM configuration requirements; stopped after the initial master move."
+    }
+  ],
+  "independent_semantic_review_calls": 0,
+  "full_task_acceptance_count": 0,
+  "source_preparation_manifest_preserved": true
+}

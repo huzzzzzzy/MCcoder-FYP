@@ -1,0 +1,11 @@
+第 32 题：保留四段圆弧实现，核对段间衔接后提交
+
+你已经写好了 RunCircularSegment、RunCircularInterpolationSequence，并在任务主体调用了它。现在按“检查现有实现并首次编译”的方向继续，不需要重新设计圆弧算法。
+
+本题用 Axis 2、3，四段按顺序是：圆心 (50,0) 逆时针、圆心 (75,0) 逆时针、圆心 (25,0) 顺时针、圆心 (50,0) 顺时针。每段扫角都是 180 度，梯形速度 1000，加减速度各 10000，起止速度为 0。当前 CenterAndLengthCircularIntplCommand 正好对应“圆心＋扫角”，arcLengthDegree 的单位是度，不要再转换成弧长或弧度。clockwise 为 0/0/1/1 的设置与四段方向一致。
+
+接着检查 RunCircularSegment 的等待覆盖了两个插补轴，下一段从上一段结束位置开始。段与段之间不要加回零命令，也不要要求最终必须回到原点；题目要求的是依次执行这四个半圆。保留当前 Axes{2,3}，这样模板初始化和日志会覆盖两轴。
+
+GetAxisStatus 的命令位置字段是 posCmd。actualPos 可以作为反馈输出，但无需为打印字段再扩展一轮大范围搜索。完成这些局部核对后，保存 Program.cpp 并调用无参数 wmx3_submit；若有编译错误，再针对真实报错修复。上次仅因预算停止，这份实现还没有真实编译结果。
+
+可查的接口位置：wmx3_kb/grep_docs/api/wmx3Api/Motion/CenterAndLengthCircularIntplCommand.md，以及 wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md。

@@ -1,0 +1,11 @@
+第 234 题：先修错误的圆弧过点与手写逆向表，再提交
+
+这份候选已连接到 BuildPathIntpl3DCommand，但存在具体几何问题，不能只检查终点回零。先处理 GetForwardPathSegments 中第8和第14段：圆心的 Z 都是-50，半径50，45度过点的 Z 应在圆心基础上加 50/sqrt(2)。当前写的是 -ArcIntermediateOffset；按你的 ArcIntermediateOffset=50/sqrt(2) 定义，应写成 -50.0+ArcIntermediateOffset。对应的 X 或 Y 仍是150+ArcIntermediateOffset。圆心到过点的半径要与起终点半径一致，不能仅凭坐标看着平滑就接受。
+
+第二，重做 GetReversedPathSegments 的生成方式。正向第18段从(0,0,-200)回到原点，所以逆向第一段从原点回(0,0,-200)；下一段应先沿直线回(0,150,-200)，之后才反走第16段圆弧到(0,200,-150)。当前表第二项直接用了圆弧去(0,150,-200)，把该弧放在了错误起点上，后续段也发生错位。
+
+建议记录每个正向段的起点 P[i]、终点 P[i+1]、类型和弧上过点，然后按 i=17到0 生成反向段：目标填 P[i]，类型沿用原段，圆弧复用原过点。保留全部18个反向段，不要把标成 reverse of 18/17、reverse of 6/5 的连续直线擅自合并，也不要用一条回零直线补足末尾。
+
+本题轴顺序是9、10、7，合成速度320、加减速2000，起止0；最终命令是18正向＋18逆向，保留有限有界等待和至少50ms末态。先完成这两处确定的几何修正，再首次提交。若接口报错，按真实返回局部修复，不改变题面几何来迎合日志。
+
+circleIntermediateTarget 的含义见 wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md。

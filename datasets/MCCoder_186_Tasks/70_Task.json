@@ -1,0 +1,5 @@
+{
+    "TaskId": 70,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 1 and Axis 4 at a velocity of 1100. The points are: (200, 0), (200, 200), (0, 200), (0, 0), and (200, 200). The sample distance is 50. The smoothRadius is 10. The acceleration limit for each axis is 8800. The velocity limits are 700 for Axis 1 and 500 for Axis 4. Use a composite acceleration of 2000 axis units per second squared; the stated value of 8800 remains the separate per-axis acceleration limit. Stop when the path buffer is empty.",
+    "Difficulty": 1
+}

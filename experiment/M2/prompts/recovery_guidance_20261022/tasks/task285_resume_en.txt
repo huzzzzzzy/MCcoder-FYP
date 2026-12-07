@@ -1,0 +1,11 @@
+Task 285: Implement the 400ms remaining-time condition and Axis3 absolute action
+
+There are no task edits yet. The last run already read RemainingTime and StartSinglePos, which form this task's main flow. Use them to implement it now. Register Axes{3,4} and assemble event ID3 in RunTask rather than searching for nonexistent Motion/Profile or PosCommand/_overview paths.
+
+Monitor Axis4 with timeMilliseconds=400, invert=0, and disableIdleAxisTrigger=1. Use StartSinglePos to move Axis3 to absolute 360, velocity 650, acceleration/deceleration 6000, and starting/ending velocities 0. Do not use StartSingleMov and reinterpret 360 as a relative increment; the task requires an absolute position.
+
+After creating and enabling the event, move Axis4 toward absolute 3100 with the same profile. The event starts Axis3, while Axis4 continues its source motion. RemainingTime=400ms is a controller motion-state quantity, not a main-thread delay of 400ms before starting the action axis.
+
+Confirm that the event action occurred before waiting for both axes to finish. Command-position change on the action axis or supported event status can prevent initial Idle from being accepted as completion. Disable the event after one activation while retaining its definition, then remove it after motion completion. Preserve an overall bounded deadline and at least 50ms final observation. Implement this execution path, then call wmx3_submit.
+
+Read the already identified CoreMotionEventInput/InputFunctionArguments/RemainingTime.md and CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md under wmx3_kb/grep_docs/api/wmx3Api/.

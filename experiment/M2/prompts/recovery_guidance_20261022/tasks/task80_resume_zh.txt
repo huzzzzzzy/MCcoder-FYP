@@ -1,0 +1,15 @@
+第 80 题：修首段参数和状态字段，保留 Buffer 条件接续
+
+当前已经录制了三条 StartPos 和两条 RemainingTime 条件等待，也已有执行、运动等待与释放。请直接修这份实现，优先处理三个具体位置。
+
+第一，首段 RecordBufferedPosCommand 当前写成了 (Axis3,111,1000,1000,10000,0,1000)，其中 dec=10000 与题面第一段“加速度和减速度均1000”不一致，应将首段 dec 改为1000。后两段保持：222 的速度2000、加减速10000、起止1000/2000；333 的速度3000、加减速10000、起止2000/0。
+
+第二，打印终点时写了 axisStatus.commandPos，CoreMotionAxisStatus 文档中的字段是 posCmd。只改读取这个状态对象的地方；模板日志配置 input.axisOptions.commandPos 属于另一个结构，不能全文件盲目替换。
+
+第三，WaitForApiBufferToFinish 现在只凭 remainingBlockCount<=0 返回。应结合本次录制的 blockCount、execBlockCount 和 errorCount，确认录制块确实执行完成，再等待 Axis3 的最后运动到位。不要让 Execute 后尚未更新的空状态被当作完成，也不要在队列或轴仍工作时 Halt/Free。
+
+本题的先后关系必须由 Buffer 中的 RemainingTime 8ms、9ms 条件控制。不要改成主线程 sleep(8)/sleep(9)，也不要在前两条运动后插普通完成等待把速度连续性打断。第一段起速0终速1000，第二段1000到2000，第三段2000到0，保留这条衔接链。
+
+修改后直接首次提交。若 SDK 对某段轮廓参数返回明确错误，保留实际反馈再处理，不能私自把中间端速全改为0来换取运行成功。
+
+文档：wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md、CoreMotionAxisStatus/_overview.md、ApiBuffer/Wait.md。

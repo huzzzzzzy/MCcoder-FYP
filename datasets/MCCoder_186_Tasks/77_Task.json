@@ -1,0 +1,5 @@
+{
+    "TaskId": 77,
+    "Instruction": "Write C++ code to create a Periodic E-CAM table for master Axis 6 and slave Axis 9 using the pairs (50, 100), (100, 200), and (200, 300). Axis 6 begins at command position 0 and is configured for positive-direction single-turn motion with an encoder range of 0 to 360000 pulses. Use MasterCommandPos as the E-CAM source and no clutch. Start the E-CAM, move Axis 6 to the absolute position 300 at a speed of 1000, wait for completion, stop the E-CAM, and restore the temporary single-turn setting. Use a Trapezoidal motion profile. Apply 1000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

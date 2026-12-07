@@ -1,0 +1,17 @@
+Task 200: Repair IO declarations and preserve the Output 1.0 / Axis 9 event lifecycle
+
+The Session used 24 steps and one submission. Io in helper parameters such as WriteRecordedOutput and in RunTask causes cascading undeclared-helper/io errors. IoEventInput is also undeclared. Consistently check the available IO, IOEventInput, and nested enum spellings; existing training compilation evidence supports uppercase module types. Change the necessary SDK declarations, not the template's IoBitAddress, address constants, or established output-writing logic.
+
+Keep Output 1.0, event ID 2, Axis 9 relative +140, velocity 500, acceleration/deceleration 6000, and a Trapezoidal profile with zero starting/ending velocities. All writes, readbacks, event input, and logging must use byte 1, bit 0. The distance is relative, so check the final position against the actual initial position plus 140.
+
+Preserve high level for at least 40 ms, creation and arming while high, then low level for at least 40 ms. Use Output as the NotIOBit source and set invert explicitly. Do not drive low before arming. To execute once while keeping the event for explicit removal after motion, use EventOption.singleShot=false and disableAfterActivate=true. These options do not belong inside StartSingleMov parameters.
+
+WaitForEventMotionCompletion must establish actual activation and completed motion; initial Idle is insufficient. Use a bounded completion deadline, explicitly remove event 2 afterward, and hold the final state for at least 50 ms. An arbitrary event-query error does not prove disappearance or activation.
+
+Aim for a full-candidate submission within four new steps after local type repairs. Compilation success must be followed by actual checks of IO ordering, one motion action, and cleanup.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md

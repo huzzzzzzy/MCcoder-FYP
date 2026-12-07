@@ -1,0 +1,33 @@
+第229题：保留已经落盘的36段实现，修正Wait参数限定后取得首次提交反馈
+
+你正在接续第229题当前的24步中断会话。此前没有调用过wmx3_submit，所以没有编译或运行反馈，不能把它称为已经编译失败。当前Program.cpp已经设置Axes{4,5,2}，写入了MakeForwardSegmentSpecs、ComputeArcIntermediate、BuildCompletePath、MakePathAxisSelection、ExecutePathInterpolation，RunTask的TASK_BODY也已经调用ExecutePathInterpolation。保留这些实现，不要从空模板重写。
+
+先处理一个能从源码和SDK签名直接定位的问题：ExecutePathInterpolation末尾声明了const AxisSelection axisSelection = MakePathAxisSelection()，随后把&axisSelection传入Motion::Wait。当前文档的有界等待重载是Wait(AxisSelection *pAxisSelection, unsigned int waitTimeMilliseconds)，指针参数不是const。把该局部对象改成非const的AxisSelection，再保留Wait(&axisSelection,timeoutMs)并检查返回码；不需要用const_cast，也不要为这一个限定符问题重写整个等待流程。这是静态核对发现的接口不一致，是否还有其他编译问题要由首次提交确认。
+
+你的圆弧构造思路与这次题面是一致的：题面明确给出的center是真实圆心，circleIntermediateTarget要求的是圆弧经过点，不能把圆心原样填进去。ComputeArcIntermediate已经用起点相对圆心的半径向量、右手单位法向和正90度扫角求中点；第2段应经过约(92.67766953,7.32233047,0)，这是按本题起点(75,0,0)、圆心(75,25,0)计算的几何核对值，不是运行日志或参考轨迹。
+
+BuildCompletePath目前先保存18段正向的start/target，再倒序生成返回段：反向target取对应正向start，圆心不变，normal取反，再由同一函数计算正90度弧。保留这个统一约定；不要在normal取反之外又把同一角度再取负，造成两次反向。也可以复用正向圆弧已经计算出的intermediate，因为同一路径逆行仍经过同一点。返回部分第一段应从原点到(0,0,-100)，第二段到(0,75,-100)，最后一段回到原点；不能只把正向终点列表倒序，也不能省略返回路径。
+
+提交前只做与当前实现有关的简短核对：
+- 轴坐标顺序保持4、5、2，正18段加反18段，共36段，圆弧共12段。
+- path.numPoints=36、enableConstProfile=1；建议显式设置enableAutoSmooth=0，保持题目给定几何，不增加Pause段。
+- 共享profile[0]使用Trapezoidal，速度220、加减速度各2000、整条路径起止速度0。现有字段设置可以保留；如确需统一构造，可使用wmx3Api::Profile::SetupTrapezoidal(220.0,2000.0,2000.0,0.0,0.0)，Profile属于wmx3Api，不是AdvMotion内的类型。
+- 使用一次AdvancedMotion.advMotion->StartPathIntpl3DPos(&path)提交完整36段，保留已有CheckApi<AdvancedMotion>返回码检查；正反向交接处不另发命令、不增加停止或停留，也不重启轮廓。
+- 保留一次三轴共同的30000ms有界等待。现有末态保持200ms已经满足至少50ms的要求，不必为缩短这段代码另做修改。
+- 状态成员使用posCmd、velocityCmd、opState；现有posCmd已修正，不要重新改回commandPos或cmdPos。保留终点检查与错误处理，不把指令位置等同于实际位置。
+
+你第24步又查了StartPathIntpl3DPos是否需要CreatePathIntplBuffer。手册明确：未显式创建时，首次路径命令会尝试分配maxPathInterpolateAppendPoints的默认缓冲；当前常量为512，36段在此容量之内。显式预分配可以用于确定性初始化，但不是这道题首次提交的必要前置步骤。不要为尚未出现的缓冲错误继续泛查或引入lookahead、rotation等另一套接口。
+
+请把上述必要修正保存到Program.cpp后，尽快调用原生wmx3_submit工具，无参数，取得第一次真实编译运行反馈。若返回具体成员、类型或运行错误，再围绕该反馈定向修复和重提交。不要靠删除几何检查、缩减题目动作、手动改日志或口头宣称成功来结束。初始化、日志和失败停止清理沿用现有模板，ProgramTemplate.cpp保持只读。
+
+需要核对时直接使用这些已确认的文档路径：
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md
+wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md
+
+本提示词不增加或重置Steps。仅在恢复运行器已提供追加预算时，沿保留的原Session副本继续，分别记录原24步、实际新增步骤和提交结果。当前还没有经过本提示指导后的执行证据。

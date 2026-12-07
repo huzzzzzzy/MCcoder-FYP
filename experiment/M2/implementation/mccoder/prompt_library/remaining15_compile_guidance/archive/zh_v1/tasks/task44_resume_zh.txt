@@ -1,0 +1,14 @@
+第44题：修复Axis8触发命令声明，保留双轴插补和动作等待
+
+原会话24步、1次提交，最后错误集中在RunTask的Motion::TriggerPosCommand triggeredPos声明。先修这个类型及其触发绑定，不要重写已经具备的双轴线性插补和WaitForTriggeredAxisAtTarget。
+
+Axis4、5仍线性插补到(100,50)，合成速度1000，加减速度10000；Axis8的触发动作仍为绝对200、速度1000及相同加减速度。保留当前以Axis4为触发参考、DistanceToTarget=20的设置，明确这是现候选的触发轴选择，不要悄悄改成其他轴的距离或主线程估计的欧氏距离。
+
+用普通PosCommand及独立Trigger组织Axis8命令，按当前实际支持的绑定入口或启动重载接入。替代接口尚需定点确认，禁止只把TriggerPosCommand换成另一个猜测名称。确保Axis8条件在源插补经过阈值前已布置，不要加入多余sleep或先等插补完成，避免漏掉20的触发窗口。
+
+保留WaitForTriggeredAxisAtTarget对waitingForTrigger、Idle和目标位置的联合检查，以及Axis4、5的轴组完成等待；检查三轴均在Axes和日志登记中。争取新增第4步前首次提交，成功后打印各轴实际终点，不能只看Axis4、5完成就认定Axis8已触发。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartLinearIntplPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md

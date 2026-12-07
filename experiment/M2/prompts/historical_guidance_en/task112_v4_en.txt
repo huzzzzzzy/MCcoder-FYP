@@ -1,0 +1,51 @@
+Task 112 engineering guidance v4: Fix premature API Buffer cleanup using actual completion conditions
+
+Resume again from a copy of the same original session stopped after 24 steps. Do not treat the previous attempt's 10 additional steps as this attempt's budget. The original Program.cpp may still have an empty task body. Keep initialization/logging and implement the body. The issues and requirements below come from the previous trial; they do not mean this copy already contains its generated functions.
+
+Observed previous failure: generated RunBufferedTask recorded initial positioning, event setup, two-axis interpolation, and the output pulse into one buffer. After Execute it only called Motion::Wait(allAxes), then RemoveEvent, Halt, FreeApiBuffer, and reported success. The log reached only Axis2=150, Axis1=0.105, Axis3=0.145, with no high level on Output1.2. Compilation success and process return code 0 did not prove task completion.
+
+Implement the key semantics: ApiBuffer.Execute waits only for buffer execution to start; Motion::Wait waits only for current axes to stop and cannot prove later buffered commands have been issued. Do not replace buffer-drain checks with one axis-idle wait. Separate exception cleanup from successful completion. Timeouts, buffer errors, and endpoint mismatches must fail; do not swallow an exception and set taskSucceeded=true.
+
+Use these phases instead of mixing events and pulses into the initial buffer.
+
+Phase1: Buffer only Axis2 to 150 and its wait.
+- Register Axes{1,2,3}, IOOutputs{{1,2}}, and initially lower Output1.2. The event and log monitor Output, not Input.
+- CreateApiBuffer and StartRecordBufferChannel; record Axis2 absolute target150, velocity1000, Trapezoidal, acc=dec=10000, startingVelocity=endVelocity=0, and CoreMotion.motion->Wait(2). EndRecordBufferChannel, then Execute.
+- Poll ApiBuffer.GetStatus(channel,&status) in the main thread with a finite timeout. Require a successful API result and fail on status.errorCount>0. Confirm processing of all blocks only when status.blockCount>0, status.remainingBlockCount==0, and status.execBlockCount>=status.blockCount all hold. remainingBlockCount==0 or stopped axes alone is insufficient.
+- A possible polling structure, subject to current SDK declarations and compilation:
+  while (before the completion deadline) {
+      check the GetStatus return code;
+      if (status.errorCount > 0) fail;
+      if (status.blockCount > 0 && status.remainingBlockCount == 0
+          && status.execBlockCount >= status.blockCount) break with buffer drained;
+      wait briefly and read again;
+  }
+  Fail if the deadline expires before the buffer drains.
+- After draining, wait for Axis2 to stop and confirm posCmd approximately150 and opState Idle. Release the initial buffer and continue only after these checks.
+
+Phase2: Configure the event through normal calls, outside recording.
+- Event ID is5. IOEventInput monitors Output1.2=1, with Output source, byte=1, bit=2.
+- Use CoreMotionEventOutput::StartSingleMov for Axis2 relative +260, velocity1100, Trapezoidal, acc=dec=10000, starting/ending velocities0. relative target is260, not410; do not issue an extra main-thread StartMov.
+- Explicitly control lifecycle with EventOption: singleShot=false, disableAfterActivate=true, enable=false, followed by EnableEvent(5,1). A sustained high level must not repeatedly start the relative action. Retain the event until explicit removal after completion.
+
+Phase3: Complete interpolation, the pulse, and event motion through normal calls.
+- Move Axis1 and Axis3, in that order, by absolute linear interpolation to (80,110), resultant velocity1500, Trapezoidal, acc=dec=10000, starting/ending velocities0. Wait for actual interpolation completion, then read status and confirm both endpoints and rest.
+- SetOutBit(1,2,1), confirm high with IO.GetOutBit, hold at least0.2 seconds, then SetOutBit(1,2,0) and confirm low. GetOutBit's output parameter is unsigned char; do not pass bool*.
+- Wait for the event-driven Axis2 relative move to finish. Idle before event motion begins is not completion. Finally require posCmd approximately150+260=410 and stopped state.
+- Before success, verify Axis1=80, Axis2=410, Axis3=110, all stopped, Output1.2 low, with no duplicate main-thread event action. A position tolerance around0.001 is acceptable without changing targets.
+- Only after these checks, RemoveEvent(5) and set success. No buffer blocks should remain pending in the normal path. On exceptions, make best efforts to stop axes, reset output, remove the event, release buffers, and report failure.
+
+Check every required API return code and bound all polling. Do not change the task/targets, write logs manually, suppress errors, or stop logging early to obtain a successful-run status. Keep original log collection and use actual motion/IO results as completion evidence.
+
+Focus on implementing these completion conditions and submitting for actual compilation/execution. Do not repeatedly search confirmed axes, event ID, bit addresses, targets, or profiles. Look up only genuinely missing types/fields. Runtime SDK is3.7; use IO and IOEventInput rather than copying older Io spellings.
+
+Documents under wmx3_kb/grep_docs/api/wmx3Api/: ApiBuffer/Execute.md, ApiBuffer/GetStatus.md, ApiBufferStatus/_overview.md, ApiBuffer/Halt.md, Motion/Wait.md, EventControl/SetEvent.md, EventOption/_overview.md, CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md, and Io/GetOutBit.md. These support the APIs; do not read this task's reference program or reference log.
+
+
+Task 112 v4 supplemental guidance: Connect the existing Halt-then-free helper and verify immediately
+
+The actual run compiled and printed "API buffer executed 3 of 3 blocks" and "Axis 2 posCmd=150 opState=0", establishing that first-phase buffer-drain and endpoint checks worked. It then returned 295 at FreeApiBuffer(after phase 1) because the buffer remained in execution state. The SDK explicitly disallows Free on an executing buffer: drained does not mean Halted.
+
+Program.cpp now contains FreeTaskBuffer and FreeTaskBufferNoThrow, but Phase1 still directly calls CheckApi(FreeApiBuffer) after WaitForApiBufferToFinish and WaitForAxisSettled. Replace that call site with FreeTaskBuffer(apiBuffer,"after phase 1"). In FreeTaskBuffer, check Halt first, then use the already implemented bounded release retries. Do not ignore a required Halt error. Exceptional cleanup may use NoThrow, without letting undefined-event cleanup warnings hide the primary failure.
+
+This round permits at most 3 model Steps. Keep all other task logic and real logging. Make only the targeted call-site and required return-code changes, then immediately verify with wmx3_submit. Do not resume broad searches or rewrite the program. Success requires Axis1=80, Axis2=410, Axis3=110 and the high/low pulse on output1.2, not merely the first motion.

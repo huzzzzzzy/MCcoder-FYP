@@ -1,0 +1,5 @@
+{
+    "TaskId": 112,
+    "Instruction": "1. Write C++ code to Record and execute an API buffer: move Axis 2 to position 150; 2. set an event that triggers a relative position command for Axis 2 with a distance of 260 and a velocity of 1100 when IO Output 1.2 equals 1. The event ID is 5. 3. execute linear interpolation of Axis 1 and Axis 3 to (80, 110) at a velocity of 1500; 4. set IO output bit 1.2 to 1, wait 0.2 seconds,then set it to 0. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use a velocity of 1000 axis units per second for the initial buffered Axis 2 move.",
+    "Difficulty": 3
+}

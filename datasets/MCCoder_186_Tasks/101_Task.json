@@ -1,0 +1,5 @@
+{
+    "TaskId": 101,
+    "Instruction": "Write C++ code to get the System status 'Engine State' for the entire system; If it is Communicating, move Axis 1 to 111.1, otherwise, move to 0.1. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

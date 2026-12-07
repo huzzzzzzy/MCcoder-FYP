@@ -1,0 +1,5 @@
+{
+    "TaskId": 18,
+    "Instruction": "Write C++ code to set IO output bit 0.7 to 1, sleep for 0.1 seconds, then set it to 0.",
+    "Difficulty": 1
+}

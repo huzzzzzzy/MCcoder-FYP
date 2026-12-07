@@ -1,0 +1,5 @@
+{
+    "TaskId": 71,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 1 and Axis 5 at a velocity of 1600, with a sample distance of 50 and an angle tolerance of 11 degrees. The path consists of 18 equal-angle linear chords that form a counterclockwise circle of radius 100 centered at (-100, 0). It starts at (0, 0), does not duplicate the starting point as the first buffered point, and returns to (0, 0) at the eighteenth point. Use a composite acceleration of 4000 axis units per second squared and stop when the path buffer is empty.",
+    "Difficulty": 1
+}

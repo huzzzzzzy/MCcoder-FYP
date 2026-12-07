@@ -1,0 +1,3 @@
+# TwoDPitchErrorCompensationFreePositionData
+
+- [wmx3Api::TwoDPitchErrorCompensationFreePositionData](wmx3Api/TwoDPitchErrorCompensationFreePositionData/_overview.md)

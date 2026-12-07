@@ -1,0 +1,9 @@
+# Keyword search, traversal, source reading, CLI and MCP use the standard library.
+# Reused vector search:
+numpy
+# Existing MCCoder query-embedding client:
+requests
+python-dotenv
+# Rebuilding from the existing project corpus/vector store only:
+beautifulsoup4
+chromadb

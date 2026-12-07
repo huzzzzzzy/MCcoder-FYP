@@ -1,0 +1,11 @@
+Task 283: Implement the Axis2-to-Axis1 remaining-time event from the empty template
+
+Axes, TASK_MEMBERS, and TASK_BODY are still empty. Register Axes{1,2}, reuse the template's initialization, GetAxisStatus, and error handling, and connect this event flow to RunTask instead of continuing to query status fields.
+
+Use event ID 1 with an input monitoring Axis2: RemainingTime=300ms, invert=0, disableIdleAxisTrigger=1. Use StartSinglePos as output: Axis1 to absolute 320, trapezoidal velocity 550, acceleration/deceleration 6000, and starting/ending velocities 0. Event ID, source axis, and action axis are three distinct roles; fill them accordingly.
+
+Create and enable event 1 first, then start Axis2 toward absolute 2700 with the same 550/6000/6000/0/0 profile. Disabling idle-axis triggering prevents activation before the source starts, when its remaining time is 0. Do not replace the event with a main-thread sleep followed by an Axis1 command, or wait for Axis2 to finish before handling it.
+
+For one activation, EventOption.disableAfterActivate=true with singleShot=false retains the definition for explicit RemoveEvent after completion. After starting the source, confirm Axis1's event action occurred, then wait for both axes. Wait on Axis1 before it starts returns immediately and is not evidence of event execution. Share one bounded completion deadline, remove event 1 afterward, and retain at least 50ms final observation.
+
+The needed fields are documented in wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md, CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md, and EventOption/_overview.md. Implement this flow and submit.

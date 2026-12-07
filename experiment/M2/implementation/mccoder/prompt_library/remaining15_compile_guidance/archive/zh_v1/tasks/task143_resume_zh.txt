@@ -1,0 +1,17 @@
+第143题：局部替换触发命令表达，保留事件保护和-300目标
+
+原会话24步、1次提交，失败集中在Motion::TriggerPosCommand axis10TriggeredCommand不存在。首段Motion::PosCommand、ConfigureEventBeforeAxis10Move和EventRemovalGuard已写出，优先保留它们，只适配后段命令与Trigger的实际绑定方式。替代方法签名尚未在本次审阅中确认，禁止把猜测类型直接当作修复完成。
+
+本题与141的区别必须保留：Axis10后段绝对目标是-300，不是-500；首段仍为-1000、速度600，RemainingDistance=500触发后段，后段速度1000，加减速度10000、梯形起止0。
+
+Axis10启动前创建并启用Axis2事件，条件仍是Axis10命令位置+100，动作Axis2到-200、速度1000。Axis10从0走负向路径不会经过+100；如实区分“条件事件设置成功”和“动作实际发生”。不得改触发位置、额外加入正向运动，或把Axis2初始Idle解释为已经完成事件动作。
+
+保留事件guard及有界等待。题面未指定事件ID，若使用自动分配或ID冲突回退，须只处理明确冲突；ConfigureEventBeforeAxis10Move当前对任意SetEvent错误都尝试自动ID，不应因此掩盖参数或接口错误。显式RemoveEvent失败时仍应正确保留清理信息，不能先释放guard跟踪再无条件当作已删除。
+
+争取新增第5步前提交，完成后打印Axis10实际终点、Axis2实际位置和真实事件状态；保留失败反馈，不删除条件事件或清理步骤。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md

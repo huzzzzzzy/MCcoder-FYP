@@ -1,0 +1,67 @@
+# wmx3Api::Motion::OverrideDec
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: method family
+Owner: wmx3Api::Motion
+
+Aliases:
+- wmx3Api::Motion::OverrideDec
+- OverrideDec
+- wmx3Api::Motion
+- WMX3APIFUNC OverrideDec(PosCommand *pPosCommand);
+- Motion
+- WMX3APIFUNC OverrideDec(unsigned int numCommands, PosCommand *pPosCommand);
+
+## Signatures
+
+```cpp
+WMX3APIFUNC OverrideDec ( PosCommand * pPosCommand )
+```
+
+```cpp
+WMX3APIFUNC OverrideDec ( unsigned int numCommands , PosCommand * pPosCommand )
+```
+
+## Overload 1
+
+```cpp
+WMX3APIFUNC OverrideDec ( PosCommand * pPosCommand )
+```
+
+Source: classwmx3_api_1_1_motion.html#a151b2c4bcc924846b60e6d1000fa8ab0
+
+Override the deceleration of an axis currently executing a position, jog, or velocity command.
+
+Parameters [in] pPosCommand A pointer to an object of the PosCommand class that contains the override deceleration. Parameters other than axis and dec in profile are ignored.
+
+Remarks
+
+This function overrides the deceleration of an axis that is executing one of the following position, jog, or velocity commands:
+
+StartPos / StartMov Pause (when pausing a StartPos / StartMov command) StartJog StartVel
+
+The profile of the command will remain unchanged, except the starting velocity of the profile will be ignored and the override will be executed from the current velocity.
+
+## Overload 2
+
+```cpp
+WMX3APIFUNC OverrideDec ( unsigned int numCommands , PosCommand * pPosCommand )
+```
+
+Source: classwmx3_api_1_1_motion.html#a0b0a40f22a6a1e36523ca3d187667f9e
+
+Override the decelerations of multiple axes currently executing position, jog, or velocity commands.
+
+Parameters [in] numCommands The number of overrides. Each override commands a single axis. [in] pPosCommand A pointer to an array of objects of the PosCommand class that contain the parameters of the override. The number of objects in the
+array must be equal to numCommands.
+
+Remarks
+
+This command executes the OverrideDec function for multiple axes.
+
+This function returns an error if any of the commanded axes cannot execute the override. An error is returned if any of the commanded axes are in Idle state.

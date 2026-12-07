@@ -1,0 +1,5 @@
+{
+    "TaskId": 38,
+    "Instruction": "Write C++ code to set an event that triggers a relative position command for Axis 8 with a distance of 130 and a velocity of 1000 when IO Output 0.1 equals 0. The event ID is 5. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

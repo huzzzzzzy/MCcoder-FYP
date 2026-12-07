@@ -1,0 +1,5 @@
+{
+    "TaskId": 157,
+    "Instruction": "Write C++ code to move Axis 7 to the position -99 at a speed of 1000 using a TwoVelocityJerkRatio profile. The acceleration and deceleration are both 10000 axis units per second squared. The acceleration jerk ratio and deceleration jerk ratio are both 0.5. Use 5000 axis units per second as the second velocity. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

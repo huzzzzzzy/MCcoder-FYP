@@ -1,0 +1,5 @@
+{
+    "TaskId": 81,
+    "Instruction": "Write C++ code to record an API buffer that moves Axis 9 by +50 and Axis 1 by +60 at a speed of 1300 and waits for both moves. Execute the buffer once and wait for both axes to finish. While the channel remains active, call Rewind so that WMX3 rewinds and executes the buffer a second time; wait for both axes again before halting and freeing the buffer. Starting from zero, the expected final command positions are 100 for Axis 9 and 120 for Axis 1. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,11 @@
+Task 32: Keep the four-arc implementation, check segment transitions, then submit
+
+You have already implemented RunCircularSegment and RunCircularInterpolationSequence and called the sequence from the task body. Continue by checking the existing implementation and obtaining its first compilation result; there is no need to redesign the arc algorithm.
+
+Use Axis 2 and 3. The four segments, in order, are: center (50,0), counterclockwise; center (75,0), counterclockwise; center (25,0), clockwise; center (50,0), clockwise. Each sweep is 180 degrees, with a trapezoidal velocity of 1000, acceleration and deceleration of 10000, and starting and ending velocities of 0. CenterAndLengthCircularIntplCommand matches the center-and-sweep representation. arcLengthDegree is in degrees; do not convert it to arc length or radians. The clockwise values 0/0/1/1 match the required directions.
+
+Check that RunCircularSegment waits for both interpolation axes and that each segment starts at the preceding segment's endpoint. Do not insert homing commands between segments or require the final position to be the origin; the task requires these four semicircles in sequence. Keep Axes{2,3} so that template initialization and logging cover both axes.
+
+The command-position member returned by GetAxisStatus is posCmd. actualPos may be printed as feedback, but do not start another broad search just to choose a print field. After these local checks, save Program.cpp and call the native wmx3_submit tool with no arguments. Fix any actual compiler errors afterward. The previous run stopped because of its budget; this implementation has no actual compilation result yet.
+
+Relevant interfaces: wmx3_kb/grep_docs/api/wmx3Api/Motion/CenterAndLengthCircularIntplCommand.md and wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md.

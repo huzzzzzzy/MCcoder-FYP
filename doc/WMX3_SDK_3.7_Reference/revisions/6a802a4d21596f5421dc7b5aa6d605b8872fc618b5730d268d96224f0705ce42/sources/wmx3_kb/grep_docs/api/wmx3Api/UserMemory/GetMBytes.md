@@ -1,0 +1,43 @@
+# wmx3Api::UserMemory::GetMBytes
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: method family
+Owner: wmx3Api::UserMemory
+
+Aliases:
+- wmx3Api::UserMemory::GetMBytes
+- GetMBytes
+- WMX3APIFUNC GetMBytes(unsigned int addr, unsigned int size, unsigned char *pData);
+- wmx3Api::UserMemory
+- UserMemory
+
+## Signatures
+
+```cpp
+WMX3APIFUNC GetMBytes ( unsigned int addr , unsigned int size , unsigned char * pData )
+```
+
+## Documentation
+
+```cpp
+WMX3APIFUNC GetMBytes ( unsigned int addr , unsigned int size , unsigned char * pData )
+```
+
+Source: classwmx3_api_1_1_user_memory.html#a671ac3bdce02bd8e10287960187de1d5
+
+Get the value of multiple user memory bytes.
+
+Parameters [in] addr The byte address of the head byte. [in] size The number of bytes to get. [out] pData A pointer to a unsigned char array that will receive the data. The size of the array must be greater than or equal to the size
+parameter.
+
+Remarks
+
+The maximum number of bytes that this function can read per function call is maxUserMemoryReadWriteBytes . If this size is exceeded, an error will be returned. To read a greater range of the user memory space, call this function multiple
+times.
+
+This function does not read the specified data atomically. If the data is overwritten by another thread at the same time, partially updated data may be read.

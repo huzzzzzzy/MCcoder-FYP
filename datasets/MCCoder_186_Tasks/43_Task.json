@@ -1,0 +1,5 @@
+{
+    "TaskId": 43,
+    "Instruction": "Write C++ code to execute an absolute position triggered linear interpolation. Linearly interpolate Axis 3 and Axis 6 to (200, 100) at a velocity of 1000 with acceleration and deceleration of 10000. When the completed distance of Axis 3 reaches 100, linearly interpolate them to (-50, -100). Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,30 @@
+# wmx3Api::AdvSync::ClearECAMMaster
+
+SDK version: 3.7
+
+Kind: method family
+Owner: wmx3Api::AdvSync
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+Compatibility status: compile_checked_signatures
+
+Aliases:
+- wmx3Api::AdvSync::ClearECAMMaster
+- ClearECAMMaster
+- wmx3Api::AdvSync
+
+## Signatures
+
+```cpp
+WMX3APIFUNC ClearECAMMaster(int masterChannel);
+```
+
+## 编译核验
+
+声明来自当前安装 SDK 的头文件，对应调用形式已通过 MSVC C++17 检查。
+默认参数取自头文件，编译记录验证显式传参的可调用性。其余语义说明沿用基底资料。
+
+- `AdvancedMotionApi.h` 第 213 行，探针 `p0165`。
+
+[迁移汇总](../../../guide/sdk37-compat/compiler_audit.md)
+

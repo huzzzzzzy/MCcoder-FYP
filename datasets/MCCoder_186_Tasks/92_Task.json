@@ -1,0 +1,5 @@
+{
+    "TaskId": 92,
+    "Instruction": "Write C++ code to set the In Pos Width parameter of Axis 10 to 0.234. Then check if In Pos Width equals 0.234, if it does, move Axis 10 to 234, otherwise move it to -234. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

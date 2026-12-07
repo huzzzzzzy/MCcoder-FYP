@@ -1,0 +1,16 @@
+{
+  "generation_base": "M2",
+  "history_mode": "experience_first_graph_tools",
+  "retrieval_policy": "experience_first",
+  "memory_mode": "online",
+  "graph": {
+    "hops": 2,
+    "seed_k": 2,
+    "experience_k": 2,
+    "graph_weight": 0.2,
+    "max_neighbors": 40,
+    "max_reference_nodes": 4,
+    "max_prompt_bytes": 60000,
+    "query_conditions": {}
+  }
+}

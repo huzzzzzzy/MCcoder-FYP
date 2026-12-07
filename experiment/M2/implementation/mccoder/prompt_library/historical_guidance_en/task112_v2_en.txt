@@ -1,0 +1,13 @@
+Task 112: Complete the body in three phases: initial Buffer motion, event action, and two-axis interpolation
+
+Program.cpp is still an empty task template, with Axes and IOOutputs unset. Set Axes to {1,2,3} and register Output1.2 as IOOutputs{{1,2}}. It is an output bit; event monitoring and logging must both use Output as the source. Preserve template initialization and implement the task in RunTask.
+
+Use clear phases. First, record Axis2 absolute positioning to 150 in API Buffer, with velocity 1000, trapezoidal acceleration/deceleration 10000, and starting/ending velocities 0, followed by its completion wait. End recording, Execute, and confirm completion of the buffer and first motion before proceeding. This makes 150 the relative starting point for the event action and avoids interrupting an unfinished first move.
+
+Second, ensure Output1.2 is low and create event ID=5. Its input is Output1.2=1. Its CoreMotionEventOutput::StartSingleMov output moves Axis2 relative +260, velocity 1100, acceleration/deceleration 10000, and starting/ending velocities 0. Fill relative target with 260, not the final absolute position. With this sequence, Axis2's final command position is 150 plus 260. Create and enable the event before raising the output.
+
+Third, use absolute linear interpolation to move Axis1 and Axis3, in that dimension order, to (80,110), resultant velocity 1500, trapezoidal acceleration/deceleration 10000, and starting/ending velocities 0. After that motion, set the same Output1.2 to 1, hold for 0.2 seconds, then set it to 0. The event must start Axis2's +260 action; do not issue an additional motion from the main thread. After the event motion completes, remove event5 and release this task's Buffer.
+
+Match IO SDK types to the current 3.7 environment. Existing training compiler feedback indicates IO/IOEventInput rather than old Io/IoEventInput; check nested enums against their actual declarations. Do not complicate event creation, waiting, and cleanup to record all later behavior in one buffer. Implement these phases and failure cleanup, then obtain actual compilation/runtime feedback.
+
+Relevant documents under wmx3_kb/grep_docs/api/wmx3Api/: ApiBuffer/Wait.md, EventControl/SetEvent.md, CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md, and IO event-input structures. IO documentation may retain older spellings.

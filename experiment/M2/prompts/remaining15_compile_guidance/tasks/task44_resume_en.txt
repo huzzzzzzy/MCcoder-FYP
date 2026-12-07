@@ -1,0 +1,14 @@
+Task 44: Repair the Axis 8 trigger binding while retaining interpolation and completion checks
+
+The Session used 24 steps and one submission. The compilation failure is concentrated at Motion::TriggerPosCommand triggeredPos in RunTask. Preserve the existing two-axis interpolation and WaitForTriggeredAxisAtTarget helper while repairing this declaration and its trigger binding.
+
+Axes 4 and 5 must still interpolate to (100,50), with composite velocity 1000 and acceleration/deceleration 10000. Axis 8 must move to absolute 200 at velocity 1000 with the same acceleration/deceleration. Preserve the current candidate's choice of Axis 4 as the trigger reference and DistanceToTarget=20. Do not silently substitute another axis or a main-thread estimate of Euclidean distance.
+
+Express the Axis 8 move with PosCommand plus a separate Trigger and the actual supported binding/start interface. A replacement signature still requires focused confirmation; merely renaming the rejected type is not a repair. Arrange the condition before the source interpolation passes the threshold. Do not add sleeps or wait for interpolation completion before arming the triggered move.
+
+Keep the joint checks of waitingForTrigger, Idle, and target position in WaitForTriggeredAxisAtTarget, along with the Axes 4/5 group wait. Ensure all three axes are registered for initialization and logging. Aim for the first new submission within four steps. Report all actual final positions; completion of Axes 4/5 alone does not prove the Axis 8 action occurred.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartLinearIntplPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md

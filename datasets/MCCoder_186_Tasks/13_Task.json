@@ -1,0 +1,5 @@
+{
+    "TaskId": 13,
+    "Instruction": "Jog Axis 13 for 1 second with a velocity of 90, then jog for 1 second with a velocity of -90, repeating this back-and-forth motion 4 times. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

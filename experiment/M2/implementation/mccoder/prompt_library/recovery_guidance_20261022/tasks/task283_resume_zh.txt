@@ -1,0 +1,11 @@
+第 283 题：从空模板落地 Axis2→Axis1 的剩余时间事件
+
+当前 Axes、TASK_MEMBERS、TASK_BODY 都未填。先登记 Axes{1,2}，复用模板提供的初始化、GetAxisStatus 和错误处理，直接把本题事件流程接进 RunTask，不要继续只查询状态字段。
+
+本题事件ID为1，输入监控的是 Axis2：RemainingTime=300ms，invert=0，disableIdleAxisTrigger=1。输出使用 StartSinglePos：Axis1 到绝对320，梯形速度550、加减速6000、起止0。事件ID、源轴、动作轴是三个不同角色，构造时按这组关系填写。
+
+先创建并使能事件1，再启动 Axis2 到绝对2700，同样用速度550、加减速6000、起止0。把 idle 触发关闭，是为了防止源轴尚未起动、剩余时间为0时就提前触发。不要用主线程 sleep 到某个时间后直接启动 Axis1，也不要先等 Axis2 运动结束才处理事件。
+
+一次动作可以通过 EventOption 的 disableAfterActivate=true 实现，配合 singleShot=false 保留定义，完成后显式 RemoveEvent。启动源轴后，先确认 Axis1 的事件动作已发生，再等两轴完成；单独对尚未起动的 Axis1 调 Wait 会立即返回，不能作为事件已执行的证据。整段完成等待共用有限期限，最后移除事件1并保留至少50ms末态。
+
+需要的字段已有明确文档：wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md、CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md、EventOption/_overview.md。按这条骨架补齐实现后提交。

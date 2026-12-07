@@ -1,0 +1,5 @@
+Prioritize the specific interface issue blocking implementation. Identify whether you need the owning class, function signature, structure field, enum value, or lifecycle, then query the corresponding API documentation directly. Use existing results when sufficient instead of broadening the search.
+
+If a search or read returns a path error, correct it using the accessible directories and returned locations; do not repeat the same invalid path. Examples illustrate composition. Verify declarations and field meanings against documentation applicable to the environment and actual compiler feedback. Disclose version conflicts rather than treating guesses as confirmed facts.
+
+Apply the information to Program.cpp. Once no known critical gap remains, make the first wmx3_submit and use actual feedback to decide whether repairs are needed. Do not keep querying details that do not affect the current task.

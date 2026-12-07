@@ -1,0 +1,11 @@
+Task 288: Only axis metadata exists; implement the event body rather than looking for completed helpers
+
+Program.cpp only changes Axes to {6,7}; TASK_MEMBERS and TASK_BODY remain empty. There are no completed event helpers to call. Implement the source motion and event action using the template's initialization, GetAxisStatus, and error handling.
+
+Use event ID6 to monitor source Axis7 remaining time 550ms. Action Axis6 moves to absolute -420. Configure CoreMotionEventInput::RemainingTime with axis=7, timeMilliseconds=550, invert=0, disableIdleAxisTrigger=1. Configure CoreMotionEventOutput::StartSinglePos with axis=6, target=-420, trapezoidal velocity 800, acceleration/deceleration 6000, and starting/ending velocities 0. Event ID6 happens to equal action axis6, not the source axis; keep the monitored axis correct.
+
+Call SetEvent requesting ID6, initially disabled and configured to disable after activation while retaining its definition, then explicitly EnableEvent. Only after enabling succeeds, command Axis7 to absolute 3700 with profile 800/6000/6000/0/0. The main thread must not start Axis6 directly; the event must start the action axis.
+
+After source motion starts, confirm the event actually started the action, then wait for Axis6 and Axis7 under the same bounded deadline. Remove event 6 explicitly and retain at least 50ms final observation. On errors, clean up only events this task actually created. An immediate Wait return on a stationary axis is not action-completion evidence. Do not let the template's final taskSucceeded=true take effect after an empty body.
+
+Targeted documents: wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md, CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md, and EventControl/SetEvent.md. Implement the sequence in RunTask, then submit for the first time.

@@ -1,0 +1,37 @@
+第230题：轴组和AdvancedMotion对象已经就位，现在把路径构造与RunTask调用写入文件
+
+你正在接续第230题当前的24步中断会话。此前0次wmx3_submit，没有编译或运行反馈。当前Program.cpp只完成了准备性修改：Axes已经设成{5,6,3}，并在Wmx3Lib之后声明了AdvancedMotion Wmx3Lib_adv{&Wmx3Lib}。TASK_MEMBERS和TASK_BODY仍然只有占位注释。第24步刚加上模块对象，下一步应落实任务主体，而不是再次确认模块名、对象生命周期或重复通读模板。
+
+沿用现有轴组和Wmx3Lib_adv。建议把题面18段正向路径写成一张小段表，每项只保存line/arc、终点、圆心和右手单位法向；从(0,0,0)累计记录各段起点。这道题速度240、加减速度各2000，坐标第0、1、2维分别驱动Axis5、Axis6、Axis3。不要套用其他题的220或280速度，也不要改变坐标顺序。
+
+题面的center是真实圆心，SDK的circleIntermediateTarget是圆弧经过点，两者不能直接互填。对正向90度圆弧，令u=start-center、n=题面给定的单位法向，可以直接用mid=center+(u+cross(n,u))/sqrt(2)得到45度经过点，再写入circleIntermediateTarget。三个平面的法向分别是+Z、+Y、-X。第2段的起点(90,0,0)、圆心(90,30,0)、终点(120,30,0)，对应中点约(111.21320344,8.78679656,0)。这个数只用于核对几何方向，不是运行数据。
+
+先生成正向18段，并把每段start、target及圆弧mid保存下来。再按正向索引17到0逆序生成18段返回路径：反向终点取该正向段的start，段类型保持，圆弧经过点沿用该正向段的mid。交换起终点并保留同一经过点已经表示沿同一圆弧倒走，不需要再另造圆心或给不存在的SDK字段设置方向。反向第一段是原点到(0,0,-120)，第二段到(0,90,-120)，最后一段回到原点。保留全部直线和圆弧，不用一条直线替代返回段。
+
+在TASK_MEMBERS写入段表、必要的三维计算和命令填充函数；在TASK_BODY中实际调用完成这条路径的函数。使用AdvMotion::PathIntpl3DCommand，目标数组和圆弧经过点数组均按[坐标维度][段索引]填写。设置：
+- axis[0]=5、axis[1]=6、axis[2]=3，numPoints=36；正反合计12个圆弧段。
+- enableConstProfile=1、enableAutoSmooth=0，不增加Pause段。
+- profile[0]=wmx3Api::Profile::SetupTrapezoidal(240.0,2000.0,2000.0,0.0,0.0)。Profile是wmx3Api下的类型；该函数返回Profile对象，不是WMX3错误码，不要把它交给CheckApi。
+
+仅调用一次Wmx3Lib_adv.advMotion->StartPathIntpl3DPos(&path)，以CheckApi<AdvancedMotion>检查其返回码。完整36段共用一条合成速度轮廓，正反向交接处不分开提交、不等待停稳、不停留、不重启轮廓。
+
+完成等待使用非const的AxisSelection对象，设置axisCount=3和axis[0..2]={5,6,3}，调用Wmx3Lib_cm.motion->Wait(&selection,timeoutMs)，以CheckCoreMotion检查返回码。正确的AxisSelection文档是wmx3Api/AxisSelection/_overview.md；Wait接收AxisSelection*，不要把const对象地址传进去，也不要改用无超时重载。等待成功后至少保持50ms，再用已有GetAxisStatus报告三轴posCmd、velocityCmd和opState，确认返回原点并停止。成员名不是commandPos或cmdPos，Idle枚举是OperationState::Idle。
+
+现有模板已经有<cmath>、<vector>、<algorithm>和<thread>；只有确实使用std::array或智能指针时，才补对应<array>或<memory>，不为风格整理扩大修改范围。现有GetAxisStatus、CheckCoreMotion、CheckApi和统一失败停止清理可以直接复用。不要另写一套设备初始化或采样系统。
+
+36段低于当前512点默认路径缓冲容量。CreatePathIntplBuffer手册说明，未显式分配时首次路径命令会尝试创建默认缓冲，因此不必先围绕缓冲管理继续探索；若实际提交返回分配或容量错误，再根据该错误处理。
+
+请优先把完整实现和RunTask入口写入Program.cpp，确认保存成功后调用原生wmx3_submit，无参数，取得真实反馈。不能只定义路径辅助函数而不调用，也不能提交占位主体后把模板返回码0当成完成。出现具体编译或运行错误后，再做针对性修改并重提交；保留题目全部动作、有限超时和最终观察要求。原模板、原24步记录及日志文件不手工修改。
+
+可直接定位的文档：
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md
+wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md
+
+本提示词不增加或重置Steps。仅在恢复运行器已提供追加预算时，从原Session副本继续，分别记录原24步和新增步骤。以上是工程指导，当前没有指导后的编译运行结果。

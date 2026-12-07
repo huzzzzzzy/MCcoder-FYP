@@ -1,0 +1,33 @@
+Task 229: Keep the saved 36-segment implementation, fix the Wait qualifier, and obtain the first submission result
+
+Continue task229's current session stopped after 24 steps. No wmx3_submit has been called, so there is no compilation or runtime feedback; do not call it a compilation failure. Program.cpp already registers Axes{4,5,2} and implements MakeForwardSegmentSpecs, ComputeArcIntermediate, BuildCompletePath, MakePathAxisSelection, and ExecutePathInterpolation. RunTask's TASK_BODY calls ExecutePathInterpolation. Preserve this implementation rather than restarting from an empty template.
+
+First fix a specific mismatch identified from the source and SDK signature: ExecutePathInterpolation ends with const AxisSelection axisSelection = MakePathAxisSelection(), then passes &axisSelection to Motion::Wait. The documented bounded overload is Wait(AxisSelection *pAxisSelection, unsigned int waitTimeMilliseconds); its pointer is not const. Make this local AxisSelection non-const and retain Wait(&axisSelection,timeoutMs) with return-code checking. Do not use const_cast or rewrite the wait flow for this one qualifier. This is a static interface check; the first submission must establish whether other compilation issues exist.
+
+Your arc construction matches this task: center is the actual circle center, while circleIntermediateTarget is a point on the arc. Do not fill it directly with the center. ComputeArcIntermediate already uses the start-relative-to-center radius, right-hand unit normal, and positive 90-degree sweep. Segment2 should pass approximately (92.67766953,7.32233047,0), derived from start (75,0,0) and center (75,25,0). This is a geometry check, not an execution log or reference trajectory.
+
+BuildCompletePath saves the 18 forward starts/targets, then generates return segments backward: reverse target is the forward start, center is unchanged, normal is negated, and the same positive-90-degree routine computes the arc. Keep that convention; do not also negate the angle and reverse twice. Reusing the forward intermediate point is also valid for traversal of the same arc backward. The first return segment goes from the origin to (0,0,-100), the second to (0,75,-100), and the last to the origin. Do not merely reverse the endpoint list or omit the return path.
+
+Make only these brief checks relevant to the current implementation:
+- Axis order remains 4,5,2. There are 18 forward plus 18 reverse segments, 36 total, including 12 arcs.
+- path.numPoints=36, enableConstProfile=1; explicitly setting enableAutoSmooth=0 is recommended. Preserve geometry and add no Pause segments.
+- Shared profile[0] uses Trapezoidal, velocity 220, acceleration/deceleration 2000, and whole-path starting/ending velocities 0. Existing field assignments may remain. If a constructor is needed, use wmx3Api::Profile::SetupTrapezoidal(220.0,2000.0,2000.0,0.0,0.0); Profile belongs to wmx3Api, not AdvMotion.
+- Submit the complete 36 segments through one AdvancedMotion.advMotion->StartPathIntpl3DPos(&path) and retain CheckApi<AdvancedMotion>. Do not add a command, stop, dwell, or profile restart at the forward/reverse junction.
+- Preserve one shared three-axis bounded wait. The existing 200ms final hold satisfies at least 50ms and need not be shortened.
+- Status fields are posCmd, velocityCmd, and opState. posCmd is already corrected; do not change it back to commandPos or cmdPos. Keep endpoint checks and error handling, and distinguish command position from actual position.
+
+At step24 you again queried whether StartPathIntpl3DPos needs CreatePathIntplBuffer. The manual says the first path command attempts a default allocation of maxPathInterpolateAppendPoints when no buffer was explicitly created. Its current value is 512; 36 segments fit. Explicit allocation may provide deterministic initialization but is not required before this task's first submission. Do not keep searching for hypothetical buffer errors or introduce lookahead/rotation interfaces.
+
+Save the necessary fixes in Program.cpp and promptly call native wmx3_submit with no arguments for the first actual compilation/runtime feedback. Address concrete member/type/runtime errors with targeted fixes and resubmissions. Do not finish by deleting geometry checks, reducing actions, editing logs manually, or asserting success verbally. Keep template initialization, logging, and failure-stop cleanup; ProgramTemplate.cpp remains read-only.
+
+Confirmed documents:
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md
+wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md
+
+This prompt does not add or reset Steps. Continue from the preserved original Session copy only when the recovery runner supplies additional budget. Record original 24 steps, actual new steps, and submission results separately. There is no execution evidence from this guidance at its preparation point.

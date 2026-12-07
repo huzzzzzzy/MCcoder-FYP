@@ -1,0 +1,11 @@
+Task 284: Apply the SetEvent documentation to the Axis3-to-Axis2 action
+
+This task stopped at an empty template. Although EventOption and SetEvent have been read, there are no registered axes or execution entry. Set Axes to {2,3}, zero-initialize task-specific event input, output, and option objects, and start implementing the behavior.
+
+Use event ID 2, source Axis3, and action Axis2. Do not monitor Axis2 merely because the event ID is also 2. The input is Axis3 remaining time 350ms with idle triggering disabled. The output moves Axis2 to absolute 340. Both axes use trapezoidal velocity 600, acceleration/deceleration 6000, and starting/ending velocities 0. Fill all these values into the expanded RemainingTime and StartSinglePos parameters.
+
+Request ID2 through SetEvent, then EnableEvent, then command Axis3 to absolute 2900. Do not separately issue StartPos for Axis2 from the main thread; the event output must start it. The source continues to its own 2900 while the action axis finishes at 340; do not overwrite their commands with each other.
+
+Use options that disable after activation and remove after completion: EventOption.singleShot=false, disableAfterActivate=true, initially disabled, followed by explicit Enable. Start the source only after creation and enabling succeed. On a required-call failure, follow the error path rather than printing success and continuing. Observe the event action, wait for both axes under one bounded deadline, remove event 2, and hold for at least 50ms.
+
+The SetEvent documentation is already available. Fill the parameters and connect RunTask instead of reading the entire example library again. Submit the completed flow for the first time.

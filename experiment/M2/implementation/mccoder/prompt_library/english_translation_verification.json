@@ -1,0 +1,521 @@
+{
+  "status": "passed",
+  "task_count": 37,
+  "task_variant_count": 64,
+  "new_task_translations": 49,
+  "new_generic_translations": 5,
+  "existing_english_task_prompts_unchanged": 15,
+  "active_chinese_sources_with_english_counterparts": 44,
+  "all_english_bodies_checked": 69,
+  "baseline_files_compared": 3248,
+  "baseline_files_unchanged": 3241,
+  "intentionally_updated_indexes_and_readmes": [
+    "experiment/M2/prompts/training_remaining3_guidance/guidance_manifest.json",
+    "experiment/M2/prompts/task231_current_resume/guidance_manifest.json",
+    "experiment/M2/prompts/recovery_guidance_20261022/engineer_reviews.json",
+    "experiment/M2/prompts/recovery_guidance_20261022/README.md",
+    "experiment/M2/prompts/recovery_guidance_20261022/task_hints.json",
+    "experiment/M2/prompts/task64_continuous_guidance_20261023/README.md",
+    "experiment/M2/prompts/task64_continuous_guidance_20261023/guidance_manifest.json"
+  ],
+  "all_changed_originals_preserved_byte_for_byte_in_archive": true,
+  "original_chinese_prompt_files_unchanged": 89,
+  "historical_run_inputs_sessions_code_logs_scores_unchanged": true,
+  "training_experience_indexes_and_source_catalogs_unchanged": true,
+  "lexical_check_scope": "Numeric-value sets and code-like identifiers retained; this is a translation guard, not a proof of execution or task correctness. Each translation was also reviewed against its source for sequence, signs, coordinates, constraints, and version-specific caveats.",
+  "model_api_calls": 0,
+  "embedding_calls": 0,
+  "vm_submissions": 0,
+  "translation_pairs": [
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/nudge_during_task_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/nudge_during_task_en.txt",
+      "source_sha256": "bce96171a2a687e14928f15d385367c98f05e05d8d7996aa295b9ef74c88730b",
+      "english_sha256": "41e7c74173e6dc4595b8b43348bbcdf7ca4b3d9af7717ed4ab96515dc409981b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/focus_retrieval_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/focus_retrieval_en.txt",
+      "source_sha256": "eddbc7e6b51b45aaaa9a1b96e7ea700c3c0066b2c618a6e1f1bf60b86b23fe98",
+      "english_sha256": "367af39be3abf0d718aa1682fd7853052f1468c4ca2f93823a43be80670abc41",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/after_compaction_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/after_compaction_en.txt",
+      "source_sha256": "330e5df261b983656ae579cb2718537963ed4a84218188ab2b67e45dcae54291",
+      "english_sha256": "ecbab757c14ddacd0eb4f0e318ad62f3c0b6d692435922370ca6d4fa8738645b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/resume_after_budget_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/resume_after_budget_en.txt",
+      "source_sha256": "b745a011e40a60a32e94d4fb9d465a76803a8362763eed47376a4f30b87dbef5",
+      "english_sha256": "75b828a2da6f45179baa87c614d7fe984965a88e8478b33725d1267e594c04d7",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/finish_task_body_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/finish_task_body_en.txt",
+      "source_sha256": "821d01114c9b345c297a1e14cc6a67d350ac91ced3e477f3147c175e6893c62a",
+      "english_sha256": "e29b87471d31503acf0b0aa2a4fec084b2da904348ab2a001d672027dc360d47",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task287_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task287_resume_en.txt",
+      "source_sha256": "1e43f08879c39c601f9476a1d996e493d9be5578d95bec2c5bf20f80247ce7c8",
+      "english_sha256": "9a24f3054feee5c812da57e4212d363c52e0104ca9f9b188dab236199d2ed9f1",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task283_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task283_resume_en.txt",
+      "source_sha256": "e634b8d23b3cda8454a96de49dd61db6cb6bedb31a66bda4d7e8ec95b2246f9e",
+      "english_sha256": "39c96b9162c76cc986009210e1bf4f0d103ee1cc8090b3b4749b560dc951f4eb",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task132_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task132_resume_en.txt",
+      "source_sha256": "5f5cec164727214149d8580e0a4784344e781be941e28cca128226910c72274a",
+      "english_sha256": "82037946a55147d1465e146af119fbaa348f5eb0d753ec9b1c1fd580fd2b2140",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task68_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task68_resume_en.txt",
+      "source_sha256": "877b22d4624308ef5460413f509a31c95908c3485987fccca09dfee4862b83dd",
+      "english_sha256": "51427644e34046ef291d85b32c82e6420d5f9950d3ccc8892ae63a28774f3c3d",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task284_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task284_resume_en.txt",
+      "source_sha256": "bf58ec1678973666ae9edfbccb2040aed1d62f4449072cdf33605c0564e40015",
+      "english_sha256": "8ca7efb35b9998ea2d301635ebefd1ea01fbdb378be3abb2222a595d648521e9",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task32_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task32_resume_en.txt",
+      "source_sha256": "23128d017adc9072ae5c4f4add9d262fd96bd165021e11ba55c8ec9aa04abd29",
+      "english_sha256": "01e2f353f0479f2804f40b4537e1776033f99e25394660006354dd511f6791c7",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task233_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task233_resume_en.txt",
+      "source_sha256": "6c9af7b6d00790f8e3907d68e5d7f7823974697550b1e121fd455f21a0819374",
+      "english_sha256": "5bce748f28a81742c14d0c94d4bef357d22b5efcbb76da0c41472fdc487a38ea",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task234_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task234_resume_en.txt",
+      "source_sha256": "864b04e4fcae5ce07279b40dd1762f1896fa30a74a7e92ba331b5d0f0e6366dc",
+      "english_sha256": "cfe939adeda69baeeb33acab51fc0326c65834d80e517fab3ea87bd5c6793eec",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task112_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task112_resume_en.txt",
+      "source_sha256": "7a2930891bbad324373b3cd9845b9b19c5f1dd2a5f215e92db83dff5f557b423",
+      "english_sha256": "9c4138caa2f0783b62c03b0bd82394507f7c387e48a38891e416bf5f9888504b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task64_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task64_resume_en.txt",
+      "source_sha256": "909761cc3273ada43b6419ab39dd08f5e42c44bfa415d9027091a8e82a05cd79",
+      "english_sha256": "f912b6c1675a18f94ff85be2d8acdc50d97361603a24e38f239254b8e077c315",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task231_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task231_resume_en.txt",
+      "source_sha256": "f1b80ae4542b91b1c1e11cc51337c9c682fb74f016b5b3e3aa4e1a19694d17fd",
+      "english_sha256": "03f0516c469db69413f554c2a703c9ab882be966d6ce627b766e30c5a36b0dc8",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task288_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task288_resume_en.txt",
+      "source_sha256": "73f31043f094ac9d40ab156fc16eeadfe5bb5bbc8a807f36a754e89582964362",
+      "english_sha256": "8e36eaf8f59cab3e8cd31818e15117c5ec4422c798b63f5db17b17e86e078e76",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task80_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task80_resume_en.txt",
+      "source_sha256": "f285f9f90c28996c9315b54fcb37374bbf6b81fecb337ff305abf85b57a65dc7",
+      "english_sha256": "641cb7bd2e48556f0549045681db0d49c9987a9b9dad36632daeea633f11940a",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task140_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task140_resume_en.txt",
+      "source_sha256": "95712d2b12725546f7bcc3fce7e77eadfbf5fa54269ba696438cd5dfd5d9a02e",
+      "english_sha256": "c185c716430aef0784a67cdf413c0ea1b9485602a76f573a00db7ca714b1ec89",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task201_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task201_resume_en.txt",
+      "source_sha256": "1d528fa7cf0db7012ccf129d86728ee66b36d8b2456d624508ce70e0d4e8adee",
+      "english_sha256": "b62d8e8d6f6da99cd8caf98b571cf2f1401b2a3c2c93b43ecf712fa098a880e1",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task285_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task285_resume_en.txt",
+      "source_sha256": "136b5db26bbf4f75aacfac03853c9bb2e1dc733b7b5295de1180a5f4a79a6db6",
+      "english_sha256": "f0b6671c515075a203631ba9fabe209ef12b1c9db53f968a4366e2907a169b76",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task199_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task199_resume_en.txt",
+      "source_sha256": "7368179e2938a37d81030d40e734788062bd3d2951224fa9262f02274cfd1351",
+      "english_sha256": "dc30556e65100afae54a4797d324da165723b7899117b28f7b63554578750c90",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task202_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task202_resume_en.txt",
+      "source_sha256": "20fb39c9958022d77d7b6e79b69c52a3f70d7f08b16b4177b6189cb7f444ffc7",
+      "english_sha256": "d441f1a0700e0453266849656f8c5fdad57df2c3d3cac1f7b7509188a5c1c103",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task286_resume_zh.txt",
+      "english": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task286_resume_en.txt",
+      "source_sha256": "ad1c799d096e161bcb7dca681339520430783c83fe9b135b37c364011868164a",
+      "english_sha256": "d38b9cf54e6c358c9183f91e7759b2369ad60ed2ffe2167f72681c4f0f68cdf1",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/task64_continuous_guidance_20261023/task64_resume_zh.txt",
+      "english": "experiment/M2/prompts/task64_continuous_guidance_20261023/task64_resume_en.txt",
+      "source_sha256": "f9f9db1d02a64482432e9a7f02b0f8ff15851917621a609047f556a3d21b2fe6",
+      "english_sha256": "989505811aae2fa0066f40aaf758373cca467c201e3f0ab480c29a77897a1130",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/training_remaining3_guidance/task229_resume_zh.txt",
+      "english": "experiment/M2/prompts/training_remaining3_guidance/task229_resume_en.txt",
+      "source_sha256": "28dfccebdc9a8782851dc2b960701ee03959d3437b8000cecdfe974e5a1ec8af",
+      "english_sha256": "8c0eeaf0d94a61128613d8eb8043df9bb97e7fc9388a128b4665370fdb26d3ff",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/training_remaining3_guidance/task230_resume_zh.txt",
+      "english": "experiment/M2/prompts/training_remaining3_guidance/task230_resume_en.txt",
+      "source_sha256": "8b987bc70710094fcc8a85b0f95cca08426af331c7bc0b6782917e380a058b10",
+      "english_sha256": "6fda10cfd5b08715eeaf6e831642bd83d1ef52fc60d51ad78453580da0fa6a77",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/training_remaining3_guidance/task232_resume_zh.txt",
+      "english": "experiment/M2/prompts/training_remaining3_guidance/task232_resume_en.txt",
+      "source_sha256": "baa88e0a26c33fa8202546012b07033a94fbd6dea2b6d101521cd4b383187fe9",
+      "english_sha256": "f5293dc0bb7dfa78f1e06e9f15bb50b74f99284a20abe970167c1cabb27c44c2",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "experiment/M2/prompts/task231_current_resume/engineer_guidance_zh.txt",
+      "english": "experiment/M2/prompts/task231_current_resume/engineer_guidance_en.txt",
+      "source_sha256": "63ad88b631b74ad54c55daa2973bc839a624ea7107e919e010b2edcb05ba8fca",
+      "english_sha256": "69e4110854bd8d082f3439b4d0c929e0a98a0d54e91bec5ee7936683478ed681",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task32_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task32_resume_en.txt",
+      "source_sha256": "6864fbf937c8f0ec3b42f7859db35f052767fa66a77119a4b335f05d007a60fc",
+      "english_sha256": "9243f15db61103bdff01e968c9dc9311a3477f088d68a2036c7260a27f9ac997",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task64_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task64_resume_en.txt",
+      "source_sha256": "4d51b08ade7f770de640e6802b26216dfe98fd56adb739d2ad842ee786eef2a8",
+      "english_sha256": "308416bd0de92ffcbdde9c69eb28d8a236fc845a7eb8e3a6183b2124a225484c",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task68_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task68_resume_en.txt",
+      "source_sha256": "ed5f9ef05b609109bcefc08335d91c92d1f8a416fb756a47ba91aeef4795edfa",
+      "english_sha256": "d7aa708f32a5f23c75ccea1bc01b79b5316508f1138d124af4efa20aed542438",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task80_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task80_resume_en.txt",
+      "source_sha256": "0da1e3a20ce2c34ba2ccdbdbffc46050147ba3a9fd580e58f686c9332adc41ad",
+      "english_sha256": "fbf7ae3ee9229ba5bbdf7c38b5ff175f1b3219c4aa1ce766fa94bf7385aa0717",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task112_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task112_resume_en.txt",
+      "source_sha256": "ca24d07a18b6e5036c8ece9f9341a42326ab24f4a21d92e6230f4b144a397b8d",
+      "english_sha256": "4f99badbe6dbe8ac187e38c599221ffe2808c2e011e45116998fbfbd74dc3d45",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task132_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task132_resume_en.txt",
+      "source_sha256": "59ff7b744f753d66399f885a71b0bf6786cbe4ca0f2d82f7d31ec7c0931768e4",
+      "english_sha256": "c125d6c36b252120f1f92cb686745672afef00d01ec197ca48dfa7627afcd15e",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task140_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task140_resume_en.txt",
+      "source_sha256": "4b9405281bdf416f0efe34343ac7394d2e44b216f018c8331139b25eeeb4d4f8",
+      "english_sha256": "5143caa322a554357e2e7af98a38f25fb798058b04368df8a1f4885d1258be2d",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task199_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task199_resume_en.txt",
+      "source_sha256": "6c284c6c3babc4c0885a7c9faf3022b8f50b0f00eb2293506969071a362ea585",
+      "english_sha256": "1fc7e059c5a245116b518a995a91589612fd7cc594ecd791f28818604d671491",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task201_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task201_resume_en.txt",
+      "source_sha256": "fe528ed1357f09cb5b9fa05c4ac0330133baceb4d8553c312757f780fff23f29",
+      "english_sha256": "28fbda00a45458e8ae6429633d3e1cbad131a17be53ad2e768df99fbbc710778",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task202_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task202_resume_en.txt",
+      "source_sha256": "23a925143acdb4a5a114fddbdec98f5ff8f26ece51a34558a511885ee8a2f066",
+      "english_sha256": "715d2b93127ef84503d3b0a7d41fad60393866476f26022498e1402a77657a9b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task231_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task231_resume_en.txt",
+      "source_sha256": "0236a685c4b988bd09f0edab26408ce32cd8756389bbe80b86670bc293e1e736",
+      "english_sha256": "3f1bc7f14975c282ca0fc236f99e084fa4480331448e470802f134874d025e03",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task233_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task233_resume_en.txt",
+      "source_sha256": "dd9971a656c89f3d0c20ccef92e8a16c9e43368de4620be9a5fdd7cefe6e7b80",
+      "english_sha256": "8bc40895c24adfb42920467ae56db7a1708726509f0a719c4a8ef10f3fe085a6",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task234_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task234_resume_en.txt",
+      "source_sha256": "2ba5a6cc4ae53940b30aa952cd240d4686dd75c4922a5724a77fa6a0ace2f807",
+      "english_sha256": "dfdd57545b5a251bf8fa17192db62a835aa4d9160dff09e2400e8714456b981c",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task283_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task283_resume_en.txt",
+      "source_sha256": "9fe7d5d19d762e001bf89460a001860fdde607674b4bbf45d0d5495f5348ff3f",
+      "english_sha256": "b192cd09f289a257d4d4caeab01a334183d158e1069d4b4319ca0fa59fa59477",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task284_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task284_resume_en.txt",
+      "source_sha256": "925754e4cc6a2d98f788c82415a7d2b541e0041009433a321cedf70cddd834b7",
+      "english_sha256": "cfa1d786555b5d6830e817a1311f826dff1128f9a5ff52921031cf8ee5ee5ecb",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task285_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task285_resume_en.txt",
+      "source_sha256": "745f1388a01a60224014128935534582ff877a21d997665cb5c23be6b671cb5d",
+      "english_sha256": "a592832f6006cee05b8a06b8246503682329dcc74553cb45125ed3d3a928aaef",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task286_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task286_resume_en.txt",
+      "source_sha256": "eb5f2ec05be251e85f6b8825744be8d76704f56304e0764543bf4deeebcc6abf",
+      "english_sha256": "3f3138373deeb016bcd3085cb034a52d8afee570724e63d7e4fe40d796033d5b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task287_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task287_resume_en.txt",
+      "source_sha256": "ab1fcceccee463b71e94fce2e2e6ee111968e6d1a7b8531edf45ce017345c32c",
+      "english_sha256": "1d2079eb5bb66c6be22232569454e0340d4c5fc4544ed9d17000081effd8563c",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/m2_task_specific_guidance_20261022/before/tasks/task288_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/draft_v1/task288_resume_en.txt",
+      "source_sha256": "2c9c48ed4ead728850e7b72a636837575e3e5746a0f382c0fbb0e0db72893f89",
+      "english_sha256": "62bb6e6a90f6c84621e009e20ca958ba39aa840698abbd3a2a413ec040fe8e68",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "运行结果/M2/指导恢复/guided_remaining16/inputs/task112/engineer_guidance_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task112_v2_en.txt",
+      "source_sha256": "bd5cf952a7de8c9d0c5370dc16df862794097a563bccc6b6c48bda830b5a4808",
+      "english_sha256": "737843304eb1edcdb41cd8f31bf9ecef87e79d96fb83c198d7d6ae5ccb20dff9",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "运行结果/M2/指导恢复/task112_guidance_v3/inputs/task112/engineer_guidance_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task112_v3_en.txt",
+      "source_sha256": "327aa57a87fd505c2d6a79c2664757cc4270f6781a14c5129bfee66c1fb89f3f",
+      "english_sha256": "de80e0ee37774903d455c53430d579b16f2cb7338ab22c1dd7fcfbd2af342aab",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "运行结果/M2/指导恢复/task112_guidance_v5/engineer_guidance_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task112_v5_en.txt",
+      "source_sha256": "415193fbceb49529b67cffa6a6359d1bb17a559831c918290eadd05ac5abc744",
+      "english_sha256": "4f55595500ec4906c06bfe9f6ad50cd86faa362e4bdd5b14362cd35719de5ab6",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "运行结果/M2/新版231重跑/inputs/engineer_guidance_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task231_fresh_rerun_en.txt",
+      "source_sha256": "940c629acbc7ae5980a9ac4149d5f45a999a2178dad94dc50ee333c11c6a1dca",
+      "english_sha256": "e84f0410f433a02a44753b43c166fdce783a7868b43c1a08d012c8587dbd9c9b",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "archive/changes/task112_guidance_v5_20261023/before/experiment/M2/prompts/recovery_guidance_20261022/tasks/task112_resume_zh.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task112_v4_en.txt",
+      "source_sha256": "d5965b4f5d9eeea1165164cbd9a376a885f42d7c6c31baa9e55d96e107d48003",
+      "english_sha256": "c5e1260190aaaefbceff9e1ec13d786bb8a9b2d54f39a2dc17a3dab7fa13132a",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    },
+    {
+      "source": "运行结果/M2/指导恢复/task112_guidance_v3/release_fix_prompt.txt",
+      "english": "experiment/M2/prompts/historical_guidance_en/task112_v4_release_fix_en.txt",
+      "source_sha256": "d4ccdf46c79618e6df80d48ab9f1051cccc3d05a06540a8aefadc2641079c5b8",
+      "english_sha256": "26979275e4ed01507602ae5e9e4ef5880f4f88e5dfcce5cc92a2d66173529ba8",
+      "english_body_has_cjk": false,
+      "missing_numeric_values": [],
+      "missing_code_like_identifiers": []
+    }
+  ],
+  "failures": [],
+  "current_english_manifest_paths_and_hashes_checked": true,
+  "local_index_links_resolve": true,
+  "archived_duplicate_sources_excluded_from_active_scope": true
+}

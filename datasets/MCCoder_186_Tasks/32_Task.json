@@ -1,0 +1,5 @@
+{
+    "TaskId": 32,
+    "Instruction": "Write C++ code to start a counterclockwise circular interpolation motion command for Axis 2 and 3, with a center position of (50, 0), an arc length of 180, and a velocity of 1000. Then start a counterclockwise circular interpolatio with a center position of (75, 0) and an arc length of 180. Then start a clockwise circular interpolatio with a center position of (25, 0) and an arc length of 180. Then start a clockwise circular interpolatio with a center position of (50, 0) and an arc length of 180. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Use the stated velocity of 1000 for all four circular segments.",
+    "Difficulty": 2
+}

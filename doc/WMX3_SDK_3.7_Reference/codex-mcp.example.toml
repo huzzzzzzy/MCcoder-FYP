@@ -1,0 +1,3 @@
+[mcp_servers.wmx3-knowledge]
+command = "/Users/hu/miniconda3/condabin/conda"
+args = ["run", "--no-capture-output", "-n", "test-2", "python", "/Users/hu/Documents/study/MCCoder Agent/v4/docs/wmx3_knowledge_graph/mcp_server.py"]

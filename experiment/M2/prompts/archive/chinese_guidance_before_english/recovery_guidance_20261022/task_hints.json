@@ -1,0 +1,881 @@
+{
+  "date": "2026-10-22",
+  "status": "draft_prompts_not_executed",
+  "scope": "Nineteen independently authored task-specific engineer guidance prompts",
+  "generic_prompts": [
+    "resume_after_budget_zh.txt",
+    "nudge_during_task_zh.txt",
+    "focus_retrieval_zh.txt",
+    "finish_task_body_zh.txt",
+    "after_compaction_zh.txt"
+  ],
+  "task_count": 19,
+  "task_ids": [
+    32,
+    64,
+    68,
+    80,
+    112,
+    132,
+    140,
+    199,
+    201,
+    202,
+    231,
+    233,
+    234,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288
+  ],
+  "nonempty_task_body_count": 12,
+  "empty_task_body_count": 7,
+  "task_hints": [
+    {
+      "task_id": 32,
+      "source_task_id": 32,
+      "prompt_file": "tasks/task32_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "保留已接通的四段半圆与轴组等待，核对方向、角度单位和段间起点后首次提交。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task32/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task32--/m2-task32-17ca8c0ddb58490cbfb46c84770942a8/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "implementation_present_unexecuted",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task32/Program.cpp",
+        "anchors": [
+          {
+            "line": 578,
+            "text": "void RunCircularSegment(",
+            "needle": "RunCircularSegment"
+          },
+          {
+            "line": 619,
+            "text": "RunCircularSegment(",
+            "needle": "RunCircularSegment"
+          },
+          {
+            "line": 617,
+            "text": "void RunCircularInterpolationSequence() {",
+            "needle": "RunCircularInterpolationSequence"
+          },
+          {
+            "line": 652,
+            "text": "RunCircularInterpolationSequence();",
+            "needle": "RunCircularInterpolationSequence"
+          },
+          {
+            "line": 588,
+            "text": "circularCommand.arcLengthDegree = CircularArcLengthDegree;",
+            "needle": "arcLengthDegree"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/CenterAndLengthCircularIntplCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md"
+      ]
+    },
+    {
+      "task_id": 64,
+      "source_task_id": 64,
+      "prompt_file": "tasks/task64_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "处理圆心被填入弧上过点字段的语义冲突，再保留21段原路逆序结构。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task64/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task64--/m2-task64-648e8b6db0934090878719024e2de4b8/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "task_api_geometry_mapping_needs_interpretation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task64/Program.cpp",
+        "anchors": [
+          {
+            "line": 591,
+            "text": "double circleIntermediateTarget[PathDimensionCount];",
+            "needle": "circleIntermediateTarget"
+          },
+          {
+            "line": 684,
+            "text": "path.circleIntermediateTarget[dimension][index] =",
+            "needle": "circleIntermediateTarget"
+          },
+          {
+            "line": 654,
+            "text": "AdvMotion::PathIntpl3DCommand BuildPathCommand(bool reverse) {",
+            "needle": "BuildPathCommand"
+          },
+          {
+            "line": 708,
+            "text": "AdvMotion::PathIntpl3DCommand path = BuildPathCommand(reverse);",
+            "needle": "BuildPathCommand"
+          },
+          {
+            "line": 594,
+            "text": "// Absolute waypoints of the sequence: PathWaypoints[0] is the starting",
+            "needle": "PathWaypoints"
+          },
+          {
+            "line": 595,
+            "text": "// position and PathWaypoints[index + 1] is the target of segment index.",
+            "needle": "PathWaypoints"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ]
+    },
+    {
+      "task_id": 68,
+      "source_task_id": 68,
+      "prompt_file": "tasks/task68_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "修正Idle/0计数与10秒宽限分支的假完成判定，完成后再释放缓冲和恢复单圈配置。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task68/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task68--/m2-task68-c8430175a7e2484d8141042377cc4691/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "completion_branch_needs_repair",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task68/Program.cpp",
+        "anchors": [
+          {
+            "line": 751,
+            "text": "void WaitForRotationPathCompletion() {",
+            "needle": "WaitForRotationPathCompletion"
+          },
+          {
+            "line": 811,
+            "text": "WaitForRotationPathCompletion();",
+            "needle": "WaitForRotationPathCompletion"
+          },
+          {
+            "line": 775,
+            "text": "status.executedCommandCount >= status.totalCommandCount) {",
+            "needle": "executedCommandCount >="
+          },
+          {
+            "line": 758,
+            "text": "const auto startGracePeriod = std::chrono::milliseconds(10000);",
+            "needle": "startGracePeriod"
+          },
+          {
+            "line": 782,
+            "text": "startGracePeriod) {",
+            "needle": "startGracePeriod"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplWithRotationStatus.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplWithRotationCommandPoint.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/AddPathIntplWithRotationCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md"
+      ]
+    },
+    {
+      "task_id": 80,
+      "source_task_id": 80,
+      "prompt_file": "tasks/task80_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "首段减速应为1000；状态对象commandPos应核对为posCmd；Buffer完成要结合执行块数。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task80/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task80--/m2-task80-0a87b1076f8740bdbb5fd8b25f938b83/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "source_and_api_mismatches",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task80/Program.cpp",
+        "anchors": [
+          {
+            "line": 587,
+            "text": "void RecordBufferedPosCommand(int axis,",
+            "needle": "RecordBufferedPosCommand("
+          },
+          {
+            "line": 672,
+            "text": "RecordBufferedPosCommand(",
+            "needle": "RecordBufferedPosCommand("
+          },
+          {
+            "line": 673,
+            "text": "TaskAxis, 111, 1000, 1000, 10000, 0, 1000);",
+            "needle": "TaskAxis, 111"
+          },
+          {
+            "line": 356,
+            "text": "input.axisOptions.commandPos = 1;",
+            "needle": "commandPos"
+          },
+          {
+            "line": 716,
+            "text": "<< axisStatus.commandPos",
+            "needle": "commandPos"
+          },
+          {
+            "line": 628,
+            "text": "if (status.remainingBlockCount <= 0) {",
+            "needle": "remainingBlockCount"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Wait.md"
+      ]
+    },
+    {
+      "task_id": 112,
+      "source_task_id": 112,
+      "prompt_file": "tasks/task112_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "本题v5恢复已通过；当前v5.1仅同步运行成功代码的3MiB缓冲参数。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task112/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task112--/m2-task112-3fbef4b357584fa794120a92de9a4489/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "post_guidance_async_completion_and_release_failure",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task112/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Execute.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetStatus.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Halt.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FreeApiBuffer.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBit.md"
+      ],
+      "guidance_version": "2026-10-23-v5.1-task112-tested-buffer-size",
+      "prompt_sha256": "7a2930891bbad324373b3cd9845b9b19c5f1dd2a5f215e92db83dff5f557b423",
+      "guidance_summary": "缓冲排空和到位后Halt再Free；首段使用实跑验证的3MiB缓冲；完成事件、插补、IO和最终检查。",
+      "live_recovery_tested": false,
+      "current_revision_execution_stage": "parameter_synced_from_successful_code_not_whole_session_rerun",
+      "latest_recovery": "experiment/M2/recovery/task112_guidance_v5_20261023/summary.json",
+      "tested_v3_trial": {
+        "new_steps": 24,
+        "cumulative_steps": 48,
+        "attempt_count": 1,
+        "execution_ok": false,
+        "strict_passed": false,
+        "new_total_tokens": 969959
+      },
+      "original_code_evidence_preserved": true,
+      "observed_failure_code": "experiment/M2/recovery/guided_remaining16_20261023/runtime/deepseek-v4-flash-M2/task112/Program.cpp",
+      "latest_tested_guidance_version": "2026-10-23-v5-task112-complete-lifecycle-24step",
+      "latest_tested_recovery": {
+        "new_steps": 14,
+        "cumulative_steps": 38,
+        "attempt_count": 3,
+        "execution_ok": true,
+        "strict_passed": true
+      },
+      "current_parameter_verified_in_successful_code": true
+    },
+    {
+      "task_id": 132,
+      "source_task_id": 132,
+      "prompt_file": "tasks/task132_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "复用命令构造函数，补RemainingTime1000ms事件、静止屏蔽、启用后启动Axis2及两轴完成等待。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task132/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task132--/m2-task132-73d299bbe18d4af2b1c67e706fe5a611/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_event_and_task_body",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task132/Program.cpp",
+        "anchors": [
+          {
+            "line": 579,
+            "text": "wmx3Api::Motion::PosCommand MakeTrapezoidalPosCommand(",
+            "needle": "MakeTrapezoidalPosCommand"
+          },
+          {
+            "line": 569,
+            "text": "constexpr int MonitoredEventId = 0;",
+            "needle": "MonitoredEventId"
+          },
+          {
+            "line": 595,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/EnableEvent.md"
+      ]
+    },
+    {
+      "task_id": 140,
+      "source_task_id": 140,
+      "prompt_file": "tasks/task140_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "用Axis3剩余距离500的控制器事件触发Axis1到-200，源轴速度未单列需标明实现假设。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task140/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task140--/m2-task140-9e6ad96bb4f540cf8f323ea5a4cd24bc/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_implementation_with_source_speed_assumption",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task140/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/DistanceToTarget.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md"
+      ]
+    },
+    {
+      "task_id": 199,
+      "source_task_id": 199,
+      "prompt_file": "tasks/task199_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "修IO旧类型和放错结构的事件选项，相对命令填+120，保留高低电平与显式删除生命周期。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task199/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task199--/m2-task199-c3967dcfb58241408c770f8369797287/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "sdk_and_event_argument_mapping",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task199/Program.cpp",
+        "anchors": [
+          {
+            "line": 569,
+            "text": "CheckApi<Io>(errorCode, operation);",
+            "needle": "CheckApi<Io>"
+          },
+          {
+            "line": 688,
+            "text": "eventOutput.output.startSingleMov.target = expectedPosition;",
+            "needle": "startSingleMov.target = expectedPosition"
+          },
+          {
+            "line": 695,
+            "text": "eventOutput.output.startSingleMov.singleShot = 0;",
+            "needle": "startSingleMov.singleShot"
+          },
+          {
+            "line": 696,
+            "text": "eventOutput.output.startSingleMov.disableAfterActivate = 1;",
+            "needle": "startSingleMov.disableAfterActivate"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NotIOBit.md"
+      ]
+    },
+    {
+      "task_id": 201,
+      "source_task_id": 10015,
+      "prompt_file": "tasks/task201_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "明确单次触发和显式删除的生命周期，不能把任意GetEventOption失败当作自动删除。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task201/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-M1_similar_tasks_120_20261020-M2-deepseek-v4-flash-M2-task10015--/m2-task10015-45aa7a93f6bf443b922615e3c257e5ad/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "event_lifecycle_and_sdk_compatibility",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task201/Program.cpp",
+        "anchors": [
+          {
+            "line": 672,
+            "text": "eventOption.singleShot = true;",
+            "needle": "singleShot = true"
+          },
+          {
+            "line": 776,
+            "text": "EventOption probeOption{};",
+            "needle": "probeOption"
+          },
+          {
+            "line": 777,
+            "text": "if (eventControl.GetEventOption(TriggerEventId, &probeOption) == 0) {",
+            "needle": "probeOption"
+          },
+          {
+            "line": 601,
+            "text": "double GetCommandPosition(int axis) {",
+            "needle": "GetCommandPosition"
+          },
+          {
+            "line": 630,
+            "text": "const double startPosCmd = GetCommandPosition(TaskAxis);",
+            "needle": "GetCommandPosition"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NotIOBit.md"
+      ]
+    },
+    {
+      "task_id": 202,
+      "source_task_id": 202,
+      "prompt_file": "tasks/task202_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "修std::string传给const char*的明确C++类型不匹配，再保留-180相对运动与共享完成期限。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task202/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task202--/m2-task202-9cf679d736964e2f8878cfbe284e0276/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "confirmed_cpp_type_mismatch_and_wait_review",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task202/Program.cpp",
+        "anchors": [
+          {
+            "line": 620,
+            "text": "void VerifyTriggerOutput(unsigned char expected, const char* timing) {",
+            "needle": "void VerifyTriggerOutput"
+          },
+          {
+            "line": 804,
+            "text": "VerifyTriggerOutput(1u, \"high while event \" +",
+            "needle": "VerifyTriggerOutput(1u, \"high while event"
+          },
+          {
+            "line": 743,
+            "text": "void WaitForEventMotionStart(int axis, unsigned int timeoutMilliseconds) {",
+            "needle": "WaitForEventMotionStart"
+          },
+          {
+            "line": 818,
+            "text": "WaitForEventMotionStart(TaskAxis, MotionCompletionTimeoutMs);",
+            "needle": "WaitForEventMotionStart"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md"
+      ]
+    },
+    {
+      "task_id": 231,
+      "source_task_id": 231,
+      "prompt_file": "tasks/task231_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "核对AdvMotion::Profile与wmx3Api::Profile归属，保留半角过点及反向生成器。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task231/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task231--/m2-task231-672319f144f64f0f8bdc7c246b48094b/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "profile_owner_check_preserve_geometry",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task231/Program.cpp",
+        "anchors": [
+          {
+            "line": 797,
+            "text": "AdvMotion::Profile MakePathProfile() {",
+            "needle": "AdvMotion::Profile"
+          },
+          {
+            "line": 800,
+            "text": "AdvMotion::Profile profile{};",
+            "needle": "AdvMotion::Profile"
+          },
+          {
+            "line": 778,
+            "text": "std::vector<BuiltSegment> BuildReversePath(",
+            "needle": "BuildReversePath"
+          },
+          {
+            "line": 880,
+            "text": "const std::vector<BuiltSegment> reversePath = BuildReversePath(forwardPath);",
+            "needle": "BuildReversePath"
+          },
+          {
+            "line": 746,
+            "text": "PathVec3 CircularIntermediateTarget(const BuiltSegment& segment) {",
+            "needle": "CircularIntermediateTarget"
+          },
+          {
+            "line": 845,
+            "text": "CircularIntermediateTarget(segment);",
+            "needle": "CircularIntermediateTarget"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ]
+    },
+    {
+      "task_id": 233,
+      "source_task_id": 233,
+      "prompt_file": "tasks/task233_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "保留Rodrigues过点与segmentStarts逆序目标；100ms满足至少50ms要求，局部核对后首次提交。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task233/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task233--/m2-task233-3f2f39da9f3249c1a4c4a26c5295e2b6/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "implementation_present_validate_existing_plan",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task233/Program.cpp",
+        "anchors": [
+          {
+            "line": 762,
+            "text": "std::vector<PathSegmentPlan> BuildPathSegmentPlan(",
+            "needle": "BuildPathSegmentPlan"
+          },
+          {
+            "line": 872,
+            "text": "BuildPathSegmentPlan(forwardDefinitions);",
+            "needle": "BuildPathSegmentPlan"
+          },
+          {
+            "line": 835,
+            "text": "segment.target = segmentStarts[index];",
+            "needle": "segmentStarts[index]"
+          },
+          {
+            "line": 887,
+            "text": "std::make_unique<AdvMotion::PathIntpl3DCommand>();",
+            "needle": "make_unique"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md"
+      ]
+    },
+    {
+      "task_id": 234,
+      "source_task_id": 234,
+      "prompt_file": "tasks/task234_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "修第8/14段弧过点Z公式，按正向段起点生成逆序，避免手写表第二段就错位。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task234/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task234--/m2-task234-c707eecf66be46058da4af9c3193b316/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "confirmed_geometric_construction_mismatches",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task234/Program.cpp",
+        "anchors": [
+          {
+            "line": 575,
+            "text": "constexpr double ArcIntermediateOffset = 35.35533905932738;",
+            "needle": "ArcIntermediateOffset"
+          },
+          {
+            "line": 597,
+            "text": "{150.0 + ArcIntermediateOffset, 50.0 - ArcIntermediateOffset, 0.0}},",
+            "needle": "ArcIntermediateOffset"
+          },
+          {
+            "line": 648,
+            "text": "const std::vector<PathSegment3D>& GetReversedPathSegments() {",
+            "needle": "GetReversedPathSegments"
+          },
+          {
+            "line": 728,
+            "text": "GetReversedPathSegments();",
+            "needle": "GetReversedPathSegments"
+          },
+          {
+            "line": 653,
+            "text": "// reverse of 18/17: line to (0, 0, -200)",
+            "needle": "reverse of 18/17"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ]
+    },
+    {
+      "task_id": 283,
+      "source_task_id": 283,
+      "prompt_file": "tasks/task283_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "从空模板补Axis2剩余300ms→Axis1绝对320，先使能再发源运动2700。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task283/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task283--/m2-task283-908d4b942a3248b29c69cccfb44a2df9/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task283/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ]
+    },
+    {
+      "task_id": 284,
+      "source_task_id": 284,
+      "prompt_file": "tasks/task284_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "从空模板补350ms→绝对340；区分事件ID2、源轴3、动作轴2。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task284/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task284--/m2-task284-04a6d911023e4771a9160b3b0516d8e4/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task284/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ]
+    },
+    {
+      "task_id": 285,
+      "source_task_id": 285,
+      "prompt_file": "tasks/task285_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "使用已查RemainingTime/StartSinglePos实现400ms→绝对360，不用主线程定时启动代替事件。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task285/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task285--/m2-task285-d12b05fe6b244ccd89659e05b5f96581/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task285/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md"
+      ]
+    },
+    {
+      "task_id": 286,
+      "source_task_id": 286,
+      "prompt_file": "tasks/task286_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "删除startSinglePos上的singleShot/disableAfterActivate错误归属，保留已有EventOption与两轴等待。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task286/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task286--/m2-task286-62fec00e0ca346139dfe61dec0edc421/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "event_options_assigned_to_motion_structure",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task286/Program.cpp",
+        "anchors": [
+          {
+            "line": 716,
+            "text": "actionCommand.singleShot = 0;",
+            "needle": "actionCommand.singleShot"
+          },
+          {
+            "line": 717,
+            "text": "actionCommand.disableAfterActivate = 1;",
+            "needle": "actionCommand.disableAfterActivate"
+          },
+          {
+            "line": 719,
+            "text": "EventOption eventOption{};",
+            "needle": "EventOption eventOption"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ]
+    },
+    {
+      "task_id": 287,
+      "source_task_id": 287,
+      "prompt_file": "tasks/task287_resume_zh.txt",
+      "task_body_state": "nonempty_unverified",
+      "next_action_guidance": "为指定ID的SetEvent显式传EventOption，保留500ms触发-400与源轴3500的现有流程。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task287/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task287--/m2-task287-5334faa4f2fc403aada34369ff5f63b9/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "one_shot_options_should_be_explicit",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task287/Program.cpp",
+        "anchors": [
+          {
+            "line": 662,
+            "text": "MotionEventId),",
+            "needle": "MotionEventId),"
+          },
+          {
+            "line": 658,
+            "text": "eventControl.SetEvent(",
+            "needle": "eventControl.SetEvent("
+          },
+          {
+            "line": 698,
+            "text": "bool eventFired = false;",
+            "needle": "bool eventFired"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ]
+    },
+    {
+      "task_id": 288,
+      "source_task_id": 288,
+      "prompt_file": "tasks/task288_resume_zh.txt",
+      "task_body_state": "empty",
+      "next_action_guidance": "当前仅登记Axes{6,7}，没有任务辅助函数；补550ms触发-420与源轴3700的完整入口。",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task288/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task288--/m2-task288-b09bc02027774f9b9f7d45b938ba2f84/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "executed": false,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "metadata_only_missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task288/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{6, 7};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md"
+      ]
+    }
+  ],
+  "active_m2_default_prompt_modified": false,
+  "original_training_runs_modified": false,
+  "model_calls": 0,
+  "new_vm_submissions": 0,
+  "score_policy": "Any future guided or extra-budget execution must be saved separately; original 24-step M2 scores remain unchanged.",
+  "effectiveness": "Not tested with real model calls; prompt design alone does not establish recovery success.",
+  "version": "2026-10-22-v2-task-specific-engineer",
+  "prompt_style": "Each task describes its own implementation gap, concrete source/API issues, next edits and completion semantics; no shared generic suffix appended.",
+  "engineer_review_index": "engineer_reviews.json",
+  "updated_on": "2026-10-23",
+  "current_task_guidance_overrides": {
+    "112": "2026-10-23-v5.1-task112-tested-buffer-size"
+  },
+  "task112_guidance_revisions": [
+    {
+      "version": "2026-10-23-v3-task112-buffer-completion",
+      "new_steps": 24,
+      "cumulative_steps": 48,
+      "attempt_count": 1,
+      "execution_ok": false,
+      "strict_passed": false,
+      "new_total_tokens": 969959
+    },
+    {
+      "version": "2026-10-23-v4-task112-halt-before-free",
+      "stage": "not_executed_user_chose_keep_result",
+      "additional_step_limit": 3,
+      "new_steps": 0,
+      "execution_ok": null,
+      "strict_passed": null
+    },
+    {
+      "version": "2026-10-23-v5-task112-complete-lifecycle-24step",
+      "stage": "completed",
+      "new_steps": 14,
+      "cumulative_steps": 38,
+      "attempt_count": 3,
+      "execution_ok": true,
+      "strict_passed": true
+    },
+    {
+      "version": "2026-10-23-v5.1-task112-tested-buffer-size",
+      "stage": "parameter_synced_from_successful_code_not_whole_session_rerun",
+      "new_steps": 0,
+      "parameter_verified_in_successful_v5_candidate": true
+    }
+  ]
+}

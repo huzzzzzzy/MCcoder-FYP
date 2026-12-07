@@ -1,0 +1,5 @@
+{
+    "TaskId": 171,
+    "Instruction": "Write C++ code to get the Axis status of Axis 1; Move axis 1 to 101; Get the status of position command and actual position, if they are the same, move axis 1 to 201, otherwise move to -201. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

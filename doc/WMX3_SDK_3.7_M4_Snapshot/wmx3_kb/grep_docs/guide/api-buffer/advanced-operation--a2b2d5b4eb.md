@@ -1,0 +1,18 @@
+# Advanced Operation
+
+Reference edition: sdk37-compat-r2
+Target SDK: 3.7 project environment
+Compatibility status: inherited_unverified
+Base manual: 3.6u1
+
+
+TOC: Motion Programming Guideline > Other Functions > API Buffer > Advanced Operation
+Scope: programming
+Manual version: 3.6u1
+Source: _w_m_x_d_o_c__f_u_n_c__a_p_b__a_d_v_a_n_c_e_d.html
+
+## Advanced Operation
+
+The following pages discuss more advanced operations of the API buffer:
+
+Errors and Return Data API Buffer Statuses API Buffer Options Using the Wait Function Rewinding the API Buffer Flow Control

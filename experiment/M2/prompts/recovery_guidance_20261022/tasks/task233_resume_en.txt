@@ -1,0 +1,11 @@
+Task 233: Keep the Rodrigues geometry and reverse segment generation; obtain the first execution result
+
+The task body, BuildForwardSegmentDefinitions, and BuildPathSegmentPlan are connected. You use Rodrigues' formula to compute 45-degree intermediate points for 90-degree arcs, use segmentStarts[index] as reverse targets, and reuse the original arc intermediate points. Keep this structure; do not maintain a second manual coordinate table for reverse traversal.
+
+Make one local check: coordinate dimensions map to Axis8,9,6; velocity 300 is the resultant velocity of the entire path; acceleration/deceleration are 2000 and starting/ending velocities 0. Forward normals are +Z,+Y,-X. BuildPathSegmentPlan must generate 18 forward plus 18 reverse segments. Do not put center directly into circleIntermediateTarget; keep the actual point obtained by a 45-degree rotation. Exchanging endpoints while reusing that point follows the original arc backward, without another change to the three-point geometry.
+
+The command object uses make_unique, enableConstProfile=1, enableAutoSmooth=0, a Wait covering all three path axes, and Stop after timeout. Preserve these arrangements. Do not redesign path batching or interpret resultant velocity 300 as a requirement for each axis to reach 300.
+
+FinalStateHoldMs=100 already satisfies the task's at-least-50ms requirement; do not change it to exactly 50ms. Focus on actual completion of all 36 segments and return of all three axes to the command origin. A separate log-checking program is unnecessary before the first submission.
+
+Obtain the first compilation/execution feedback using the existing Program.cpp. Make local fixes only when actual errors identify an interface or field. Static review does not establish successful execution.

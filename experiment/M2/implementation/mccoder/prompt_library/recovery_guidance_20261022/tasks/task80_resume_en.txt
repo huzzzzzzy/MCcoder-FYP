@@ -1,0 +1,15 @@
+Task 80: Fix the first profile and status field while preserving buffered conditional chaining
+
+You have recorded three StartPos commands and two RemainingTime waits, with execution, motion waiting, and release already implemented. Fix this implementation directly, prioritizing three locations.
+
+First, the initial RecordBufferedPosCommand is currently (Axis3,111,1000,1000,10000,0,1000). Its dec=10000 contradicts the first segment's acceleration and deceleration of 1000. Change only that dec to 1000. Keep the later profiles: target 222, velocity 2000, acceleration/deceleration 10000, starting/ending velocities 1000/2000; target 333, velocity 3000, acceleration/deceleration 10000, starting/ending velocities 2000/0.
+
+Second, endpoint printing uses axisStatus.commandPos, but CoreMotionAxisStatus documents posCmd. Change accesses to that status object only. The template's input.axisOptions.commandPos logging configuration belongs to another structure; do not perform a blind file-wide replacement.
+
+Third, WaitForApiBufferToFinish currently returns solely on remainingBlockCount<=0. Combine this run's blockCount, execBlockCount, and errorCount to establish execution of the recorded blocks, then wait for Axis3's final motion to finish. Do not accept an empty status that has not updated after Execute, or Halt/Free while the queue or axis is still working.
+
+The command sequence must be controlled by the buffered RemainingTime conditions of 8ms and 9ms. Do not replace them with main-thread sleep(8)/sleep(9), or insert ordinary completion waits after the first two moves and break velocity continuity. Preserve the velocity chain: 0 to 1000, 1000 to 2000, then 2000 to 0.
+
+After the edits, make the first submission. If the SDK rejects a profile with a specific error, retain and address that feedback. Do not silently set all intermediate ending velocities to 0 to obtain a successful run.
+
+Documents: wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md, CoreMotionAxisStatus/_overview.md, and ApiBuffer/Wait.md.

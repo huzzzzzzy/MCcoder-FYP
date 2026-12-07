@@ -1,0 +1,16 @@
+第78题：先恢复完整模板，再恢复Repeat E-CAM任务
+
+原会话19步、3次失败提交。当前Program.cpp只有783字节，是StartEcamProbe/StopEcamProbe/StartEcamMissingArgProbe及return 0的诊断程序，已经丢失任务初始化、日志和运动入口。不要继续修这个探针，也不能把它“编译通过”当作本题成功。
+
+先使用本任务保留的ProgramTemplate.cpp恢复完整程序结构，再从本Session第一次提交的完整候选中取回任务参数和运动步骤。那份候选约24KB，属于当前会话已有代码，不要改用参考程序或其他批次的成功答案。保留Axes{7,2}、正常设备初始化及日志采样，删除所有Dummy、using猜测和故意缺参调用。
+
+任务顺序是master Axis7先到-300，速度1000、加减速度1000；配置并启动Repeat E-CAM，slave Axis2，表(0,25)、(50,75)、(100,50)、(150,100)，MasterCommandPos、无clutch；随后Axis7绝对到300，速度1000、加减速度10000。两段均为梯形，起止速度0。保留Repeat模式及完整表，不能用Periodic或手工跟随替代。
+
+旧AdvSync::ECAMData及根命名空间ECAMData均已有失败反馈。诊断出现StartECAM(int,int[])，须核对现有表配置/启动参数链路，禁止把结构体或任意内存强转成int[]，也不要再次提交纯签名探针。具体替代配置接口仍待实际资料确认。
+
+恢复完整任务并完成定点适配后，争取新增第8步前提交；master完成后停止E-CAM并检查slave状态。原3次提交额度已耗尽，本轮新增提交/纠错预算须由运行器单独提供。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md

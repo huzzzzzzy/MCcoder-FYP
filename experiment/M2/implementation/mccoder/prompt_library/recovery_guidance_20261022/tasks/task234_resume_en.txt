@@ -1,0 +1,11 @@
+Task 234: Fix the arc intermediate points and handwritten reverse table before submission
+
+The candidate calls BuildPathIntpl3DCommand, but has specific geometric issues; checking only a final return to zero is insufficient. First fix segments 8 and 14 in GetForwardPathSegments. Both centers have Z=-50 and radius 50, so the 45-degree intermediate point must add 50/sqrt(2) to the center's Z. The code currently uses -ArcIntermediateOffset; with ArcIntermediateOffset=50/sqrt(2), use -50.0+ArcIntermediateOffset. The corresponding X or Y remains 150+ArcIntermediateOffset. The center-to-intermediate-point radius must match the endpoint radii; visually smooth coordinates are insufficient.
+
+Second, regenerate GetReversedPathSegments. Forward segment 18 returns from (0,0,-200) to the origin, so the first reverse segment goes from the origin to (0,0,-200). The next segment must be a line to (0,150,-200), followed by reverse traversal of arc 16 to (0,200,-150). The current table instead uses an arc to (0,150,-200) as its second entry, placing the arc at the wrong start and shifting later segments.
+
+Record each forward start P[i], end P[i+1], type, and arc intermediate point. Generate reverse segments for i=17 down to 0, with target P[i], original type, and reused intermediate point. Keep all 18 reverse segments. Do not merge consecutive lines labeled reverse of 18/17 or reverse of 6/5, or substitute a final straight homing line.
+
+Use axis order 9,10,7, resultant velocity 320, acceleration/deceleration 2000, and starting/ending velocities 0. The command contains 18 forward plus 18 reverse segments. Retain the bounded wait and at least 50ms final observation. Make these two definite geometry fixes before the first submission. Address any actual interface error locally; do not alter task geometry to match a log.
+
+See circleIntermediateTarget in wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md.

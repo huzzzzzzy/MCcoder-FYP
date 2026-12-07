@@ -1,0 +1,5 @@
+{
+    "TaskId": 5,
+    "Instruction": "Write C++ code that moves Axis 5 to position 66.6 at a speed of 900, then moves it back to position 0, repeating this cycle 3 times. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

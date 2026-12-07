@@ -1,0 +1,15 @@
+第141题：修触发命令类型，并明确Axis2条件事件的可达性
+
+原会话24步、1次提交，首个实质编译错误是Motion::TriggerPosCommand triggerCommand不存在。保留现有事件设置和普通PosCommand首段，将后段改为当前可用的PosCommand与独立Trigger绑定形式；具体绑定入口要定点确认，不能继续沿用不可用类型或猜测同名变体。
+
+Axis10先绝对到-1000、速度600；RemainingDistance=500时切换到绝对-500、速度1000；加减速度10000、梯形起止0。必须保留RemainingDistance条件，不能改成DistanceToTarget、主线程sleep或首段完成后再启动后段。
+
+在Axis10启动前，仍设置并启用“Axis10命令位置等于+100时，Axis2绝对到-200、速度1000”的条件事件。共享初始化从0开始，题面给出的Axis10负向路径不经过+100：不要为了让事件实际触发而偷偷把+100改成-100，或额外插入正向运动。应保留条件，分别报告事件已创建/启用和是否真实触发；未触发时不能宣称Axis2完成了-200运动。
+
+当前两处Motion.Wait没有超时，改为有界等待；同时避免对一个本就未满足的条件无限等待Axis2到目标。确认Axis10的实际后段终点及Axis2实际状态，完成后显式RemoveEvent并检查返回码。争取新增第5步前提交完整任务，用真实反馈继续修复，不删事件来换编译成功。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md

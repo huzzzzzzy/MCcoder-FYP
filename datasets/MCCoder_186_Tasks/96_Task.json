@@ -1,0 +1,5 @@
+{
+    "TaskId": 96,
+    "Instruction": "Write C++ code to set the Following Error Stopped and Following Error Moving parameter of Axis 6 to 0.02 and 0.05. Also set Servo Off During Amp Alarm to FALSE. Then check if all the parameters are set correctly; if it does, move Axis 6 to 99, otherwise move it to 66. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

@@ -1,0 +1,47 @@
+# wmx3Api::IO::SetOutBitMaskBits
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+Reference scope: project SDK 3.7
+
+
+Kind: method family
+Owner: wmx3Api::IO
+
+Aliases:
+- wmx3Api::IO::SetOutBitMaskBits
+- SetOutBitMaskBits
+- WMX3APIFUNC SetOutBitMaskBits(int* pAddr, int* pBit, unsigned char* pData, int count);
+- wmx3Api::IO
+- IO
+
+## Signatures
+
+```cpp
+WMX3APIFUNC SetOutBitMaskBits ( int * pAddr , int * pBit , unsigned char * pData , int count )
+```
+
+## Documentation
+
+```cpp
+WMX3APIFUNC SetOutBitMaskBits ( int * pAddr , int * pBit , unsigned char * pData , int count )
+```
+
+Source: classwmx3_api_1_1_io.html#ac695858bc50543330ad7a3475763eba8
+
+Set the bitmask of multiple output bits.
+
+Parameters [in] pAddr A pointer to an int array that contains the byte addresses of the output bits. The size of the array must be equal to the count parameter. [in] pBit A pointer to an int array that contains the bit addresses of the
+output bits. The size of the array must be equal to the count parameter. [in] pData A pointer to an unsigned char array that contains the values to set the bits to. The size of the array must be equal to the count parameter. [in] count The
+number of bits to set.
+
+Remarks
+
+This function is equivalent to calling the SetOutBitMaskBits function multiple times, but can be faster due to the reduced overhead. There is no limit to the number of bits that may be specified at once. pAddr[0], pBit[0], and pData[0]
+specify the first output bit to set, pAddr[1], pBit[1], and pData[1] specify the second output bit to set, and so on. The bits can be specified in any order.
+
+## SDK 3.7 项目用法
+
+- [io](../../../guide/sdk37-compat/io.md)

@@ -1,0 +1,82 @@
+{
+  "repository": "https://github.com/google-research/reasoning-bank",
+  "commit": "ed80611788292ea739f1effd31f16c53823b8a0d",
+  "license": "Apache-2.0",
+  "method": "ReasoningBank with parallel and sequential MaTTS WMX3 adaptation",
+  "files": [
+    {
+      "path": "WebArena/prompts/memory_instruction.py",
+      "git_blob_sha1": "359eee561af4a4fb0be2878a69a9d875be003213",
+      "patches": [],
+      "local_sha256": "073d354bc84a24ba8a2c697133b5d832fe89ca67a53705fb0af419528f7b11ee"
+    },
+    {
+      "path": "WebArena/autoeval/prompts.py",
+      "git_blob_sha1": "49d1023568837fb0c9625eaefdf8d35b118bc14a",
+      "patches": [],
+      "local_sha256": "c53b8fba62f0080d57a8980b10d2e6e223d342a70f1db75e3409683149506c10"
+    },
+    {
+      "path": "WebArena/memory_management.py",
+      "git_blob_sha1": "cb852c863602b3a2597c174c2cdb7b48b5c3716e",
+      "patches": [],
+      "local_sha256": "35b8b800180024f3446c4a295fe9d7c19d4aa2cddd0b2f2a44b6680e4d6bc4f9"
+    },
+    {
+      "path": "WebArena/induce_memory.py",
+      "git_blob_sha1": "7dd8bc4d17505e068f11dc60a83c3a666855342a",
+      "patches": [],
+      "local_sha256": "97d7da3fe5bd3e37d05e4aa07c050b1154334951cc2cad20619774ae77e0912c"
+    },
+    {
+      "path": "WebArena/pipeline_memory.py",
+      "git_blob_sha1": "cb9b902539ab9e7a7d43a9514689df5a902baa4d",
+      "patches": [],
+      "local_sha256": "e0bab83fb7d6e4abc3ea01d1b1f545f9c2730c1719c2bda6d73e54023a80bb96"
+    },
+    {
+      "path": "WebArena/run.py",
+      "git_blob_sha1": "e89316613c1c13e3f24566a7c45a1333772fc727",
+      "patches": [],
+      "local_sha256": "f9edcac62cc612f48db9859c60f71b7479aa126beda802437dd82d81030817b3"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "patches": [],
+      "local_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "WebArena/pipeline_scaling.py",
+      "git_blob_sha1": "c75d996a7e4089c13b28bc80057b3543355c0590",
+      "local_sha256": "6df79d99f42b9900a83ed10bea2225183e3d894e30bd293f62ffce8ee2ef4494",
+      "patches": []
+    },
+    {
+      "path": "WebArena/induce_scaling.py",
+      "git_blob_sha1": "4863b211dfd1a0641bd977224b0db7b615884b83",
+      "local_sha256": "bb7399af96a674fc36de61665b91d87748aeef7f972df8757ce42869d12f30be",
+      "patches": []
+    }
+  ],
+  "runtime_reuse": [
+    "WebArena/prompts/memory_instruction.py:SUCCESSFUL_SI,FAILED_SI",
+    "WebArena/autoeval/prompts.py:build_text_eval_prompt",
+    "WebArena/prompts/memory_instruction.py:PARALLEL_SI",
+    "WebArena/prompts/memory_instruction.py:SEQUENTIAL_PROMPT,SEQUENTIAL_FOLLOWING_PROMPT"
+  ],
+  "host_adaptations": [
+    "WMX3-specific role and observation terminology",
+    "Shared M2 generator and configured model/embedding routes",
+    "Cosine top-1 source-query retrieval in transactional SQLite",
+    "No-GT automatic judge independent of external task acceptance",
+    "Unguided source validation, source lineage exclusion, per-run copies and atomic updates"
+  ],
+  "scope": "Single trajectory, parallel self-contrast and same-session sequential self-refinement; WMX3 device execution is serialized.",
+  "selection_prompt_source": {
+    "paper": "ReasoningBank",
+    "section": "Appendix A.3 Figure 12",
+    "local_text": "docs/papers/agent_memory/extracted_text/05_Ouyang_2026_ReasoningBank.txt",
+    "adaptation": "WMX3 terminology and submitted-code/runtime observations; same best-index JSON schema and evaluation criteria."
+  }
+}

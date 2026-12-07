@@ -1,0 +1,5 @@
+{
+    "TaskId": 72,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 2 and Axis 7 at a velocity of 2200. The path includes: line to (50, 0), circular to (50, 0) through (50, 100), line to (100, 0), sleep for 0.5 seconds; line to (150, 100), line to (200, 0). Use a composite acceleration of 10000 axis units per second squared and a sample distance of 100 path units, and stop when the path buffer is empty. Interpret the circular segment as one complete counterclockwise revolution of 360 degrees around (50, 50), starting and ending at (50, 0) and passing through (50, 100).",
+    "Difficulty": 1
+}

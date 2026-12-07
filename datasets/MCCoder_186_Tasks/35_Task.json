@@ -1,0 +1,5 @@
+{
+    "TaskId": 35,
+    "Instruction": "Write C++ code to start an absolute position command for Axis 5, with a distance of -100 and a velocity of 1000. The command should be triggered when Axis 1 has 30 units remaining to its target position while moving an absolute distance of -110. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

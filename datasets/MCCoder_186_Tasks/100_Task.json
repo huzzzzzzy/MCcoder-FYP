@@ -1,0 +1,5 @@
+{
+    "TaskId": 100,
+    "Instruction": "Write C++ code to set the Axis Polarity parameter of Axis 10 to -1. Then check if if this parameter is set correctly, if yes, move Axis 10 to 100, otherwise move it to -10. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

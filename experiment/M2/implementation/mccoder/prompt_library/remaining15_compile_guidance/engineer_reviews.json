@@ -1,0 +1,893 @@
+{
+  "kind": "static_per_task_engineer_review",
+  "task_count": 15,
+  "records": [
+    {
+      "task_id": 19,
+      "topic": "五次IO脉冲",
+      "focus": "修IoModule类型别名，保留Output1.1的五次200ms高脉冲",
+      "current_source_anchors": {
+        "using IoModule": [
+          73
+        ],
+        "PulseHighTime": [
+          581,
+          593
+        ],
+        "CycleCount": [
+          580,
+          589,
+          600
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 73,
+          "code": "C2039",
+          "message": "\"Io\": 不是 \"wmx3Api\" 的成员"
+        },
+        {
+          "last_submitted_line": 73,
+          "code": "C2061",
+          "message": "语法错误: 标识符“Io”"
+        },
+        {
+          "last_submitted_line": 74,
+          "code": "C4430",
+          "message": "缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int"
+        },
+        {
+          "last_submitted_line": 74,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“Wmx3Lib_Io”的前面)"
+        },
+        {
+          "last_submitted_line": 74,
+          "code": "C2143",
+          "message": "语法错误: 缺少“;”(在“{”的前面)"
+        },
+        {
+          "last_submitted_line": 74,
+          "code": "C2447",
+          "message": "“{”: 缺少函数标题(是否是老式的形式表?)"
+        },
+        {
+          "last_submitted_line": 586,
+          "code": "C2065",
+          "message": "“Wmx3Lib_Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 585,
+          "code": "C2672",
+          "message": "“`anonymous-namespace'::CheckApi”: 未找到匹配的重载函数"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Io/_overview.md"
+      ]
+    },
+    {
+      "task_id": 38,
+      "topic": "IO条件事件",
+      "focus": "统一IO事件类型，保留ID5与Axis8相对+130及真实触发等待",
+      "current_source_anchors": {
+        "Io io": [
+          583
+        ],
+        "IoEventInput": [
+          595,
+          597
+        ],
+        "RelativeTargetDistance": [
+          572,
+          612,
+          635,
+          670,
+          671,
+          675
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 583,
+          "code": "C2065",
+          "message": "“Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 583,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“io”的前面)"
+        },
+        {
+          "last_submitted_line": 583,
+          "code": "C2065",
+          "message": "“io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 589,
+          "code": "C2672",
+          "message": "“`anonymous-namespace'::CheckApi”: 未找到匹配的重载函数"
+        },
+        {
+          "last_submitted_line": 595,
+          "code": "C2065",
+          "message": "“IoEventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 595,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“eventInput”的前面)"
+        },
+        {
+          "last_submitted_line": 595,
+          "code": "C2065",
+          "message": "“eventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2653",
+          "message": "“IoEventInput”: 不是类或命名空间名称"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2065",
+          "message": "“NotIOBit”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ]
+    },
+    {
+      "task_id": 40,
+      "topic": "剩余时间触发定位",
+      "focus": "修不可用TriggerPosCommand，保留100ms触发和-66.6→+66.6",
+      "current_source_anchors": {
+        "Motion::TriggerPosCommand": [
+          593
+        ],
+        "TriggerType::RemainingTime": [
+          603
+        ],
+        "trigPosCommand.target": [
+          595,
+          609,
+          621
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 593,
+          "code": "C2039",
+          "message": "\"TriggerPosCommand\": 不是 \"wmx3Api::Motion\" 的成员"
+        },
+        {
+          "last_submitted_line": 593,
+          "code": "C2065",
+          "message": "“TriggerPosCommand”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 593,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“trigPosCommand”的前面)"
+        },
+        {
+          "last_submitted_line": 593,
+          "code": "C2065",
+          "message": "“trigPosCommand”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md"
+      ]
+    },
+    {
+      "task_id": 44,
+      "topic": "插补触发另一轴",
+      "focus": "修Axis8命令绑定，保留双轴插补及触发动作完成判断",
+      "current_source_anchors": {
+        "WaitForTriggeredAxisAtTarget": [
+          578,
+          652
+        ],
+        "Motion::TriggerPosCommand": [
+          627
+        ],
+        "triggeredPos.trigger.triggerValue": [
+          636
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 627,
+          "code": "C2039",
+          "message": "\"TriggerPosCommand\": 不是 \"wmx3Api::Motion\" 的成员"
+        },
+        {
+          "last_submitted_line": 627,
+          "code": "C2065",
+          "message": "“TriggerPosCommand”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 627,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“triggeredPos”的前面)"
+        },
+        {
+          "last_submitted_line": 627,
+          "code": "C2065",
+          "message": "“triggeredPos”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartLinearIntplPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md"
+      ]
+    },
+    {
+      "task_id": 49,
+      "topic": "触发速度序列",
+      "focus": "删除探针和#if0，恢复Axis9到180及60/90/60/30变速",
+      "current_source_anchors": {
+        "ProbeValueShower": [
+          567,
+          664
+        ],
+        "StartPos(nullptr)": [
+          580
+        ],
+        "#if 0": [
+          581
+        ],
+        "overrideVelocities": [
+          624,
+          626,
+          630,
+          632
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 664,
+          "code": "C2971",
+          "message": "“`anonymous-namespace'::ProbeValueShower”: 模板参数“V”:“probe”: 包含非静态存储持续时间的变量不能用作非类型参数"
+        },
+        {
+          "last_submitted_line": 664,
+          "code": "C2079",
+          "message": "“probeShower”使用未定义的 struct“`anonymous-namespace'::ProbeValueShower<0>”"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/OverrideVel.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md"
+      ]
+    },
+    {
+      "task_id": 75,
+      "topic": "Normal E-CAM",
+      "focus": "撤掉未提交探针和禁用段，保留七点表及master -100→300",
+      "current_source_anchors": {
+        "ProbeEcamParameterType": [
+          593
+        ],
+        "#if 0": [
+          623
+        ],
+        "AdvSync::ECAMData": [
+          643
+        ],
+        "StartEcamFromMasterCommandPosition": [
+          627,
+          696
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 636,
+          "code": "C2039",
+          "message": "\"ECAMData\": 不是 \"wmx3Api::AdvSync\" 的成员"
+        },
+        {
+          "last_submitted_line": 636,
+          "code": "C2065",
+          "message": "“ECAMData”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 636,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“ecamData”的前面)"
+        },
+        {
+          "last_submitted_line": 636,
+          "code": "C2065",
+          "message": "“ecamData”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": true,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md"
+      ]
+    },
+    {
+      "task_id": 77,
+      "topic": "Periodic E-CAM",
+      "focus": "删除WrongType探针，保留三点表、正向单圈和原配置恢复",
+      "current_source_anchors": {
+        "struct WrongType": [
+          573
+        ],
+        "AdvSync::ECAMData": [
+          607
+        ],
+        "SingleTurnEncoderCount": [
+          584,
+          598,
+          659,
+          674
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 576,
+          "code": "C2665",
+          "message": "“wmx3Api::AdvSync::StartECAM”: 没有重载函数可以转换所有参数类型"
+        },
+        {
+          "last_submitted_line": 607,
+          "code": "C2039",
+          "message": "\"ECAMData\": 不是 \"wmx3Api::AdvSync\" 的成员"
+        },
+        {
+          "last_submitted_line": 607,
+          "code": "C2065",
+          "message": "“ECAMData”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 607,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“ecamData”的前面)"
+        },
+        {
+          "last_submitted_line": 607,
+          "code": "C2065",
+          "message": "“ecamData”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md"
+      ]
+    },
+    {
+      "task_id": 78,
+      "topic": "Repeat E-CAM",
+      "focus": "从783字节探针恢复完整模板及第一次候选，再适配E-CAM",
+      "current_source_anchors": {
+        "namespace probe": [
+          16,
+          35
+        ],
+        "StartEcamProbe": [
+          20
+        ],
+        "int main()": [
+          37
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 23,
+          "code": "C2665",
+          "message": "“wmx3Api::AdvSync::StartECAM”: 没有重载函数可以转换所有参数类型"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md"
+      ]
+    },
+    {
+      "task_id": 89,
+      "topic": "LessThan PSO",
+      "focus": "完成callPso改名，保留1557有界重试及三个比较点",
+      "current_source_anchors": {
+        "CallPsoWithRetry": [
+          148,
+          624
+        ],
+        "callPso(": [
+          632,
+          649,
+          662,
+          671,
+          683,
+          713
+        ],
+        "PsoSettingsPending": [
+          145,
+          151
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 612,
+          "code": "C3493",
+          "message": "无法隐式捕获“PsoSettingsPending”，因为尚未指定默认捕获模式"
+        },
+        {
+          "last_submitted_line": 626,
+          "code": "C2064",
+          "message": "项不会计算为接受 2 个参数的函数"
+        }
+      ],
+      "current_code_differs_from_last_submission": true,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOConfig.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOMultipleData.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/StartPSO.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/StopPSO.md"
+      ]
+    },
+    {
+      "task_id": 111,
+      "topic": "六段复合运动",
+      "focus": "先验证已修枚举，保留六任务并核对缓冲完成和1.5s样条",
+      "current_source_anchors": {
+        "CyclicBufferCommandType::T type": [
+          601
+        ],
+        "RunCyclicBufferMotion": [
+          592,
+          778
+        ],
+        "SplineProfileVelocity": [
+          583,
+          749
+        ],
+        "RunSplineMotion": [
+          723,
+          788
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 606,
+          "code": "C2078",
+          "message": "初始值设定项太多"
+        },
+        {
+          "last_submitted_line": 612,
+          "code": "C2440",
+          "message": "“=”: 无法从“const wmx3Api::CyclicBufferCommandType”转换为“wmx3Api::CyclicBufferCommandType::T”"
+        }
+      ],
+      "current_code_differs_from_last_submission": true,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/CyclicBufferCommandType/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/CloseCyclicBuffer.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartCSplinePos.md"
+      ]
+    },
+    {
+      "task_id": 141,
+      "topic": "触发定位加条件事件",
+      "focus": "修后段-500触发绑定，保留+100事件且如实报告可达性",
+      "current_source_anchors": {
+        "Motion::TriggerPosCommand": [
+          640
+        ],
+        "EventTriggerPosition": [
+          575,
+          594
+        ],
+        "TriggerMoveTarget": [
+          582,
+          642
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 640,
+          "code": "C2039",
+          "message": "\"TriggerPosCommand\": 不是 \"wmx3Api::Motion\" 的成员"
+        },
+        {
+          "last_submitted_line": 640,
+          "code": "C2065",
+          "message": "“TriggerPosCommand”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 640,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“triggerCommand”的前面)"
+        },
+        {
+          "last_submitted_line": 640,
+          "code": "C2065",
+          "message": "“triggerCommand”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md"
+      ]
+    },
+    {
+      "task_id": 143,
+      "topic": "触发定位加条件事件",
+      "focus": "保留后段-300及guard，修绑定并报告+100条件事件状态",
+      "current_source_anchors": {
+        "Motion::TriggerPosCommand": [
+          719
+        ],
+        "Axis10TriggeredTarget": [
+          587,
+          721
+        ],
+        "ConfigureEventBeforeAxis10Move": [
+          602,
+          699
+        ],
+        "EventRemovalGuard": [
+          662,
+          664,
+          665,
+          666,
+          668,
+          698
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 719,
+          "code": "C2039",
+          "message": "\"TriggerPosCommand\": 不是 \"wmx3Api::Motion\" 的成员"
+        },
+        {
+          "last_submitted_line": 719,
+          "code": "C2065",
+          "message": "“TriggerPosCommand”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 719,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“axis10TriggeredCommand”的前面)"
+        },
+        {
+          "last_submitted_line": 719,
+          "code": "C2065",
+          "message": "“axis10TriggeredCommand”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md"
+      ]
+    },
+    {
+      "task_id": 200,
+      "topic": "低电平触发相对运动",
+      "focus": "修IO签名，保留Output1.0/ID2/Axis9+140及显式删除",
+      "current_source_anchors": {
+        "WriteRecordedOutput": [
+          596,
+          693,
+          763,
+          777
+        ],
+        "IoEventInput": [
+          701,
+          702
+        ],
+        "WaitForEventMotionCompletion": [
+          626,
+          768
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 597,
+          "code": "C2065",
+          "message": "“Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2065",
+          "message": "“io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 598,
+          "code": "C2059",
+          "message": "语法错误:“const”"
+        },
+        {
+          "last_submitted_line": 599,
+          "code": "C2143",
+          "message": "语法错误: 缺少“;”(在“{”的前面)"
+        },
+        {
+          "last_submitted_line": 599,
+          "code": "C2447",
+          "message": "“{”: 缺少函数标题(是否是老式的形式表?)"
+        },
+        {
+          "last_submitted_line": 687,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“io”的前面)"
+        },
+        {
+          "last_submitted_line": 687,
+          "code": "C3861",
+          "message": "“io”: 找不到标识符"
+        },
+        {
+          "last_submitted_line": 693,
+          "code": "C3861",
+          "message": "“WriteRecordedOutput”: 找不到标识符"
+        },
+        {
+          "last_submitted_line": 701,
+          "code": "C2065",
+          "message": "“IoEventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 701,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“eventInput”的前面)"
+        },
+        {
+          "last_submitted_line": 701,
+          "code": "C2065",
+          "message": "“eventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 702,
+          "code": "C2653",
+          "message": "“IoEventInput”: 不是类或命名空间名称"
+        },
+        {
+          "last_submitted_line": 702,
+          "code": "C2065",
+          "message": "“NotIOBit”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md"
+      ]
+    },
+    {
+      "task_id": 203,
+      "topic": "低电平触发相对运动",
+      "focus": "修类型并将自动删事件等待改为真实动作确认和显式删除",
+      "current_source_anchors": {
+        "WriteTaskOutput": [
+          603,
+          712,
+          785
+        ],
+        "eventOption.singleShot": [
+          744
+        ],
+        "while (TaskEventExists": [
+          795
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 603,
+          "code": "C2065",
+          "message": "“Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 603,
+          "code": "C2065",
+          "message": "“io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 603,
+          "code": "C2062",
+          "message": "意外的类型“unsigned char” "
+        },
+        {
+          "last_submitted_line": 603,
+          "code": "C2143",
+          "message": "语法错误: 缺少“;”(在“{”的前面)"
+        },
+        {
+          "last_submitted_line": 603,
+          "code": "C2447",
+          "message": "“{”: 缺少函数标题(是否是老式的形式表?)"
+        },
+        {
+          "last_submitted_line": 694,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“io”的前面)"
+        },
+        {
+          "last_submitted_line": 712,
+          "code": "C3861",
+          "message": "“WriteTaskOutput”: 找不到标识符"
+        },
+        {
+          "last_submitted_line": 713,
+          "code": "C3861",
+          "message": "“WaitForTaskOutput”: 找不到标识符"
+        },
+        {
+          "last_submitted_line": 720,
+          "code": "C2065",
+          "message": "“IoEventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 720,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“eventInput”的前面)"
+        },
+        {
+          "last_submitted_line": 720,
+          "code": "C2065",
+          "message": "“eventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 721,
+          "code": "C2653",
+          "message": "“IoEventInput”: 不是类或命名空间名称"
+        },
+        {
+          "last_submitted_line": 721,
+          "code": "C2065",
+          "message": "“NotIOBit”: 未声明的标识符"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetEventOption.md"
+      ]
+    },
+    {
+      "task_id": 204,
+      "topic": "低电平触发相对运动",
+      "focus": "修IO类型，删除StartSingleMov上错误singleShot成员",
+      "current_source_anchors": {
+        "relativeMove.singleShot": [
+          687
+        ],
+        "relativeMove.disableAfterActivate": [
+          688
+        ],
+        "ReadTaskOutputBit": [
+          597,
+          652,
+          729,
+          810
+        ]
+      },
+      "last_compile_errors": [
+        {
+          "last_submitted_line": 585,
+          "code": "C2065",
+          "message": "“Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 585,
+          "code": "C2672",
+          "message": "“CheckApi”: 未找到匹配的重载函数"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2065",
+          "message": "“io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2143",
+          "message": "语法错误: 缺少“;”(在“{”的前面)"
+        },
+        {
+          "last_submitted_line": 597,
+          "code": "C2447",
+          "message": "“{”: 缺少函数标题(是否是老式的形式表?)"
+        },
+        {
+          "last_submitted_line": 619,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“Wmx3Lib_Io”的前面)"
+        },
+        {
+          "last_submitted_line": 619,
+          "code": "C3861",
+          "message": "“Wmx3Lib_Io”: 找不到标识符"
+        },
+        {
+          "last_submitted_line": 647,
+          "code": "C2065",
+          "message": "“Wmx3Lib_Io”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 651,
+          "code": "C2593",
+          "message": "“operator <<”不明确"
+        },
+        {
+          "last_submitted_line": 656,
+          "code": "C2065",
+          "message": "“IoEventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 656,
+          "code": "C2146",
+          "message": "语法错误: 缺少“;”(在标识符“eventInput”的前面)"
+        },
+        {
+          "last_submitted_line": 656,
+          "code": "C2065",
+          "message": "“eventInput”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 657,
+          "code": "C2653",
+          "message": "“IoEventInput”: 不是类或命名空间名称"
+        },
+        {
+          "last_submitted_line": 657,
+          "code": "C2065",
+          "message": "“NotIOBit”: 未声明的标识符"
+        },
+        {
+          "last_submitted_line": 687,
+          "code": "C2039",
+          "message": "\"singleShot\": 不是 \"wmx3Api::CoreMotionEventOutput::OutputFunctionArguments::StartSingleMov\" 的成员"
+        },
+        {
+          "last_submitted_line": 688,
+          "code": "C2039",
+          "message": "\"disableAfterActivate\": 不是 \"wmx3Api::CoreMotionEventOutput::OutputFunctionArguments::StartSingleMov\" 的成员"
+        }
+      ],
+      "current_code_differs_from_last_submission": false,
+      "api_sources": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md"
+      ]
+    }
+  ],
+  "source_scope": "These15 current failed training trajectories, actual current instructions, full candidate source, original compile/run feedback, preserved Session endpoints and local API documentation. No model or VM program execution.",
+  "not_a_runtime_success_certificate": true
+}

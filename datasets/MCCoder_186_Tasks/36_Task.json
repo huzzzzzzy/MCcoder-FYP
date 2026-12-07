@@ -1,0 +1,5 @@
+{
+    "TaskId": 36,
+    "Instruction": "Write C++ code to Record and execute an API buffer: move Axis 6 to position 150 and Axis 8 to position 180. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

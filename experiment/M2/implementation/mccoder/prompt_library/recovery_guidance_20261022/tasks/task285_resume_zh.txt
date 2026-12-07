@@ -1,0 +1,11 @@
+第 285 题：把剩余400ms条件和 Axis3绝对动作写进主体
+
+当前文件没有任何任务编辑。上轮最后已经读到 RemainingTime 和 StartSinglePos，这两个接口就是本题主干，先使用它们完成实现。把 Axes 登记为{3,4}，然后在 RunTask 中组装事件ID3，而不是继续寻找不存在的 Motion/Profile 或 PosCommand/_overview 路径。
+
+输入条件监控 Axis4，timeMilliseconds=400，invert=0，disableIdleAxisTrigger=1。输出用 StartSinglePos，把 Axis3 的绝对目标填360，速度650、加减速6000、起止0。不要用 StartSingleMov 把360解释为相对增量；题面要求的是绝对位置。
+
+创建并启用事件后，才让 Axis4 以同样轮廓向绝对3100运动。Axis3 由事件发起，Axis4继续完成源运动。不要把“RemainingTime=400ms”写成主线程等待400ms后起动动作轴，剩余时间是控制器对运动的状态量。
+
+先确认事件动作已经发生，再等待两轴完成。可以结合动作轴的命令位置变化或有依据的事件状态，防止把起动前的Idle当完成。一次事件建议触发后禁用而保留定义，在运动结束后移除；保持30秒整体完成期限和至少50ms末态观察。先写完这条实际执行路径，再调用 wmx3_submit。
+
+直接读已有的 CoreMotionEventInput/InputFunctionArguments/RemainingTime.md 与 CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md 即可，路径前缀是 wmx3_kb/grep_docs/api/wmx3Api/。

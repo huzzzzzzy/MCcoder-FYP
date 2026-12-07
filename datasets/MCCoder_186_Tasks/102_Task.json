@@ -1,0 +1,5 @@
+{
+    "TaskId": 102,
+    "Instruction": "Write C++ code to move Axis 2 to 200 and Axis 4 to 110; then if the Axis status of position command for Axis 2 minus position command for Axis 4 is 90, move Axis 2 and 4 to 300, otherwise move them to 50. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

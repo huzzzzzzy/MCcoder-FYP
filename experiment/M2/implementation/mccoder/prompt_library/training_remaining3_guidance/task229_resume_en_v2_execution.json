@@ -1,0 +1,16 @@
+{
+  "guidance_version": "task229-en-v2-20261101",
+  "status": "model_executed_and_accepted",
+  "actual_guidance_snapshot": "run_results/M2/english_guided/task229_guidance_v2_01/inputs/task229/engineer_guidance_en.txt",
+  "sha256": "964c37d88696999599e1726daf6ab82213ac5c400cab154ef4feca13e8a6a412",
+  "run_summary": "run_results/M2/english_guided/task229_guidance_v2_01/summary.json",
+  "original_steps": 24,
+  "new_main_steps": 4,
+  "cumulative_main_steps": 28,
+  "native_submissions": 1,
+  "independent_semantic_model_calls": 1,
+  "strict_passed": true,
+  "semantic_verdict": "pass",
+  "training_version": "train92-english-guidance-31en-20261101",
+  "manually_patched_program_used": false
+}

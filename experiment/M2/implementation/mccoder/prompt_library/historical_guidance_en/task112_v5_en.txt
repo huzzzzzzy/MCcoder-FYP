@@ -1,0 +1,55 @@
+Task 112 engineering guidance v5: Execute the complete task and correctly wait for and release the API Buffer
+
+Continue in an independent copy of the original session stopped after 24 steps, retaining its context, with at most 24 additional model Steps. The current Program.cpp comes from that original stop point and may still have an empty task body. Read the current file and complete it within the original template. The guidance below summarizes earlier independent trials; it does not mean this copy already contains functions generated in those trials.
+
+Required sequence: use API Buffer to move Axis2 to absolute 150; configure event 5 to monitor Output1.2=1 and start Axis2 relative +260 at velocity 1100; move Axis1/3 by absolute linear interpolation to (80,110), resultant velocity 1500; then hold output 1.2 high for 0.2 seconds, return it low, and wait for the event motion. All motions use Trapezoidal, acc=dec=10000, and starting/ending velocities 0; the first Axis2 move uses velocity 1000. Final state: Axis1=80, Axis2=410, Axis3=110, all stopped, output 1.2=0.
+
+Two previously confirmed issues:
+1. Waiting only once with Motion::Wait after Execute allowed cleanup during temporary Idle, before later actions completed.
+2. A later trial confirmed 3/3 buffer blocks executed and Axis2 reached 150, but direct FreeApiBuffer returned 295 (Failed to free queue). An empty buffer does not establish that its channel has stopped. Halt must succeed before Free. A release helper was subsequently added without replacing the actual call site or submitting again.
+
+Divide the implementation into these four phases and keep normal main-thread calls separate from buffered recording.
+
+A. First API Buffer motion:
+- Preserve original initialization, homing, and real logging. Register Axes{1,2,3} and IOOutputs{{1,2}}. Set Output1.2 to 0 and confirm by readback.
+- Use one buffer channel, for example 0: CreateApiBuffer(channel,65536) -> StartRecordBufferChannel(channel) -> StartPos(Axis2,target=150,velocity=1000) -> Motion::Wait(2) -> EndRecordBufferChannel() -> Execute(channel). Record only this first motion and its wait. Do not read back status or execute the later three phases while recording.
+- Execute confirms only that execution started. Poll GetStatus(channel,&status) in the main thread with a finite timeout, checking every API return code. Fail immediately on errorCount>0. Accept completion of recorded commands only when blockCount>0, remainingBlockCount==0, and execBlockCount>=blockCount all hold.
+- Read Axis2 CoreMotionAxisStatus and wait for posCmd near 150 and opState==OperationState::Idle. Idle alone is insufficient.
+- At this actual point in the normal path, call Halt(channel), require success, then FreeApiBuffer(channel), also requiring success. The SDK states that successful Halt returns after the channel stops. Do not Free before Halt or Clear before waiting. A helper is acceptable, but the actual first-phase completion call site must use it.
+- Do not unconditionally free a buffer that was never created. Track resource existence with flags such as bufferCreated and recording and clean up only existing resources.
+
+B. Configure event 5 using normal calls after recording ends:
+- The current Windows SDK uses IO and IOEventInput, with uppercase IO. Document paths may say Io, and 3.6 documentation may say IoEventInput; do not copy those old spellings. The following 3.7 types and fields compiled in earlier candidates:
+  IO io(&Wmx3Lib);
+  IOEventInput input{};
+  input.inputFunction = IOEventInput::IOEventInputType::IOBit;
+  input.input.ioBit.ioSourceType = IOSourceType::Output;
+  input.input.ioBit.byteAddress = 1;
+  input.input.ioBit.bitAddress = 2;
+  input.input.ioBit.invert = 0;
+- Use CoreMotionEventOutput with outputFunction=CoreMotionEventOutput::CoreMotionEventOutputType::StartSingleMov. Fill output.startSingleMov with axis=2, target=260, velocity=1100, type=ProfileType::Trapezoidal, acc=dec=10000, startingVelocity=endVelocity=0. target is relative distance 260, not 410.
+- Set EventOption singleShot=false, disableAfterActivate=true, enable=false. This disables after activation while retaining the definition for explicit RemoveEvent. Use int eventId=5; SetEvent(&eventId,&input,&output,5,&option), check the return code and eventId==5, then EnableEvent(5,1). Monitor Output, not Input. Do not issue an additional relative move from the main thread in place of the event.
+
+C. Interpolation and pulse, using normal main-thread calls:
+- Motion::LinearIntplCommand uses axisCount=2, axis[0]=1, axis[1]=3, target[0]=80, target[1]=110, profile=Profile::SetupTrapezoidal(1500,10000,10000,0,0), then StartLinearIntplPos(&command). Construct the first StartPos profile similarly, changing velocity to 1000.
+- Wait until Axis1 is at 80 and Idle and Axis3 at 110 and Idle, then SetOutBit(1,2,1). Read GetOutBit(1,2,&value) into an unsigned char, confirm high, hold at least 200ms, then SetOutBit(1,2,0) and confirm low by readback.
+- The event's Axis2 relative +260 may start one communication cycle after the high transition. Axis2 still being Idle does not prove completion. Wait for Axis2 posCmd approximately 410 and Idle, then check that the other two axes remain at their targets. A position tolerance of 0.001 is appropriate.
+
+D. Completion criteria and cleanup:
+- Report success, RemoveEvent(5), and let the template stop logging normally only after the first move fully executes and the buffer is Halted/freed, interpolation completes, the high/low pulse occurs, the event drives Axis2 to 410, and all three axes are finally Idle with the output low.
+- All waits need finite timeouts. Propagate API errors, timeouts, and endpoint mismatches as failures. On exceptions, make best efforts to stop relevant axes, lower the output, remove created events, end any ongoing recording, and Halt then Free any created buffer. Preserve the first actual error; do not overwrite it with cleanup warnings such as an undefined event.
+
+Interface quick reference; do not repeat broad searches for declarations already specified:
+- Construct ApiBuffer as ApiBuffer(&Wmx3Lib) and EventControl as EventControl(&Wmx3Lib).
+- CreateApiBuffer(unsigned int channel,unsigned int size)
+- StartRecordBufferChannel(unsigned int channel); EndRecordBufferChannel()
+- Execute(unsigned int channel); GetStatus(unsigned int channel,ApiBufferStatus*)
+- Halt(unsigned int channel); FreeApiBuffer(unsigned int channel)
+- ApiBufferStatus members blockCount, remainingBlockCount, execBlockCount, errorCount are all int.
+- GetOutBit(int addr,int bit,unsigned char*); SetOutBit(int addr,int bit,unsigned char). Do not pass bool*.
+- SetEvent(int*,EventInput*,EventOutput*,int id,EventOption*); EnableEvent(int,unsigned char); RemoveEvent(int).
+- Reuse existing template helpers such as GetAxisStatus and CheckCoreMotion. APIs in other modules also return error codes; small checking helpers are acceptable.
+
+Complete and verify the first implementation with wmx3_submit early enough to leave steps for feedback-driven repairs. Query documents only for a specific missing type, field, or compiler error; do not research every interface above again. Resubmit after code edits: unsubmitted new code is not a successful run. Preserve the task, targets, sampling, and truthful error handling.
+
+Supporting documents under wmx3_kb/grep_docs/api/wmx3Api/: ApiBuffer/{CreateApiBuffer,StartRecordBufferChannel,EndRecordBufferChannel,Execute,GetStatus,Halt,FreeApiBuffer}.md, ApiBufferStatus/_overview.md, EventControl/{SetEvent,EnableEvent,RemoveEvent}.md, EventOption/_overview.md, CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md, and Io/{GetOutBit,SetOutBit}.md. Do not read this task's reference source or reference trajectory. This guidance includes earlier candidate failures and compiled interfaces; it supplies no reference source or GT trajectory.

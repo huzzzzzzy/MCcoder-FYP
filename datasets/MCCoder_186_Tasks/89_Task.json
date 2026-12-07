@@ -1,0 +1,5 @@
+{
+    "TaskId": 89,
+    "Instruction": "Write C++ code for a position synchronous output function using the LessThan comparison. The position comparison values of Axis 9 are: 11, 22, 33, with a IO output point at 2.1. Move Axis 9 to the 44, with a speed of 1500, and acceleration and deceleration are set to 15000. Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,11 @@
+第 286 题：删除放错结构的事件选项，保留已有两轴联动与等待
+
+这题已经写好了事件4监控 Axis5剩余450ms、启动 Axis4到绝对-380，源轴到3300，速度700、加减速6000、起止0。WaitForEventOutput、同一deadline等待两轴、终点命令位置说明和ScopedEventRemoval都已有，不需要重新搭框架。
+
+先修 actionCommand.singleShot=0 和 actionCommand.disableAfterActivate=1 这两行。actionCommand 是 eventOutput.output.startSinglePos 的运动参数，接口文档没有这两个成员；singleShot、disableAfterActivate 属于 EventOption。下面的 eventOption 已经把 singleShot=false、disableAfterActivate=true 写对并传给SetEvent，删除运动参数对象上的重复赋值，保留事件选项对象即可。当前还没有真实编译结果，这两行是根据结构声明发现的优先核对点。
+
+继续保留输入中的 disableIdleAxisTrigger=1，确保启用事件时 Axis5 仍静止不会触发。主线程只启动源轴5，动作轴4由事件发起；ActionTarget 的-380是绝对坐标，不改成相对移动或正数。源轴不能因为事件动作开始就被停止，应继续完成3300。
+
+现有 WaitForEventOutput 既能观察非Idle，也能观察从起点0产生的 posCmd 变化，可避免漏掉已结束的短动作。两轴完成后正常移除事件4，并 Release guard，失败时才让guard负责清理。FinalStateHoldMs=100符合至少50ms要求，不需要改为恰好50ms。
+
+修完字段归属后，核对轴映射和轮廓即可首次提交。文档集中看 EventOption/_overview.md 与 CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md，路径前缀为 wmx3_kb/grep_docs/api/wmx3Api/。

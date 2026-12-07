@@ -1,0 +1,5 @@
+{
+    "TaskId": 161,
+    "Instruction": "Write C++ code to move axis 4 to 300; then get the Axis status for Axis 4. Get the axis status of Actual Pos, if it is 200, then move to 50, otherwise move to -50; Then move Axis 6 to the position 111 at a speed of 1000 using a TwoVelocityJerkRatio profile. Use a Trapezoidal profile with velocity 1000, equal acceleration and deceleration of 10000, and zero boundary velocities for the Axis 4 moves. For the Axis 6 move, use a second velocity of 5000, equal acceleration and deceleration of 10000, equal jerk ratios of 0.5, and zero boundary velocities.",
+    "Difficulty": 3
+}

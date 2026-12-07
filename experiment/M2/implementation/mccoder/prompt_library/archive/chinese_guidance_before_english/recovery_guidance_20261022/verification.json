@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-23",
+  "scope": "task112 guidance only",
+  "version": "2026-10-23-v5.1-task112-tested-buffer-size",
+  "stage": "parameter_synced_after_successful_v5_run",
+  "other18_guidance_records_unchanged": true,
+  "tested_guidance_version": "2026-10-23-v5-task112-complete-lifecycle-24step",
+  "tested_guidance_in_session": true,
+  "tested_new_steps": 14,
+  "tested_cumulative_steps": 38,
+  "vm_submissions": 3,
+  "compile_passed": true,
+  "execution_passed": true,
+  "strict_passed": true,
+  "dtw_distances": {
+    "CMDPOS1": 0.0,
+    "CMDPOS2": 0.0,
+    "CMDPOS3": 0.0,
+    "out_1.2": 0.0
+  },
+  "current_parameter_verified_in_successful_code": true,
+  "current_whole_prompt_rerun": false,
+  "baseline_and_prior_recovery_unchanged": true,
+  "evidence": "experiment/M2/recovery/task112_guidance_v5_20261023/summary.json"
+}

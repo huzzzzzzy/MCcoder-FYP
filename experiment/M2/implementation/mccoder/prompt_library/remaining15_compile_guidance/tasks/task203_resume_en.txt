@@ -1,0 +1,17 @@
+Task 203: Repair IO types and replace event-disappearance waiting with action evidence
+
+The Session used 24 steps and one failed submission. WriteTaskOutput, WaitForTaskOutput, and RunTask still use Io; event input uses IoEventInput. These produce many cascading errors. Consistently check IO, IOEventInput, and their nested enum declarations. Existing training compilation evidence supports uppercase module types. Do not recreate helper functions that already exist solely because their parameter types failed.
+
+Keep Output 0.3, event ID 5, Axis 12 relative -200, velocity 650, acceleration/deceleration 6000, and Trapezoidal zero starting/ending velocities. Hold high for at least 40 ms, create/arm while high, then hold the same output low for at least 40 ms. Keep readback, logging of the same address, and at least 50 ms final observation.
+
+Current singleShot=1 automatically deletes the event after activation, and while(TaskEventExists) infers activation from disappearance before later trying explicit removal. The task requires removal after motion. Prefer singleShot=false and disableAfterActivate=true so the event remains until explicit removal. Update the waiting logic at the same time: changing only the options while still waiting for automatic disappearance would hang.
+
+Establish activation from actual event/axis observations, such as disabled-after-activation state combined with departure from the starting position and arrival at initial position -200. Do not interpret any GetEventOption failure as activation. Distinguish a defined not-found result from other query errors and preserve real failures. Share a bounded completion deadline rather than resetting it in each poll or phase.
+
+Keep exception cleanup and normal-path checks. Aim for the first new submission within five steps. Repair the lifecycle and wait condition together with the type declarations.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetEventOption.md

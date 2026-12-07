@@ -1,0 +1,5 @@
+{
+    "TaskId": 94,
+    "Instruction": "Write C++ code to set the Soft Limit Positive Position and Soft Limit Negative Position parameter of Axis 2 to 133 and -133. Then check if Soft Limit Positive Position and Soft Limit Negative Position equals 133 and -133, if it does, move Axis 2 to 132, otherwise move it to -132. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

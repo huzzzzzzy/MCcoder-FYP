@@ -1,0 +1,9 @@
+
+ RUN  v4.1.8 /Users/hu/Documents/study/MCCoder Agent/v4/experiment/M8/implementation/mccoder/runtime
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  16:28:36
+   Duration  375ms (transform 77ms, setup 0ms, import 109ms, tests 20ms, environment 0ms)
+

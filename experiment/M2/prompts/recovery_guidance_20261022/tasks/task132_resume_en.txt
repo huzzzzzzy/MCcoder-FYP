@@ -1,0 +1,13 @@
+Task 132: Reuse the motion constructor; implement the event and execution entry next
+
+You have only completed Axes{1,2}, task parameters, and MakeTrapezoidalPosCommand. The RunTask body is still empty. Reuse that constructor rather than querying ordinary trapezoidal motion again. What remains is: create event, enable it, start the source axis, confirm the event action, and wait for both axes to finish.
+
+Use CoreMotionEventInput::RemainingTime with axis=2, timeMilliseconds=1000, invert=0, and disableIdleAxisTrigger=1. The last field matters: enable the event before Axis2 starts, without allowing a stationary axis's remaining time to trigger it prematurely.
+
+Use CoreMotionEventOutput::StartSinglePos to move Axis1 to absolute position 500, velocity 1000, acceleration/deceleration 10000, and starting/ending velocities 0. The event output has expanded parameter fields. Do not put a Motion::PosCommand pointer into StartSinglePos; fill axis, target, type, velocity, acc, dec, startingVelocity, and endVelocity with the same values.
+
+After creating and enabling the event, call the existing MakeTrapezoidalPosCommand(2,2000) to start Axis2, also at velocity 1000. Only the event starts Axis1; the main thread issues only Axis2's source motion. MonitoredEventId=0 is the candidate's choice; the task specifies no ID. Check the returned ID and use it for cleanup, without designing a new ID allocator.
+
+Confirm the event action occurred before waiting for both axes to finish. Calling Axis1 Wait immediately after enabling the event and accepting its initial Idle does not prove arrival at 500. Do not wait for the entire Axis2 move before enabling the event either. Retain bounded waits and cleanup of this task's event; connect the implementation to TASK_BODY and submit for the first time.
+
+Targeted documents: wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md, CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md, EventControl/SetEvent.md, and EventControl/EnableEvent.md.

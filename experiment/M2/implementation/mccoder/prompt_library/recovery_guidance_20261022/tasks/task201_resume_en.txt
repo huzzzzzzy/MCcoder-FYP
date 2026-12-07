@@ -1,0 +1,13 @@
+Task 201: Make the event trigger once while retaining its definition until final removal
+
+The code already covers Output2.1, event 3, Axis10 relative +160, velocity 550, acceleration/deceleration 6000, starting/ending velocities 0, high and low levels of 40ms each, a bounded completion deadline, and 50ms final observation. Keep those behaviors and address type compatibility and removal logic.
+
+Io/IoEventInput are old names to reconcile with the current 3.7 SDK; existing training compiler feedback supports IO/IOEventInput. NotIOBit input invert=0 is documented and should remain. ioSourceType must remain Output, always at address 2.1.
+
+You set eventOption.singleShot=true, later call RemoveEvent, and treat any GetEventOption failure as proof of automatic deletion. EventOption documents that singleShot=true clears the definition after activation, but a query may fail for other reasons. A straightforward solution is singleShot=false with disableAfterActivate=true: disable after activation, retain the definition, then call RemoveEvent normally. This also keeps Guard Arm/Disarm and exceptional cleanup clear. If retaining automatic deletion, handle only the specific event-not-found return code; do not swallow every nonzero result.
+
+Keep target=RelativeDistance=160. The existing motionStarted detection uses non-Idle or posCmd-startPosCmd change, which is more robust than relying only on a transient motion state. Lower Output2.1 only after enabling the event. Do not replace NotIOBit with a physical input terminal's low level or issue an additional Axis10 motion from the main thread.
+
+Submit after the local edits. The returned evidence should establish the high-to-low transition on the same output bit and the subsequent relative displacement, rather than accepting an "event fired" print as completion.
+
+Documents: wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md, EventControl/RemoveEvent.md, and IoEventInput/InputFunctionArguments/NotIOBit.md.

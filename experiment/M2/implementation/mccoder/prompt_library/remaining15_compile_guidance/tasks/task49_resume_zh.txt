@@ -1,0 +1,15 @@
+第49题：撤掉编译探针，恢复Axis9的四级触发变速序列
+
+原会话实际23步、3次提交均编译失败，最后一次已不是单纯类型报错：Program.cpp保留了ProbeValueShower、__if_exists、局部变量probe作为非类型模板实参，以及StartPos(nullptr)。真实任务主体被#if 0禁用。先完整删除这些诊断探针和禁用包装，不能把一个空任务或空指针调用提交为修复结果。
+
+保留被禁用主体中Axis9、绝对目标180、初速30、加减速度1000及速度序列{60,90,60,30}这些题面数据。把不可用的Motion::TriggerPosCommand改成当前可用的命令与独立触发条件表达；CompletedTime=700ms及控制器触发语义必须保留。可围绕普通PosCommand、Trigger和可用的触发运动/速度改写入口定点适配，具体绑定签名仍需真实编译确认，不能通过强转或空指针绕开。
+
+不要用四个主线程sleep代替触发条件，也不要把四次变速在同一已满足的700ms条件下无等待地同时发出。按接口的命令启动/override-ready状态逐个安排60、90、60、30，保留最终绝对目标180和完成Wait；不要把速度序列误写成四个位置目标，或每次重新从位置0开始。
+
+清理探针、恢复完整主体后，争取新增第6步前提交真实任务。此前3次提交已经耗尽原标准纠错额度，接续运行器须单独给出本轮新增提交/纠错预算；提示词不会自动重置额度。不要再额外提交仅用于打印类型签名的诊断程序。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/OverrideVel.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md

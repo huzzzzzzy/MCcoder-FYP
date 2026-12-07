@@ -1,0 +1,13 @@
+第19题：修正IO类型别名，保留五次高低电平循环
+
+你接续的是已运行24步、提交2次且最后编译失败的原会话。当前源码与最后提交一致；首个实质错误在using IoModule = wmx3Api::Io，后续Wmx3Lib_Io未声明和CheckApi模板错误由此连带产生，不要逐条追查级联错误。
+
+优先核对并改用现有训练编译经验所支持的wmx3Api::IO类型；统一IoModule别名、实例和CheckApi的类型实参即可。保留变量名Wmx3Lib_Io和模板自带的IoBitAddress，不要把包含Io的所有字符串全局替换。IOApi.h已在工程中，修类型时无需重写初始化与日志。
+
+保留RunTask中的OutputByte=1、OutputBit=1、CycleCount=5和200ms高电平保持；每次先置1、等待0.2s、再置0，最终保持0。现有代码还给低电平200ms间隔，这是候选已有的额外间隔，题面未单独规定低电平时长，不要将它描述为硬性题意，也不要为匹配任何外部波形擅改节拍。检查IOOutputs仍登记同一个1.1地址，各次SetOutBit均检查返回码。
+
+这是局部类型修复，争取新增第3步前提交wmx3_submit。编译通过后从真实反馈确认五个高脉冲及最终低电平；不可只打印“五次完成”而不执行写入。仅在新的编译反馈指出具体类型或字段问题时再定向查询。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/Io/_overview.md

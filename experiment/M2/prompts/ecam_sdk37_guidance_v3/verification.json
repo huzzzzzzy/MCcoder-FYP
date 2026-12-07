@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "scope": "Prompt preparation and source/API-evidence consistency only; not a new Agent run.",
+  "tasks": [
+    {
+      "task_id": 75,
+      "mode": "Normal",
+      "english_body_checked": true,
+      "exact_task_axes_and_table_preserved": true,
+      "verified_sdk37_types_fields_and_lifecycle_present": true,
+      "obsolete_candidate_branches_explicitly_removed_by_guidance": true,
+      "latest_candidate_and_full_session_hashes_verified": true,
+      "independent_sdk_api_evidence_hashes_verified": true,
+      "current_entry_selects_v3": true,
+      "new_guidance_not_injected": true,
+      "prompt_sha256": "15b0ccb8682af12ddb31e2db1a6c9acce2f5931ac4a0e3a4b1e70acc0cd68621"
+    },
+    {
+      "task_id": 77,
+      "mode": "Periodic",
+      "english_body_checked": true,
+      "exact_task_axes_and_table_preserved": true,
+      "verified_sdk37_types_fields_and_lifecycle_present": true,
+      "obsolete_candidate_branches_explicitly_removed_by_guidance": true,
+      "latest_candidate_and_full_session_hashes_verified": true,
+      "independent_sdk_api_evidence_hashes_verified": true,
+      "current_entry_selects_v3": true,
+      "new_guidance_not_injected": true,
+      "prompt_sha256": "da689e2c9182d5c8593eb4a28488880e8fb7e2ce1711896d3395b5d75a2e51a0"
+    },
+    {
+      "task_id": 78,
+      "mode": "Repeat",
+      "english_body_checked": true,
+      "exact_task_axes_and_table_preserved": true,
+      "verified_sdk37_types_fields_and_lifecycle_present": true,
+      "obsolete_candidate_branches_explicitly_removed_by_guidance": true,
+      "latest_candidate_and_full_session_hashes_verified": true,
+      "independent_sdk_api_evidence_hashes_verified": true,
+      "current_entry_selects_v3": true,
+      "new_guidance_not_injected": true,
+      "prompt_sha256": "1339090e2831ef05bf698333f034f97583a8212a76d244a0a61ad61a083a5e9c"
+    }
+  ],
+  "protected_original_files_compared": 252,
+  "protected_original_files_changed": [],
+  "all_37_current_english_entries_and_hashes_valid": true,
+  "historical_prompt_and_run_evidence_preserved": true,
+  "new_model_calls": 0,
+  "new_embedding_calls": 0,
+  "new_vm_submissions": 0,
+  "new_guidance_injected": false,
+  "provenance_disclosed": "Guidance uses reference-derived API knowledge independently validated on the current VM; no complete reference program, GT trajectory, or final-slave endpoint oracle supplied."
+}

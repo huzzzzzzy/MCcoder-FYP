@@ -1,0 +1,33 @@
+Task 233 recovery continuation prompt (draft, not executed at preparation)
+
+Prerequisite: the runner has prepared an isolated recovery copy of this task's current code and explicitly permits calls in this round. Do not use the original M2 trajectory directory as an overwritable recovery workspace.
+
+Original task:
+Write C++ code using WMX3 and the C++17 standard. Execute absolute 3D path interpolation on Axes 8, 9, 6 in that coordinate order, using a Trapezoidal profile with velocity 300, acceleration 2000, deceleration 2000, and zero starting and ending velocities with composite path velocity. The forward segments are: 1: line to (135, 0, 0); 2: positive 90-degree arc to (180, 45, 0), center (135, 45, 0), right-hand unit normal (0, 0, 1); 3: line to (180, 135, 0); 4: positive 90-degree arc to (135, 180, 0), center (135, 135, 0), right-hand unit normal (0, 0, 1); 5: line to (0, 180, 0); 6: line to (0, 0, 0); 7: line to (135, 0, 0); 8: positive 90-degree arc to (180, 0, -45), center (135, 0, -45), right-hand unit normal (0, 1, 0); 9: line to (180, 0, -135); 10: positive 90-degree arc to (135, 0, -180), center (135, 0, -135), right-hand unit normal (0, 1, 0); 11: line to (0, 0, -180); 12: line to (0, 0, 0); 13: line to (0, 135, 0); 14: positive 90-degree arc to (0, 180, -45), center (0, 135, -45), right-hand unit normal (-1, 0, 0); 15: line to (0, 180, -135); 16: positive 90-degree arc to (0, 135, -180), center (0, 135, -135), right-hand unit normal (-1, 0, 0); 17: line to (0, 0, -180); 18: line to (0, 0, 0). Complete all 18 forward segments, then retrace the complete geometric path in exactly reverse segment order: each reversed line returns to its prior start, and each reversed circular arc keeps its center and radius while reversing its angular direction. Complete all 18 reverse segments. Start and finish the complete path at rest; do not replace the reversed path with a direct line to the origin. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails.
+
+State verified from the saved session:
+- The previous run exhausted 24 model Steps and ended blocked. Native wmx3_submit calls: 0. There is no compilation/runtime result.
+- The task body contains non-comment statements, but completeness and compilability are unverified.
+- First edit step: 20; last edit step: 24.
+
+Next priority for this task:
+Edits occurred in steps20 through24, and Program.cpp was read in steps22 and23. Confirm the last edits took effect and the entry point is connected, then submit for the first time. Do not repeatedly reread the whole file without a new issue.
+
+General continuation guidance:
+Continue the current WMX3 C++ task. The previous run stopped because model steps were exhausted, before compilation or execution feedback. This does not mean the code failed to compile. Keep the current Program.cpp and confirmed interface information and continue the unfinished work.
+
+Identify the specific gap: whether the task body actually executes, helpers are connected, and required actions and waits are complete. Read relevant portions if necessary; do not reread the entire template or repeat searches when existing information is clear.
+
+If the task body is empty, first implement the full required behavior in Program.cpp and connect its entry point. Reuse helpers. Defining functions without calling them or substituting a simplified program that omits required actions is insufficient.
+
+If the body is already implemented, fix only concrete issues affecting compilation or task behavior. Focus searches on a specific gap, such as class ownership, overload arguments, or a structure field, then apply the answer. Do not let error-string formatting, repeated field checks, or style polishing keep delaying the first submission.
+
+Once the implementation covers the task and no known critical gap remains, call the currently registered native wmx3_submit tool with no arguments. It submits the Program.cpp actually saved on disk. Saying "completed" does not replace submission. You need not resolve every noncritical uncertainty before the first compilation and execution.
+
+If editing is needed, confirm the write succeeded before submitting. Independent tool operations may share a round; operations depending on a previous result belong in a later round.
+
+If submission returns a repairable compilation or runtime failure, locate and fix it using the actual feedback, then resubmit. Successful compilation and execution establish only those results. Do not invent a task-pass verdict or add unrequested actions, validation programs, or fixed endpoint conditions.
+
+Edit only Program.cpp in the current recovery workspace. ProgramTemplate.cpp is an optional read-only reference. Preserve motion parameters, action order, waits, timeouts, and resource cleanup; do not omit critical behavior to save time.
+
+The runner's actual remaining allowance governs model calls. This prompt does not add or reset budget. Continue only when the runner allows further calls. If budget or infrastructure still blocks progress, report the block without fabricating compilation or execution results.

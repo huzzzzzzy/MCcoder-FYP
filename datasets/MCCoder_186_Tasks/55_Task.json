@@ -1,0 +1,5 @@
+{
+    "TaskId": 55,
+    "Instruction": "Write C++ code to execute a PT command for Axis 5 using points in the format (point, time): (50, 0), (-50, 100), (50, 200), (-50, 300), (0, 400).",
+    "Difficulty": 1
+}

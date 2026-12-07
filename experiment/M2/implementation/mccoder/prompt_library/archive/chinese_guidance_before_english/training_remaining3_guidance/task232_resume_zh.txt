@@ -1,0 +1,39 @@
+第232题：结束状态接口的泛查，把轴元数据与36段路径一次落实到Program.cpp
+
+你正在接续第232题当前的24步中断会话。当前Program.cpp与ProgramTemplate.cpp逐字节一致：Axes还是空集合，TASK_MEMBERS和TASK_BODY都是占位内容。原24步共做了36次工具调用，全是read和grep，尚无写入、编辑或wmx3_submit。你最后在查OperationState和CoreMotionAxisStatus的目录；现在这些具体路径和字段已确认，可以开始编码，不需要继续全库寻找PathIntplState或猜测CoreMotionAxisStatus.md文件名。
+
+先在TASK_METADATA中把Axes改成{7,8,5}。这不仅决定坐标顺序，还决定模板会为哪些轴初始化伺服、回零、记录日志和失败停止。不能只在path.axis里填轴号，却让全局Axes仍为空。模板已有Wmx3Lib、Wmx3Lib_cm、CheckApi、CheckCoreMotion和GetAxisStatus；使用AdvancedMotion对象关联同一个Wmx3Lib，声明位置应在Wmx3Lib之后，可采用AdvancedMotion Wmx3Lib_adv{&Wmx3Lib}，不另建一套设备。
+
+把本题18段正向几何直接整理成一张段表，保留题面每个终点、圆心和单位法向。从原点累计得到每段起点，先填正向18段，再按原段索引17到0添加18段反向。反向线段终点取对应正向起点，反向圆弧保留原圆心、半径及同一条几何弧；不要把正向终点简单倒序复制，不要用直线回原点替代完整逆行。
+
+这里题面给的是圆心，不是circleIntermediateTarget。SDK该字段需要弧上经过点。所有正向圆弧均为围绕给定单位法向的正90度弧，可用u=start-center、mid=center+(u+cross(normal,u))/sqrt(2)求45度经过点。三个平面依次使用+Z、+Y、-X法向。本题第2段从(120,0,0)到(160,40,0)，圆心(120,40,0)，中点应约为(148.28427125,11.71572875,0)。这个几何计算用于排除把圆心当经过点或旋转方向写反的问题，不是参考日志。
+
+建议每个已生成的正向段都保留start、target、类型和mid。生成对应反向段时使用原start作为新target、沿用原mid，新的起点由当前路径末点自然确定。这样不用手写第二张容易出错的18段坐标表，也不需要查找SDK并未列出的圆弧法向或arcDirection字段。反向第一段应从原点到(0,0,-160)，第二段到(0,120,-160)，最后一段回原点。
+
+把辅助结构、段表和计算放进TASK_MEMBERS，再在TASK_BODY中真正执行完整运动。AdvMotion::PathIntpl3DCommand的填充要点是：
+- axis[0]=7、axis[1]=8、axis[2]=5，坐标维度0、1、2严格对应这个顺序。
+- numPoints=36，18段正向加18段反向，总共12段圆弧。
+- enableConstProfile=1、enableAutoSmooth=0；type使用AdvMotion::PathIntplSegmentType::Linear或Circular。
+- profile[0]=wmx3Api::Profile::SetupTrapezoidal(280.0,2000.0,2000.0,0.0,0.0)。这是返回Profile对象的静态函数，不是返回错误码的运动命令。
+- target[维度][段号]写终点；圆弧段的circleIntermediateTarget[维度][段号]写算出的经过点。
+
+一次Wmx3Lib_adv.advMotion->StartPathIntpl3DPos(&path)启动完整36段，并用CheckApi<AdvancedMotion>检查返回码。速度是本题的280，不能沿用其他题的220或240。正反向交接处不拆命令、不插入Pause或停留、不重启共享轮廓；题目规定的起止零速度分别对应整个路径的最开始和最终结束。
+
+你最后查的完成与状态接口可以直接落实如下：创建非const的AxisSelection selection{}，设置axisCount=3、axis[0..2]={7,8,5}；调用Wmx3Lib_cm.motion->Wait(&selection,timeoutMs)，以CheckCoreMotion检查返回码。Wait的这个重载会等待所选三轴同时Idle，并在超时或轴错误时返回错误。等待成功后至少保持50ms，再用已有GetAxisStatus报告三轴posCmd、velocityCmd、opState，核对回原点和停稳。成员名和枚举已经由文档确认：posCmd、velocityCmd、opState、OperationState::Idle。不要把操作状态查到之后仍停留在检索阶段。
+
+模板已有<cmath>、<vector>、<algorithm>、<thread>。可以用简单结构体和std::vector实现；若使用std::array或std::make_unique，补对应头文件即可。36段在默认512点路径缓冲容量内，首次StartPathIntpl3DPos可以按手册尝试分配默认缓冲；无需把显式创建缓冲、lookahead或rotation接口作为首次提交前的另一个研究任务。
+
+本轮目标是形成完整、已接入RunTask的任务代码并首次提交，不是减少题目动作。实现写入Program.cpp并确认保存后，调用原生wmx3_submit，无参数；若有真实编译或运行报错，再围绕具体报错读文档、修改和重提交。必要命令失败或等待超时时沿模板异常路径报告并停止；保留原日志与清理，不手动制造成功结果。
+
+已确认的定向文档路径：
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md
+wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md
+
+本提示词不增加或重置Steps。只有恢复运行器已经提供追加预算时，才从保留的原Session副本继续；原24步、新增步骤与真实提交结果分别记录。当前没有经过本提示后的执行证据。

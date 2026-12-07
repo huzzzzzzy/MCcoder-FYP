@@ -1,0 +1,5 @@
+{
+    "TaskId": 50,
+    "Instruction": "Write C++ code to execute linear interpolation of Axis 0 and Axis 3 to (80, 0) at a velocity of 1500. Then, trigger Axis 0 and Axis 3 to linearly interpolate to (80, 80), (0, 80), and (0, 0) respectively when the remaining distance is 10. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

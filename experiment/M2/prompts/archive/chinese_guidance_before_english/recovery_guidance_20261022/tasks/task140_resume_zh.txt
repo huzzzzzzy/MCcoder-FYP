@@ -1,0 +1,11 @@
+第 140 题：用控制器的剩余距离事件，不用主线程坐标轮询代替
+
+当前还没有任务实现。先登记 Axes{1,3}，然后建立 CoreMotionEventInput 的 DistanceToTarget 条件，监控 Axis3，distance=500，invert=0，disableIdleAxisTrigger=1。题面已经明确是“Axis3仍在运动、距目标不超过500路径单位”，不是 Axis3 的绝对位置等于500，也不是剩余运动时间500ms。
+
+事件输出选择 StartSinglePos，Axis1 的绝对目标为-200、速度1000，梯形加减速各10000、起止速度0。先 SetEvent，再 EnableEvent，最后才 StartPos 让 Axis3 向绝对位置1200运动。Axis3 初始静止时事件不能触发，所以不要遗漏 disableIdleAxisTrigger。Axis1 的负目标保留为-200，不能因为源轴正向运动就改为正数。
+
+原题单独明确了 Axis1 的速度1000，未另列 Axis3 的源运动速度。可以把源轴也采用1000作为明确的实现假设并在运行说明中标注；不能把这个假设说成题面另外指定的事实。加减速和起止速度仍按题面设置。
+
+实现顺序完成后，用有界等待确认事件动作和两轴完成。不要在主线程中检测 posCmd>=700 后手动启动 Axis1 来冒充控制器事件，也不要先等 Axis3 到1200再启动动作轴。需要的位置与状态读取只用于观察完成，不承担触发职责。完成后清理本题事件，再提交。
+
+直接查 wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/DistanceToTarget.md 和 CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md；输入字段名称已经明确，不必继续漫游搜索所有状态成员。

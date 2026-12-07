@@ -1,0 +1,5 @@
+{
+    "TaskId": 54,
+    "Instruction": "Write C++ code to execute a PVT interpolation command for Axis 4 and Axis 5 using points in the format (Position0, Velocity0, Position1, Velocity1, Time). Position0 and Position1 are the coordinates of twenty points on a circle with a diameter of 100 and a center at (-50, 0). Velocity0 and Velocity1 are 100, and Time increments by 100 for each point. Generate twenty equally spaced, unique circle points, beginning at the rightmost point at (0, 0) and proceeding counterclockwise. The first point is at time zero; the remaining points occur every 100 milliseconds, with the last point at 1900 milliseconds.",
+    "Difficulty": 2
+}

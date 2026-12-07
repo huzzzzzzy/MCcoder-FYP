@@ -1,0 +1,5 @@
+{
+    "TaskId": 82,
+    "Instruction": "Write C++ code to record an API buffer that moves Axis 5 by +150 at a speed of 1500, waits for completion, then moves it by -150 and waits again. Enable autoRewind, execute the buffer, let it repeat for 0.5 seconds of host wall-clock time, then halt and free the buffer. Because the halt time can fall in any repeated-motion phase, the final sampled position is intentionally not fixed; validate the repeated trajectory range rather than requiring one exact endpoint. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

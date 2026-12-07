@@ -1,0 +1,5 @@
+{
+    "TaskId": 4,
+    "Instruction": "Write C++ code that moves Axis 4 to position 88 at a speed of 1100 if the variable XYZ equals 0; otherwise, move it to position 90. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

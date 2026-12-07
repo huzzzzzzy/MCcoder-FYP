@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "snapshot_sha256": "6a802a4d21596f5421dc7b5aa6d605b8872fc618b5730d268d96224f0705ce42",
+  "counts": {
+    "api": 1459,
+    "guide_documents": 447,
+    "examples": 158,
+    "functional_guides": 17,
+    "functions": 22,
+    "nodes": 2087,
+    "edges": 4449,
+    "source_files": 2065
+  },
+  "vectors": {
+    "records": 2074,
+    "dimension": 3072,
+    "model": "text-embedding-3-large",
+    "document_embedding_calls": 0
+  },
+  "checks": {
+    "package_and_integration_tests": 10,
+    "existing_m4_regression_tests": 43,
+    "task_recovery_tests": 13,
+    "source_and_vector_hashes": true,
+    "live_m4_bridge": "m4_connection_check.json",
+    "live_query_embedding": "semantic_connection_check.json",
+    "mcp_configuration_launch": true,
+    "total_tests_passed": 66
+  },
+  "experiment_runs_started": 0,
+  "device_submissions": 0,
+  "runtime_sha256": "4d30f99f236e87a20cfcadf5e0b84a49c90856c19a4751a511f3ecff65c4a2ab"
+}

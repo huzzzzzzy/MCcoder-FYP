@@ -1,0 +1,16 @@
+Task 111: Submit the enum repair already present, then validate all six motion stages
+
+The Session used 24 steps and one failed submission. CyclicSegment previously used the CyclicBufferCommandType class instead of its enum value type, causing too many initializers and a conversion error. Current source already changes the member to CyclicBufferCommandType::T, but this edit was not submitted. Verify the edit is present and promptly submit the complete candidate. Do not repeat the same type repair or restart a broad CyclicBuffer search.
+
+Keep all six functions and their order: RunCyclicBufferMotion, RunPvtMotion, RunPtMotion, RunVtMotion, RunRelativeMoveMotion, RunSplineMotion. Axis 1 must execute absolute 60 over 100 cycles, relative +140 over 100 cycles, then absolute -100 over 200 cycles. Do not close the buffer merely because remainCount momentarily reads zero: establish that the added commands ran and that the axis reached -100 with the appropriate final state.
+
+Preserve every supplied PVT/PT/VT point. Interpret each API time field correctly relative to the task's times; do not drop a time-zero point or blindly use cumulative times as per-segment durations. Preserve Axis 5 relative +60 at velocity 1400, followed by the complete five-point Axis 5/6 cubic spline. Do not skip a stage to bypass an error.
+
+SplineProfileVelocity=155 is only an approximate speed estimate and does not enforce the specified total spline time of 1.5 seconds. After the compile repair, focus on the available timed/total-duration spline mechanism so that all five points obey the required total time. Reconcile the spline's absolute/relative coordinate semantics with the previous Axis 5 move; do not silently treat its position as a new zero. Retain required buffer completion, stop, and release checks.
+
+Aim to submit the currently repaired type within two new steps, then use actual feedback. A corrected enum alone does not certify that the six motion stages ran successfully.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/CyclicBufferCommandType/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/CloseCyclicBuffer.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartCSplinePos.md

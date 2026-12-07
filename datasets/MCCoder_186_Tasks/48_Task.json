@@ -1,0 +1,5 @@
+{
+    "TaskId": 48,
+    "Instruction": "Write C++ code to execute a sequence of trigger motion and wait functions. Move Axis 8 by a distance of 30 at a velocity of 1000, then trigger it to move a distance of -30 when the remaining time is 10. After that, move it by a distance of 60 and -60 after waiting for it to be overridable. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

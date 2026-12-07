@@ -1,0 +1,5 @@
+Continue the current task. Use the task statement, current Program.cpp, and existing session summary to recover the working state: implemented behaviors, interfaces already supported by evidence, the actual remaining gap, and whether to edit or submit next.
+
+Read more only when information is genuinely missing. Context compaction is not a reason to restart the entire search or overwrite the implementation. Keep unsupported interface details as open questions; do not turn guesses in the summary into facts.
+
+If the required behavior is fully connected and no known critical gap remains, call the native wmx3_submit tool next rather than writing another plan. Use the runner's current information for model-step budget and tool state.

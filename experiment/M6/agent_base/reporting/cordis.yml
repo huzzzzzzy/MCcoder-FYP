@@ -1,0 +1,54 @@
+- id: sdk-jsonrpc-server
+  name: '@deepseek-ai/dsh-sdk-jsonrpc-server'
+  config:
+    maxTokensAsSuccess: false
+
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    thinking: !!js process.env.MCCODER_THINKING ?? "enabled"
+    reasoningEffort: !!js process.env.MCCODER_REASONING_EFFORT ?? "high"
+    maxTokens: 8192
+    defaultContextWindow: 64000
+    models:
+      - id: !!js process.env.DSH_MODEL
+        contextWindow: 64000
+        maxTokens: 8192
+
+- id: agent-spine
+  name: '@deepseek-ai/dsh-mccoder-spine'
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    persona: !!js process.env.DSH_SYSTEM_PROMPT
+    toolOrder: !!js >-
+      JSON.parse(process.env.M6_REPORT_INPUTS ?? '{}').sdk_docs
+        ? ['write_workspace_file', 'read_workspace_file', '<unlisted-tools>']
+        : ['compare_runs', 'get_task_evidence', 'plot_trace', 'plot_comparison', 'read_workspace_file', 'write_workspace_file', 'render_report', '<unlisted-tools>']
+    tools:
+      mode: native
+    maxParallelToolCalls: 1
+
+- id: sessions
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: !!js process.env.DSH_SESSION_ROOT
+    compression: none
+    packChunks: false
+
+- id: token-meter
+  name: '@deepseek-ai/dsh-token-meter'
+
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  config:
+    thresholdRatio: 0.8
+    retainRatio: 0.16
+    maxTokens: 8192
+    compactionRetries: 1
+    maxOverflowRetries: 1
+    auto: true
+
+- id: report-tools
+  name: './report_plugin.ts'

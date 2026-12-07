@@ -1,0 +1,5 @@
+{
+    "TaskId": 12,
+    "Instruction": "Write C++ code to jog Axis 12 for 1 seconds with a velocity of 90 using a sin profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

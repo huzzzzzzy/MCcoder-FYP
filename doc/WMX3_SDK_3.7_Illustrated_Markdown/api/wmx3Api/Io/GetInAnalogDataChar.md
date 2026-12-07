@@ -1,0 +1,48 @@
+# wmx3Api::IO::GetInAnalogDataChar
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+Reference scope: project SDK 3.7
+
+
+Kind: method family
+Owner: wmx3Api::IO
+
+Aliases:
+- wmx3Api::IO::GetInAnalogDataChar
+- GetInAnalogDataChar
+- WMX3APIFUNC GetInAnalogDataChar(int addr, char *pAnalogData);
+- wmx3Api::IO
+- IO
+
+## Signatures
+
+```cpp
+WMX3APIFUNC GetInAnalogDataChar ( int addr , char * pAnalogData )
+```
+
+## Documentation
+
+```cpp
+WMX3APIFUNC GetInAnalogDataChar ( int addr , char * pAnalogData )
+```
+
+Source: classwmx3_api_1_1_io.html#ae15abaf2efb8188bf6ebc90a4068027c
+
+Get the value of input analog data spanning one byte.
+
+Parameters [in] addr The byte address of the first byte of the analog data. [out] pAnalogData A pointer to a char that will receive the data.
+
+Remarks
+
+This function reads one byte of the input address space and returns the data as a char type analog data value.
+
+This function obtains the input data that was read by the engine during the most recent interrupt (communication cycle).
+
+It is recommended to use GetInAnalogDataCharEx for faster response.
+
+## SDK 3.7 项目用法
+
+- [io](../../../guide/sdk37-compat/io.md)

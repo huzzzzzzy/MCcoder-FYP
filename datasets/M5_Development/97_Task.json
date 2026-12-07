@@ -1,0 +1,5 @@
+{
+    "TaskId": 97,
+    "Instruction": "Write C++ code to set the Match Pos and Sync Compensation Mode parameter of Axis 9 to true and SymmetricVelocityOffset. Then check if if all the parameters are set correctly, if it does, move Axis 9 to 9.9, otherwise move it to -9.9. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

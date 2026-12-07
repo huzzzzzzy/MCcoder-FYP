@@ -1,0 +1,5 @@
+{
+    "TaskId": 155,
+    "Instruction": "Write C++ code to move Axis 5 to the position 50 at a speed of 1000, jerkAccRatio of 0.5, jerkDecRatio of 0.5, starting Velocity of 0, and end Velocity of 0, using a JerkRatio profile. Apply 10000 axis units per second squared during both acceleration and deceleration.",
+    "Difficulty": 1
+}

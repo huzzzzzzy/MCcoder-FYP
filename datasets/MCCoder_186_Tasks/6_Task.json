@@ -1,0 +1,5 @@
+{
+    "TaskId": 6,
+    "Instruction": "Write C++ code to start a relative position command for Axis 6 with a distance of 199.9 and a velocity of 2000. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

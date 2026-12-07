@@ -1,0 +1,988 @@
+{
+  "schema_version": 2,
+  "version": "task-specific-engineering-guidance-en-v1",
+  "updated_on": "2026-10-26",
+  "status": "english_translation_prepared_not_executed",
+  "language": "en",
+  "task_count": 19,
+  "task_ids": [
+    32,
+    64,
+    68,
+    80,
+    112,
+    132,
+    140,
+    199,
+    201,
+    202,
+    231,
+    233,
+    234,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288
+  ],
+  "generic_prompts": [
+    "resume_after_budget_en.txt",
+    "nudge_during_task_en.txt",
+    "focus_retrieval_en.txt",
+    "finish_task_body_en.txt",
+    "after_compaction_en.txt"
+  ],
+  "task_hints": [
+    {
+      "task_id": 32,
+      "source_task_id": 32,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task32/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task32--/m2-task32-17ca8c0ddb58490cbfb46c84770942a8/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "implementation_present_unexecuted",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task32/Program.cpp",
+        "anchors": [
+          {
+            "line": 578,
+            "text": "void RunCircularSegment(",
+            "needle": "RunCircularSegment"
+          },
+          {
+            "line": 619,
+            "text": "RunCircularSegment(",
+            "needle": "RunCircularSegment"
+          },
+          {
+            "line": 617,
+            "text": "void RunCircularInterpolationSequence() {",
+            "needle": "RunCircularInterpolationSequence"
+          },
+          {
+            "line": 652,
+            "text": "RunCircularInterpolationSequence();",
+            "needle": "RunCircularInterpolationSequence"
+          },
+          {
+            "line": 588,
+            "text": "circularCommand.arcLengthDegree = CircularArcLengthDegree;",
+            "needle": "arcLengthDegree"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/CenterAndLengthCircularIntplCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "01e2f353f0479f2804f40b4537e1776033f99e25394660006354dd511f6791c7",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task32_resume_zh.txt",
+      "translation_source_sha256": "23128d017adc9072ae5c4f4add9d262fd96bd165021e11ba55c8ec9aa04abd29",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task32_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 32: Keep the four-arc implementation, check segment transitions, then submit",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 64,
+      "source_task_id": 64,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task64/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task64--/m2-task64-648e8b6db0934090878719024e2de4b8/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "task_api_geometry_mapping_needs_interpretation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task64/Program.cpp",
+        "anchors": [
+          {
+            "line": 591,
+            "text": "double circleIntermediateTarget[PathDimensionCount];",
+            "needle": "circleIntermediateTarget"
+          },
+          {
+            "line": 684,
+            "text": "path.circleIntermediateTarget[dimension][index] =",
+            "needle": "circleIntermediateTarget"
+          },
+          {
+            "line": 654,
+            "text": "AdvMotion::PathIntpl3DCommand BuildPathCommand(bool reverse) {",
+            "needle": "BuildPathCommand"
+          },
+          {
+            "line": 708,
+            "text": "AdvMotion::PathIntpl3DCommand path = BuildPathCommand(reverse);",
+            "needle": "BuildPathCommand"
+          },
+          {
+            "line": 594,
+            "text": "// Absolute waypoints of the sequence: PathWaypoints[0] is the starting",
+            "needle": "PathWaypoints"
+          },
+          {
+            "line": 595,
+            "text": "// position and PathWaypoints[index + 1] is the target of segment index.",
+            "needle": "PathWaypoints"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "f912b6c1675a18f94ff85be2d8acdc50d97361603a24e38f239254b8e077c315",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task64_resume_zh.txt",
+      "translation_source_sha256": "909761cc3273ada43b6419ab39dd08f5e42c44bfa415d9027091a8e82a05cd79",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task64_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 64: Resolve the center-to-intermediate-point mapping, then retain the 21-segment forward and reverse structure",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 68,
+      "source_task_id": 68,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task68/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task68--/m2-task68-c8430175a7e2484d8141042377cc4691/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "completion_branch_needs_repair",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task68/Program.cpp",
+        "anchors": [
+          {
+            "line": 751,
+            "text": "void WaitForRotationPathCompletion() {",
+            "needle": "WaitForRotationPathCompletion"
+          },
+          {
+            "line": 811,
+            "text": "WaitForRotationPathCompletion();",
+            "needle": "WaitForRotationPathCompletion"
+          },
+          {
+            "line": 775,
+            "text": "status.executedCommandCount >= status.totalCommandCount) {",
+            "needle": "executedCommandCount >="
+          },
+          {
+            "line": 758,
+            "text": "const auto startGracePeriod = std::chrono::milliseconds(10000);",
+            "needle": "startGracePeriod"
+          },
+          {
+            "line": 782,
+            "text": "startGracePeriod) {",
+            "needle": "startGracePeriod"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplWithRotationStatus.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplWithRotationCommandPoint.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/AddPathIntplWithRotationCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "51427644e34046ef291d85b32c82e6420d5f9950d3ccc8892ae63a28774f3c3d",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task68_resume_zh.txt",
+      "translation_source_sha256": "877b22d4624308ef5460413f509a31c95908c3485987fccca09dfee4862b83dd",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task68_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 68: Keep the rotation-path configuration; fix completion detection and release timing first",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 80,
+      "source_task_id": 80,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task80/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task80--/m2-task80-0a87b1076f8740bdbb5fd8b25f938b83/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "source_and_api_mismatches",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task80/Program.cpp",
+        "anchors": [
+          {
+            "line": 587,
+            "text": "void RecordBufferedPosCommand(int axis,",
+            "needle": "RecordBufferedPosCommand("
+          },
+          {
+            "line": 672,
+            "text": "RecordBufferedPosCommand(",
+            "needle": "RecordBufferedPosCommand("
+          },
+          {
+            "line": 673,
+            "text": "TaskAxis, 111, 1000, 1000, 10000, 0, 1000);",
+            "needle": "TaskAxis, 111"
+          },
+          {
+            "line": 356,
+            "text": "input.axisOptions.commandPos = 1;",
+            "needle": "commandPos"
+          },
+          {
+            "line": 716,
+            "text": "<< axisStatus.commandPos",
+            "needle": "commandPos"
+          },
+          {
+            "line": 628,
+            "text": "if (status.remainingBlockCount <= 0) {",
+            "needle": "remainingBlockCount"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Wait.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "641cb7bd2e48556f0549045681db0d49c9987a9b9dad36632daeea633f11940a",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task80_resume_zh.txt",
+      "translation_source_sha256": "f285f9f90c28996c9315b54fcb37374bbf6b81fecb337ff305abf85b57a65dc7",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task80_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 80: Fix the first profile and status field while preserving buffered conditional chaining",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 112,
+      "source_task_id": 112,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task112/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task112--/m2-task112-3fbef4b357584fa794120a92de9a4489/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "post_guidance_async_completion_and_release_failure",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task112/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Execute.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetStatus.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Halt.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FreeApiBuffer.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBit.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "9c4138caa2f0783b62c03b0bd82394507f7c387e48a38891e416bf5f9888504b",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task112_resume_zh.txt",
+      "translation_source_sha256": "7a2930891bbad324373b3cd9845b9b19c5f1dd2a5f215e92db83dff5f557b423",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task112_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 112 engineering guidance v5.1: Execute the complete task and correctly wait for and release the API Buffer",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 132,
+      "source_task_id": 132,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task132/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task132--/m2-task132-73d299bbe18d4af2b1c67e706fe5a611/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_event_and_task_body",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task132/Program.cpp",
+        "anchors": [
+          {
+            "line": 579,
+            "text": "wmx3Api::Motion::PosCommand MakeTrapezoidalPosCommand(",
+            "needle": "MakeTrapezoidalPosCommand"
+          },
+          {
+            "line": 569,
+            "text": "constexpr int MonitoredEventId = 0;",
+            "needle": "MonitoredEventId"
+          },
+          {
+            "line": 595,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/EnableEvent.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "82037946a55147d1465e146af119fbaa348f5eb0d753ec9b1c1fd580fd2b2140",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task132_resume_zh.txt",
+      "translation_source_sha256": "5f5cec164727214149d8580e0a4784344e781be941e28cca128226910c72274a",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task132_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 132: Reuse the motion constructor; implement the event and execution entry next",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 140,
+      "source_task_id": 140,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task140/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-parallel10_20261021-M2-deepseek-v4-flash-M2-task140--/m2-task140-9e6ad96bb4f540cf8f323ea5a4cd24bc/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_implementation_with_source_speed_assumption",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task140/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/DistanceToTarget.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "c185c716430aef0784a67cdf413c0ea1b9485602a76f573a00db7ca714b1ec89",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task140_resume_zh.txt",
+      "translation_source_sha256": "95712d2b12725546f7bcc3fce7e77eadfbf5fa54269ba696438cd5dfd5d9a02e",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task140_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 140: Use the controller's remaining-distance event rather than a main-thread position trigger",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 199,
+      "source_task_id": 199,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task199/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task199--/m2-task199-c3967dcfb58241408c770f8369797287/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "sdk_and_event_argument_mapping",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task199/Program.cpp",
+        "anchors": [
+          {
+            "line": 569,
+            "text": "CheckApi<Io>(errorCode, operation);",
+            "needle": "CheckApi<Io>"
+          },
+          {
+            "line": 688,
+            "text": "eventOutput.output.startSingleMov.target = expectedPosition;",
+            "needle": "startSingleMov.target = expectedPosition"
+          },
+          {
+            "line": 695,
+            "text": "eventOutput.output.startSingleMov.singleShot = 0;",
+            "needle": "startSingleMov.singleShot"
+          },
+          {
+            "line": 696,
+            "text": "eventOutput.output.startSingleMov.disableAfterActivate = 1;",
+            "needle": "startSingleMov.disableAfterActivate"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NotIOBit.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "dc30556e65100afae54a4797d324da165723b7899117b28f7b63554578750c90",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task199_resume_zh.txt",
+      "translation_source_sha256": "7368179e2938a37d81030d40e734788062bd3d2951224fa9262f02274cfd1351",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task199_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 199: Keep the Output0.7 event flow; fix SDK types and event-option ownership first",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 201,
+      "source_task_id": 10015,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task201/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-M1_similar_tasks_120_20261020-M2-deepseek-v4-flash-M2-task10015--/m2-task10015-45aa7a93f6bf443b922615e3c257e5ad/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "event_lifecycle_and_sdk_compatibility",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task201/Program.cpp",
+        "anchors": [
+          {
+            "line": 672,
+            "text": "eventOption.singleShot = true;",
+            "needle": "singleShot = true"
+          },
+          {
+            "line": 776,
+            "text": "EventOption probeOption{};",
+            "needle": "probeOption"
+          },
+          {
+            "line": 777,
+            "text": "if (eventControl.GetEventOption(TriggerEventId, &probeOption) == 0) {",
+            "needle": "probeOption"
+          },
+          {
+            "line": 601,
+            "text": "double GetCommandPosition(int axis) {",
+            "needle": "GetCommandPosition"
+          },
+          {
+            "line": 630,
+            "text": "const double startPosCmd = GetCommandPosition(TaskAxis);",
+            "needle": "GetCommandPosition"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NotIOBit.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "b62d8e8d6f6da99cd8caf98b571cf2f1401b2a3c2c93b43ecf712fa098a880e1",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task201_resume_zh.txt",
+      "translation_source_sha256": "1d528fa7cf0db7012ccf129d86728ee66b36d8b2456d624508ce70e0d4e8adee",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task201_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 201: Make the event trigger once while retaining its definition until final removal",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 202,
+      "source_task_id": 202,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task202/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task202--/m2-task202-9cf679d736964e2f8878cfbe284e0276/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "confirmed_cpp_type_mismatch_and_wait_review",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task202/Program.cpp",
+        "anchors": [
+          {
+            "line": 620,
+            "text": "void VerifyTriggerOutput(unsigned char expected, const char* timing) {",
+            "needle": "void VerifyTriggerOutput"
+          },
+          {
+            "line": 804,
+            "text": "VerifyTriggerOutput(1u, \"high while event \" +",
+            "needle": "VerifyTriggerOutput(1u, \"high while event"
+          },
+          {
+            "line": 743,
+            "text": "void WaitForEventMotionStart(int axis, unsigned int timeoutMilliseconds) {",
+            "needle": "WaitForEventMotionStart"
+          },
+          {
+            "line": 818,
+            "text": "WaitForEventMotionStart(TaskAxis, MotionCompletionTimeoutMs);",
+            "needle": "WaitForEventMotionStart"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "d441f1a0700e0453266849656f8c5fdad57df2c3d3cac1f7b7509188a5c1c103",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task202_resume_zh.txt",
+      "translation_source_sha256": "20fb39c9958022d77d7b6e79b69c52a3f70d7f08b16b4177b6189cb7f444ffc7",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task202_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 202: Fix the diagnostic function's C++ parameter type, then check the existing event wait",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 231,
+      "source_task_id": 231,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task231/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task231--/m2-task231-672319f144f64f0f8bdc7c246b48094b/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "profile_owner_check_preserve_geometry",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task231/Program.cpp",
+        "anchors": [
+          {
+            "line": 797,
+            "text": "AdvMotion::Profile MakePathProfile() {",
+            "needle": "AdvMotion::Profile"
+          },
+          {
+            "line": 800,
+            "text": "AdvMotion::Profile profile{};",
+            "needle": "AdvMotion::Profile"
+          },
+          {
+            "line": 778,
+            "text": "std::vector<BuiltSegment> BuildReversePath(",
+            "needle": "BuildReversePath"
+          },
+          {
+            "line": 880,
+            "text": "const std::vector<BuiltSegment> reversePath = BuildReversePath(forwardPath);",
+            "needle": "BuildReversePath"
+          },
+          {
+            "line": 746,
+            "text": "PathVec3 CircularIntermediateTarget(const BuiltSegment& segment) {",
+            "needle": "CircularIntermediateTarget"
+          },
+          {
+            "line": 845,
+            "text": "CircularIntermediateTarget(segment);",
+            "needle": "CircularIntermediateTarget"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "03f0516c469db69413f554c2a703c9ab882be966d6ce627b766e30c5a36b0dc8",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task231_resume_zh.txt",
+      "translation_source_sha256": "f1b80ae4542b91b1c1e11cc51337c9c682fb74f016b5b3e3aa4e1a19694d17fd",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task231_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 231: Keep the forward/reverse geometry generator; check Profile type ownership first",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 233,
+      "source_task_id": 233,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task233/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task233--/m2-task233-3f2f39da9f3249c1a4c4a26c5295e2b6/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "implementation_present_validate_existing_plan",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task233/Program.cpp",
+        "anchors": [
+          {
+            "line": 762,
+            "text": "std::vector<PathSegmentPlan> BuildPathSegmentPlan(",
+            "needle": "BuildPathSegmentPlan"
+          },
+          {
+            "line": 872,
+            "text": "BuildPathSegmentPlan(forwardDefinitions);",
+            "needle": "BuildPathSegmentPlan"
+          },
+          {
+            "line": 835,
+            "text": "segment.target = segmentStarts[index];",
+            "needle": "segmentStarts[index]"
+          },
+          {
+            "line": 887,
+            "text": "std::make_unique<AdvMotion::PathIntpl3DCommand>();",
+            "needle": "make_unique"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "5bce748f28a81742c14d0c94d4bef357d22b5efcbb76da0c41472fdc487a38ea",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task233_resume_zh.txt",
+      "translation_source_sha256": "6c9af7b6d00790f8e3907d68e5d7f7823974697550b1e121fd455f21a0819374",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task233_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 233: Keep the Rodrigues geometry and reverse segment generation; obtain the first execution result",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 234,
+      "source_task_id": 234,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task234/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task234--/m2-task234-c707eecf66be46058da4af9c3193b316/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "confirmed_geometric_construction_mismatches",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task234/Program.cpp",
+        "anchors": [
+          {
+            "line": 575,
+            "text": "constexpr double ArcIntermediateOffset = 35.35533905932738;",
+            "needle": "ArcIntermediateOffset"
+          },
+          {
+            "line": 597,
+            "text": "{150.0 + ArcIntermediateOffset, 50.0 - ArcIntermediateOffset, 0.0}},",
+            "needle": "ArcIntermediateOffset"
+          },
+          {
+            "line": 648,
+            "text": "const std::vector<PathSegment3D>& GetReversedPathSegments() {",
+            "needle": "GetReversedPathSegments"
+          },
+          {
+            "line": 728,
+            "text": "GetReversedPathSegments();",
+            "needle": "GetReversedPathSegments"
+          },
+          {
+            "line": 653,
+            "text": "// reverse of 18/17: line to (0, 0, -200)",
+            "needle": "reverse of 18/17"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "cfe939adeda69baeeb33acab51fc0326c65834d80e517fab3ea87bd5c6793eec",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task234_resume_zh.txt",
+      "translation_source_sha256": "864b04e4fcae5ce07279b40dd1762f1896fa30a74a7e92ba331b5d0f0e6366dc",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task234_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 234: Fix the arc intermediate points and handwritten reverse table before submission",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 283,
+      "source_task_id": 283,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task283/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task283--/m2-task283-908d4b942a3248b29c69cccfb44a2df9/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task283/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "39c96b9162c76cc986009210e1bf4f0d103ee1cc8090b3b4749b560dc951f4eb",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task283_resume_zh.txt",
+      "translation_source_sha256": "e634b8d23b3cda8454a96de49dd61db6cb6bedb31a66bda4d7e8ec95b2246f9e",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task283_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 283: Implement the Axis2-to-Axis1 remaining-time event from the empty template",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 284,
+      "source_task_id": 284,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task284/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task284--/m2-task284-04a6d911023e4771a9160b3b0516d8e4/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task284/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "8ca7efb35b9998ea2d301635ebefd1ea01fbdb378be3abb2222a595d648521e9",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task284_resume_zh.txt",
+      "translation_source_sha256": "bf58ec1678973666ae9edfbccb2040aed1d62f4449072cdf33605c0564e40015",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task284_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 284: Apply the SetEvent documentation to the Axis3-to-Axis2 action",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 285,
+      "source_task_id": 285,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task285/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task285--/m2-task285-d12b05fe6b244ccd89659e05b5f96581/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task285/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "f0b6671c515075a203631ba9fabe209ef12b1c9db53f968a4366e2907a169b76",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task285_resume_zh.txt",
+      "translation_source_sha256": "136b5db26bbf4f75aacfac03853c9bb2e1dc733b7b5295de1180a5f4a79a6db6",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task285_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 285: Implement the 400ms remaining-time condition and Axis3 absolute action",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 286,
+      "source_task_id": 286,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task286/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task286--/m2-task286-62fec00e0ca346139dfe61dec0edc421/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "event_options_assigned_to_motion_structure",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task286/Program.cpp",
+        "anchors": [
+          {
+            "line": 716,
+            "text": "actionCommand.singleShot = 0;",
+            "needle": "actionCommand.singleShot"
+          },
+          {
+            "line": 717,
+            "text": "actionCommand.disableAfterActivate = 1;",
+            "needle": "actionCommand.disableAfterActivate"
+          },
+          {
+            "line": 719,
+            "text": "EventOption eventOption{};",
+            "needle": "EventOption eventOption"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "d38b9cf54e6c358c9183f91e7759b2369ad60ed2ffe2167f72681c4f0f68cdf1",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task286_resume_zh.txt",
+      "translation_source_sha256": "ad1c799d096e161bcb7dca681339520430783c83fe9b135b37c364011868164a",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task286_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 286: Remove event options from the wrong structure; preserve the existing two-axis flow and waits",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 287,
+      "source_task_id": 287,
+      "task_body_state": "nonempty_unverified",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task287/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task287--/m2-task287-5334faa4f2fc403aada34369ff5f63b9/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "one_shot_options_should_be_explicit",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task287/Program.cpp",
+        "anchors": [
+          {
+            "line": 662,
+            "text": "MotionEventId),",
+            "needle": "MotionEventId),"
+          },
+          {
+            "line": 658,
+            "text": "eventControl.SetEvent(",
+            "needle": "eventControl.SetEvent("
+          },
+          {
+            "line": 698,
+            "text": "bool eventFired = false;",
+            "needle": "bool eventFired"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "9a24f3054feee5c812da57e4212d363c52e0104ca9f9b188dab236199d2ed9f1",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task287_resume_zh.txt",
+      "translation_source_sha256": "1e43f08879c39c601f9476a1d996e493d9be5578d95bec2c5bf20f80247ce7c8",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task287_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 287: Make one-shot options explicit; keep the connected Axis6-to-Axis5 event implementation",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    },
+    {
+      "task_id": 288,
+      "source_task_id": 288,
+      "task_body_state": "empty",
+      "source_session": "experiment/M2/runs/deepseek-v4-flash-M2/task288/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-experiment-M2-runs-train_remaining25_parallel4_20261021-M2-deepseek-v4-flash-M2-task288--/m2-task288-b09bc02027774f9b9f7d45b938ba2f84/session.jsonl",
+      "not_a_compile_failure_diagnosis": true,
+      "guidance_kind": "task_specific_engineer",
+      "review_kind": "metadata_only_missing_task_implementation",
+      "code_evidence": {
+        "program_file": "experiment/M2/runs/deepseek-v4-flash-M2/task288/Program.cpp",
+        "anchors": [
+          {
+            "line": 59,
+            "text": "const std::vector<int> Axes{6, 7};",
+            "needle": "const std::vector<int> Axes"
+          },
+          {
+            "line": 569,
+            "text": "void RunTask() {",
+            "needle": "void RunTask()"
+          }
+        ]
+      },
+      "api_documents": [
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md",
+        "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "8e36eaf8f59cab3e8cd31818e15117c5ec4422c798b63f5db17b17e86e078e76",
+      "translation_source": "experiment/M2/prompts/recovery_guidance_20261022/tasks/task288_resume_zh.txt",
+      "translation_source_sha256": "73f31043f094ac9d40ab156fc16eeadfe5bb5bbc8a807f36a754e89582964362",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "tasks/task288_resume_en.txt",
+      "executed": false,
+      "next_action_guidance": "Task 288: Only axis metadata exists; implement the event body rather than looking for completed helpers",
+      "historical_guidance_index": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json"
+    }
+  ],
+  "engineer_review_index": "engineer_reviews.json",
+  "historical_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/recovery_guidance_20261022/task_hints.json",
+  "unified_current_index": "experiment/M2/prompts/engineering_guidance_en.json",
+  "active_m2_default_prompt_modified": false,
+  "original_training_runs_modified": false,
+  "model_calls": 0,
+  "new_vm_submissions": 0,
+  "score_policy": "Translation only; historical prompts, executions, scores, and training selections are preserved."
+}

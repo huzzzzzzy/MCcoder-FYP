@@ -1,0 +1,5 @@
+{
+    "TaskId": 116,
+    "Instruction": "1. Write C++ code to move Axis 6 to 20 with a velocity of 900 using an trapezoid profile ; 2. set IO output bit 6.7 to 1, sleep for 0.1 seconds, then set it to 0; 3. Move Axis 7 to 30; 4. Linearly interpolate Axis 7 and 8 to (40, 50); 5.start a clockwise circular interpolation motion command for Axis 6 and 7, with a center position of (50, 50), an arc length of 360; 6. establish synchronous control between master axis 6 and slave axis 7, then move Axis 6 to position 60; Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for every motion after the first Axis 6 move. Use Trapezoidal profiles throughout, and disengage the synchronous relationship after the final Axis 6 move.",
+    "Difficulty": 3
+}

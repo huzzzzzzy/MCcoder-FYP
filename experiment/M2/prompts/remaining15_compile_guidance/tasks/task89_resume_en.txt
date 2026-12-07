@@ -1,0 +1,17 @@
+Task 89: Finish the PSO retry-helper rename and preserve LessThan output behavior
+
+The Session used 24 steps and two submissions. The first reached runtime and encountered pending PSO setting changes. The second failed to compile around the lambda capture of PsoSettingsPending. Afterward you moved the constant and retry implementation to namespace-scope CallPsoWithRetry, but RunTask still calls callPso in several places. That unsubmitted rename is incomplete.
+
+Replace every old callPso call in recovery StopPSO, SetPSOConfig, SetPSOMultipleData, GetPSODataCount, StartPSO, and final StopPSO with CallPsoWithRetry. Keep the namespace-scope constexpr and function template. Ensure CheckEventControl is declared before the helper uses it. Do not restore the problematic local lambda or fix only one of the remaining call sites.
+
+Keep bounded retries specifically for transient error 1557, previous setting changes still being applied. The existing maximum of 100 retries with 10 ms waits is bounded. Return other errors promptly and retain the final diagnostic; a nonzero return is not success.
+
+The task remains LessThan comparison of Axis 9 command position against 11,22,33, driving Output 2.1. Move Axis 9 to absolute 44 at velocity 1500, acceleration/deceleration 15000, with a Trapezoidal profile and zero starting/ending velocities. Keep command-position comparator source and all three points. Complete PSO configuration/start before motion, then stop PSO and read the actual final position. Do not switch to GreaterThan, alter the point sequence, or emulate PSO by timed IO writes.
+
+This is the completion of an already-started source repair. Aim for a new submission within three steps. Record compilation and any renewed 1557 runtime failure separately; the earlier runtime problem and current source errors are different stages.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOConfig.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOMultipleData.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/StartPSO.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/StopPSO.md

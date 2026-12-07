@@ -1,0 +1,5 @@
+{
+    "TaskId": 60,
+    "Instruction": "Write C++ code to execute a s curve profile type cubic spline for Axis 9 and Axis 6 with the points (0, 0), (30, 50), (60, 0), (90, 50), and (120, 0) at a velocity of 1200 and acc of 5000. Match the deceleration to the specified acceleration; both are 5000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

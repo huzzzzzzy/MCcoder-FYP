@@ -1,0 +1,5 @@
+{
+    "TaskId": 139,
+    "Instruction": "Write C++ code to move Axis 30 to the positions -310, 100, -40, and 0 at a speed of 10020, acceleration of 10000, deceleration of 10000, moving average time of 50ms, using a TrapezoidalMAT profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

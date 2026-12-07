@@ -1,0 +1,17 @@
+第204题：修IO类型并移除运动参数上的错误事件选项
+
+原会话24步、1次提交。当前CheckIo、ReadTaskOutputBit和RunTask使用Io，事件输入用IoEventInput；同时relativeMove.singleShot和relativeMove.disableAfterActivate不属于StartSingleMov，编译已明确报告这两个成员不存在。
+
+先统一当前可用的IO、IOEventInput及其嵌套枚举，已有训练编译经验支持大写类型；保留变量名Wmx3Lib_Io和模板IoBitAddress。删除relativeMove上的singleShot/disableAfterActivate赋值，保留下方已经写对的EventOption.singleShot=false、disableAfterActivate=true及其SetEvent传参。不要把运动参数、事件选项和事件输入混成一个对象。
+
+本题固定Output1.4、事件ID6、Axis0相对-220、速度700、加减速度6000，梯形起止0。保留先高至少40ms、在高电平期间创建并启用事件、再低至少40ms的顺序，所有读写、事件与日志均使用同一1.4地址，不能换成Input来源或其他输出点。
+
+当前startPosition加相对位移的终点检查、先观察真实触发再做Motion.Wait、RemainingWaitMilliseconds及显式RemoveEvent均有用，应保留。异常查询/删除不能全部忽略；只对明确不存在的本任务事件做相应处理。保留至少50ms末态观察，现有100ms满足题面下限，不需要为了固定波形另改保持时间。
+
+这次主要是类型和成员归属的局部修复，争取新增第4步前提交。随后用真实编译运行反馈确认一次-220运动及事件删除，不能通过删掉错误检查或重复触发来取得成功标志。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md

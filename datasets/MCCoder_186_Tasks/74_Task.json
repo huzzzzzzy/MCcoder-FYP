@@ -1,0 +1,5 @@
+{
+    "TaskId": 74,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 4, 6, and 8 at a velocity of 1000, with Axis 9 as the auxiliary axis. The sequences are: Circular interpolation to (100, 100, 0) through (80, 30, 10) and auxiliary target 50, Circular interpolation through (30, 80, 10) to (0, 0, 0) and auxiliary target -50. Use a composite acceleration of 4000 axis units per second squared and a sample distance of 100 path units, and stop when the path buffer is empty. Treat both circular segments as through-and-end 3D arcs.",
+    "Difficulty": 1
+}

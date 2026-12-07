@@ -1,0 +1,5 @@
+{
+    "TaskId": 42,
+    "Instruction": "Write C++ code to linearly interpolate Axis 2 and 5 to (111, 222) at a velocity of 1000 with acceleration and deceleration of 10000. Set the maximum velocity of Axis 2 to 555 and Axis 5 to 666, and set the maximum acceleration and deceleration of Axis 2 to 8888 and Axis 5 to 9999. Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

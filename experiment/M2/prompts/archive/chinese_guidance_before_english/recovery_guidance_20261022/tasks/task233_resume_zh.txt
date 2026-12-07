@@ -1,0 +1,11 @@
+第 233 题：保留已写好的 Rodrigues 几何和逆序段表，进入首次执行验证
+
+这份代码的任务主体、BuildForwardSegmentDefinitions、BuildPathSegmentPlan 已接通。你通过 Rodrigues 公式生成各90度弧的45度过点，并用 segmentStarts[index] 作为反向段目标、复用原弧过点。这正是需要保留的结构，不要为了“反向”又手工维护第二张坐标表。
+
+做一次局部核对即可：坐标维度依次是 Axis8、9、6，速度是整条路径的合成速度300，加减速各2000，起止0；三个平面的正向法向为 +Z、+Y、-X。BuildPathSegmentPlan 应生成18正向＋18逆向，圆弧的 center 不直接填入 circleIntermediateTarget，后者应继续使用旋转45度得到的真实过点。逆向使用同一个过点而交换端点，会沿原弧反向走，不需要再另外改变这份三点几何。
+
+当前命令对象使用 make_unique，enableConstProfile=1、enableAutoSmooth=0，也已用路径三轴一起 Wait，超时后 Stop。保留这些已有的实现安排，不要重新设计路径分包或把合成速度当作三条轴各自都必须达到300。
+
+FinalStateHoldMs 目前是100ms，题面要求至少50ms，100ms符合要求，无需为了“和题面一样”改成恰好50ms。最后应关注36段是否真实完成及三轴是否回到命令原点；不需要在首次提交前另造一套日志检查程序。
+
+沿现有 Program.cpp 取得首次编译运行反馈。只有实际错误指向某个接口或字段时，再局部修复；当前静态审阅不等于已经证明执行成功。

@@ -1,0 +1,5 @@
+{
+    "TaskId": 160,
+    "Instruction": "Write C++ code to move Axis 15 to the position -410 at a speed of 1000, starting Velocity of 0, and end Velocity of 0, using a Parabola-curve profile. The acceleration and deceleration are both 10000 axis units per second squared.",
+    "Difficulty": 2
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source": "experiment/M3/mccoder/doc",
+  "copied_to": "experiment/M2/mccoder/doc",
+  "excluded_names": [
+    ".DS_Store"
+  ],
+  "file_count": 1963,
+  "source_tree_sha256": "5c5cc8ab10aab403f95edacb6a95d0819ae4cbb13717ec52ef358ba800de16d5",
+  "copied_tree_sha256_before_manifest": "5c5cc8ab10aab403f95edacb6a95d0819ae4cbb13717ec52ef358ba800de16d5",
+  "sync_policy": "frozen-copy; later changes in M3 are not synchronized automatically",
+  "shared_derivations": [
+    {
+      "path": "SampleCode/WMX3API_MCEval_Samplecodes_cpp.txt",
+      "change": "use the shared complete native WMX3 execution-log sample corpus",
+      "sample_count": 146,
+      "sha256": "5ffd08f4237e330a23fab82f2c6149f63afa31ee48cbb0d5e8be9bf33a27dc34"
+    }
+  ],
+  "consolidation": {
+    "date": "2026-10-20",
+    "published_path": "docs/wmx3",
+    "source_path": "docs/runtime/harness_agent",
+    "policy": "shared documents for M2-M5; original source/copy fields above are historical provenance",
+    "content_files_preserved": 1963
+  }
+}

@@ -1,0 +1,17 @@
+Task 38: Repair IO event types while preserving event 5 and Axis 8 relative motion
+
+The original Session used 24 steps and one submission. The first errors are undeclared Io and IoEventInput types; most subsequent io, eventInput, and CheckApi errors are cascading errors. These declarations remain unresolved in the current source.
+
+Check and consistently use the available IO and IOEventInput types and their nested event enumeration. Existing training compilation evidence supports these uppercase spellings. Update module declarations, helper parameters, and CheckApi type arguments, while keeping your variable names and the template's IoBitAddress. Do not repeat a broad search of the entire event system.
+
+Preserve event ID 5: when Output 0.1 is zero, Axis 8 performs a relative +130 move at velocity 1000, acceleration/deceleration 10000, with a Trapezoidal profile and zero starting/ending velocities. The event input must read Output, byte 0, bit 1. NotIOBit and invert must express the low-level condition. Use a StartSingleMov event action, not absolute positioning or a direct main-thread StartMov call.
+
+Preserve creation and enabling before observing the trigger and motion. If the candidate establishes high level before driving low, drive low only after enabling the event. Prevent repeated +130 moves. For disable-after-activation followed by explicit RemoveEvent, put the options in EventOption, not in the motion action parameters. Establish that the action occurred and reached initial position +130; initial Idle is insufficient.
+
+Aim for the first new submission within four steps. Keep the existing event structure and Session, then repair only concrete new compiler or runtime failures.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md

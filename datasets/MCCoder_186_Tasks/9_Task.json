@@ -1,0 +1,5 @@
+{
+    "TaskId": 9,
+    "Instruction": "Write C++ code to move Axis 9 by a distance of -70 with a velocity of 1200 if the variable x is false; otherwise, move it by a distance of 70. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

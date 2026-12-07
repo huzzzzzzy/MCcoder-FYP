@@ -1,0 +1,100 @@
+{
+  "manifest_version": "wmx3_cpp_vector_database_manifest_v1",
+  "built_at_utc": "2026-11-24T11:06:33.660379+00:00",
+  "schema_version": "wmx3_vector_sources",
+  "manual_version": "3.7",
+  "sdk_version": "3.7",
+  "documentation": {
+    "edition": "sdk37-r3",
+    "corpus_sha256": "92c93afd5f5151cf50f43e887a78f572b1695e6c7854ffd6f558b54ce90e8cf5",
+    "target_sdk_version": "3.7"
+  },
+  "source_mode": "both",
+  "build_strategy": "fresh_compatible_embeddings",
+  "sources": [
+    {
+      "kind": "guides",
+      "path": "doc/WMX3_SDK_3.7_Markdown/wmx3_kb/grep_docs/guide",
+      "file_count": 447,
+      "chunk_count": 447,
+      "tree_sha256": "26abc58416bbd72a3037400e43c23095a89b7ec83c7334e0ac544a887fac6e86"
+    },
+    {
+      "kind": "api",
+      "path": "doc/WMX3_SDK_3.7_Markdown/wmx3_kb/grep_docs/api",
+      "file_count": 1459,
+      "chunk_count": 1461,
+      "tree_sha256": "ecf11f7c8721bdf2890188a02cdb5afc8bb81163fa6dab03eb9912ecef12a52d"
+    },
+    {
+      "kind": "samples",
+      "path": "doc/WMX3_SDK_3.7_Markdown/SampleCode/WMX3API_MCEval_Samplecodes_cpp.txt",
+      "sha256": "86b5a347866e7e7cc802c6b0846568a45f5d2f77f63dfb207ad0249de664d157",
+      "sample_count": 146
+    }
+  ],
+  "embedding": {
+    "provider": "openai-compatible",
+    "model": "text-embedding-3-large",
+    "dimension": 3072,
+    "endpoint": "https://api.openai-proxy.org/v1/embeddings",
+    "vectors_reused": false,
+    "embedded_records": 2074,
+    "document_batches": 65,
+    "usage_reported": {
+      "prompt_tokens": 1211519,
+      "total_tokens": 1211519
+    },
+    "batches_missing_usage": 0
+  },
+  "target": {
+    "path": "experiment/M1/vector_database/wmx3_cpp_both_sdk37",
+    "collections": {
+      "documents": "mccoder_wmx3_cpp_both_documents"
+    }
+  },
+  "collections": {
+    "documents": {
+      "name": "mccoder_wmx3_cpp_both_documents",
+      "record_count": 2074,
+      "embedding_dimension": 3072,
+      "source_collection_counts": {
+        "api_symbols": 1461,
+        "guides": 447,
+        "samples": 166
+      },
+      "chunk_id_sha256": "cb9f7b0bc56ce13bf1b05e5657d9ebdb7a974cc3e119a974b11a0c23d3ebc942"
+    }
+  },
+  "validation": {
+    "exact_text_matches": 2074,
+    "new_vectors": 2074,
+    "reused_vectors": 0,
+    "signature_checks": [
+      {
+        "name": "StartLinearIntplPos",
+        "id": "api_symbols-fce184dda740902ee7e4fd6c99cc2c8cf5886d2f7b3e365e",
+        "current_declaration_present": true
+      },
+      {
+        "name": "StartPathIntplWithRotation",
+        "id": "api_symbols-fbd328ed1154598c6ef20f110cc9d2ad242711a0f67a3444",
+        "current_declaration_present": true
+      }
+    ],
+    "runtime": {
+      "agent": "FYP M1",
+      "retrieval_queries": 2,
+      "checks": [
+        {
+          "name": "StartLinearIntplPos",
+          "rank_in_top_10": 1
+        },
+        {
+          "name": "StartPathIntplWithRotation",
+          "rank_in_top_10": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 140,
+    "Instruction": "Write C++ code to set the input event to monitor if the DistanceToTarget of Axis 3's movement is 500，then move Axis 1 to the position -200 at a speed of 1000. Move Axis 3 to 1200; Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Interpret the event condition as Axis 3 being no more than 500 path units from its target while the axis is moving. Disable triggering while Axis 3 is idle, and enable the event before starting Axis 3.",
+    "Difficulty": 3
+}

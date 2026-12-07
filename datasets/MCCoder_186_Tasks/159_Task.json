@@ -1,0 +1,5 @@
+{
+    "TaskId": 159,
+    "Instruction": "Write C++ code to move axis 5 to 200; then get the Axis status for Axis 5. Get the axis status of Pos Cmd, if it is 200, then move to 50. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

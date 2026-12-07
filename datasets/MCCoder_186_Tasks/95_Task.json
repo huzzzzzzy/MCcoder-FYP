@@ -1,0 +1,5 @@
+{
+    "TaskId": 95,
+    "Instruction": "Write C++ code to move Axis 8 to 150, then set the Enable Global Starting Velocity parameter of Axis 8 to TRUE and Global Starting Velocity parameter to 555. Then move it to 300. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Use an ending velocity of 0 axis units per second.",
+    "Difficulty": 3
+}

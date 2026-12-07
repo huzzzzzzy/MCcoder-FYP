@@ -1,0 +1,5 @@
+{
+    "TaskId": 2,
+    "Instruction": "Write C++ code to move Axis 2 to the position -55 at a speed of 1000, using an S-Curve profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

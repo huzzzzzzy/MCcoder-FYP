@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "guidance_version": "ecam-sdk37-explicit-configuration-v3",
+  "language": "en",
+  "task_ids": [
+    75,
+    77,
+    78
+  ],
+  "task_count": 3,
+  "status": "prepared_not_injected_or_executed",
+  "tasks": [
+    {
+      "task_id": 75,
+      "guidance_version": "ecam-sdk37-explicit-configuration-v3",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/ecam_sdk37_guidance_v3/tasks/task75_resume_en.txt",
+      "prompt_sha256": "15b0ccb8682af12ddb31e2db1a6c9acce2f5931ac4a0e3a4b1e70acc0cd68621",
+      "previous_guidance": "experiment/M2/prompts/failed4_guidance_v2/tasks/task75_resume_en.txt",
+      "previous_guidance_sha256": "8186076471f4f5edd631cb10fb71d4026be84777bc023dff60590948ecfa134b",
+      "source_directory": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75",
+      "source_session_file": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task75--/m2-task75-9ce5bfdce17a49459257dcfe9730568a/session.jsonl",
+      "session_id": "m2-task75-9ce5bfdce17a49459257dcfe9730568a",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75/Program.cpp": "497928678051928f73c37f9b5d47a5cd34d2e9976b699b3c120286fbd11f86af",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75/execution_report.json": "4d14dd33fe5b6df193d6a8c5668e70070b9be52aefecc1bf7c3b3f3d968c403d",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75/execution_events.jsonl": "7fce2d6664bdcd443069a1939a1f627ba0249f5214893ce19e300ab1515cdd4f",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task75/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task75--/m2-task75-9ce5bfdce17a49459257dcfe9730568a/session.jsonl": "c3fa1deb3e9c13b29c85a2aaaed77be37c2c70d61e5ed2920deeea21aba2e0e2",
+        "datasets/unified/75_Task.json": "476f807b2ec0c16827b77bde83c5a48d6e4c266b67426f78f857cb96554b125d",
+        "experiment/M2/prompts/failed4_guidance_v2/tasks/task75_resume_en.txt": "8186076471f4f5edd631cb10fb71d4026be84777bc023dff60590948ecfa134b"
+      },
+      "source_stop_state": {
+        "prior_cumulative_main_steps": 72,
+        "prior_cumulative_submissions": 4,
+        "execution_ok": false,
+        "saved_program_matches_last_submission": true,
+        "error_kind": "wmx3_run"
+      },
+      "task_parameters": {
+        "mode": "Normal",
+        "master_axis": 2,
+        "slave_axis": 1,
+        "master_positions": [
+          -100,
+          -50,
+          0,
+          50,
+          100,
+          150,
+          250
+        ],
+        "slave_positions": [
+          100,
+          150,
+          100,
+          50,
+          100,
+          50,
+          150
+        ],
+        "master_targets": [
+          -100,
+          300
+        ],
+        "velocity": 1000,
+        "move_accelerations": [
+          10000,
+          10000
+        ],
+        "move_decelerations": [
+          10000,
+          10000
+        ],
+        "remove_symbols": [
+          "EcamConfigurationCarrier",
+          "StartEcamChecked",
+          "HasEcamTableMembers"
+        ],
+        "focus": "Replace legacy-object type inference with explicit ECAMMasterData/ECAMSlaveData configuration and checked activation."
+      },
+      "code_anchors": [
+        {
+          "symbol_to_remove": "EcamConfigurationCarrier",
+          "matches": [
+            {
+              "line": 766,
+              "text": "struct EcamConfigurationCarrier {"
+            },
+            {
+              "line": 834,
+              "text": "ecam_detail::StartEcamChecked<ecam_detail::EcamConfigurationCarrier>();"
+            }
+          ]
+        },
+        {
+          "symbol_to_remove": "StartEcamChecked",
+          "matches": [
+            {
+              "line": 795,
+              "text": "void StartEcamChecked() {"
+            },
+            {
+              "line": 834,
+              "text": "ecam_detail::StartEcamChecked<ecam_detail::EcamConfigurationCarrier>();"
+            }
+          ]
+        },
+        {
+          "symbol_to_remove": "HasEcamTableMembers",
+          "matches": [
+            {
+              "line": 747,
+              "text": "struct HasEcamTableMembers"
+            },
+            {
+              "line": 770,
+              "text": "HasEcamTableMembers<Config>::value) {"
+            }
+          ]
+        }
+      ],
+      "verified_api_evidence": {
+        "runtime_version": "3.7.0.0",
+        "diagnostic_source": "运行结果/参考复测/ecam_current_sdk_v1/task75/Program.cpp",
+        "diagnostic_source_sha256": "a4b9645e784c860db9d5d2cbd2d14b1adcb89aebb1af0a18ca59c76fa961fba0",
+        "result_file": "运行结果/参考复测/ecam_current_sdk_v1/task75/result.json",
+        "result_sha256": "b1686ca37b3245767d4415172cee9afb90659ec28112651af64a7ed9895924e6",
+        "all_six_ecam_lifecycle_calls_returned_zero": true,
+        "build_returncode": 0,
+        "run_returncode": 0
+      },
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    },
+    {
+      "task_id": 77,
+      "guidance_version": "ecam-sdk37-explicit-configuration-v3",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/ecam_sdk37_guidance_v3/tasks/task77_resume_en.txt",
+      "prompt_sha256": "da689e2c9182d5c8593eb4a28488880e8fb7e2ce1711896d3395b5d75a2e51a0",
+      "previous_guidance": "experiment/M2/prompts/failed4_guidance_v2/tasks/task77_resume_en.txt",
+      "previous_guidance_sha256": "3d7318f7f463b4e4ce6a99ff0a90f00c27326dcfde5031187caf9dcba27cd5fc",
+      "source_directory": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77",
+      "source_session_file": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task77--/m2-task77-e59fd3c7756d4d34bfcc247dea35bd9d/session.jsonl",
+      "session_id": "m2-task77-e59fd3c7756d4d34bfcc247dea35bd9d",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77/Program.cpp": "9a55ad7a5e873d19e338f94b4b590df6ae044759fc06d55833f9d434ae3851e1",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77/execution_report.json": "594b1bd0bdbe01d525bef94c991f4390361b1544a9458c2e3c21ce9aa9835f1f",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77/execution_events.jsonl": "c3ae319a310a23d74073c2e11ad2afcbeabb1190b53c2ac53b10d305567c1751",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task77/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task77--/m2-task77-e59fd3c7756d4d34bfcc247dea35bd9d/session.jsonl": "8a8e683f19839729fcad34002ef7c09cb880aed2cf749a1bf735f30699229d5e",
+        "datasets/unified/77_Task.json": "e969b983b7871df4a493d20b880065bb737b7fa0b800a3b2aa4c4854cc10ea4d",
+        "experiment/M2/prompts/failed4_guidance_v2/tasks/task77_resume_en.txt": "3d7318f7f463b4e4ce6a99ff0a90f00c27326dcfde5031187caf9dcba27cd5fc"
+      },
+      "source_stop_state": {
+        "prior_cumulative_main_steps": 66,
+        "prior_cumulative_submissions": 8,
+        "execution_ok": false,
+        "saved_program_matches_last_submission": true,
+        "error_kind": "wmx3_run"
+      },
+      "task_parameters": {
+        "mode": "Periodic",
+        "master_axis": 6,
+        "slave_axis": 9,
+        "master_positions": [
+          50,
+          100,
+          200
+        ],
+        "slave_positions": [
+          100,
+          200,
+          300
+        ],
+        "master_targets": [
+          300
+        ],
+        "velocity": 1000,
+        "move_accelerations": [
+          1000
+        ],
+        "move_decelerations": [
+          1000
+        ],
+        "single_turn_encoder_count": 360000,
+        "remove_symbols": [
+          "MissingEcamDeclarationMessage"
+        ],
+        "focus": "Replace the deliberately skipped E-CAM step and unconditional failure with actual Periodic configuration while keeping exact single-turn restoration."
+      },
+      "code_anchors": [
+        {
+          "symbol_to_remove": "MissingEcamDeclarationMessage",
+          "matches": [
+            {
+              "line": 612,
+              "text": "std::string MissingEcamDeclarationMessage() {"
+            },
+            {
+              "line": 704,
+              "text": "std::cout << MissingEcamDeclarationMessage() << '\\n';"
+            },
+            {
+              "line": 766,
+              "text": "throw std::runtime_error(MissingEcamDeclarationMessage());"
+            }
+          ]
+        }
+      ],
+      "verified_api_evidence": {
+        "runtime_version": "3.7.0.0",
+        "diagnostic_source": "运行结果/参考复测/ecam_current_sdk_v1/task77/Program.cpp",
+        "diagnostic_source_sha256": "e5dd898b4e3de3f00bbb4ea0c2f384642571dbaf287e4d5293e10584ade91edc",
+        "result_file": "运行结果/参考复测/ecam_current_sdk_v1/task77/result.json",
+        "result_sha256": "7cc94b78ccf0fc3dc74f5bb0822d6bbff79d4f7031fbababe5e96da72ba9b2df",
+        "all_six_ecam_lifecycle_calls_returned_zero": true,
+        "build_returncode": 0,
+        "run_returncode": 0
+      },
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    },
+    {
+      "task_id": 78,
+      "guidance_version": "ecam-sdk37-explicit-configuration-v3",
+      "language": "en",
+      "status": "prepared_not_injected_or_executed",
+      "prompt_file": "experiment/M2/prompts/ecam_sdk37_guidance_v3/tasks/task78_resume_en.txt",
+      "prompt_sha256": "1339090e2831ef05bf698333f034f97583a8212a76d244a0a61ad61a083a5e9c",
+      "previous_guidance": "experiment/M2/prompts/failed4_guidance_v2/tasks/task78_resume_en.txt",
+      "previous_guidance_sha256": "9f59831f14497faebe876c056744a0fb4e96346928b407a573e64492b47c5191",
+      "source_directory": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78",
+      "source_session_file": "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task78--/m2-task78-7ff80def01294917a5dd75024965868e/session.jsonl",
+      "session_id": "m2-task78-7ff80def01294917a5dd75024965868e",
+      "source_files_sha256": {
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78/Program.cpp": "699376e88f423033872a631ed82462f78602c6e54410ab63a036078de24b55ec",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78/execution_report.json": "ac363320f5e0328e84625604ef38ff6c78fc2fb1e4115f083bb878082c12efee",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78/execution_events.jsonl": "78dff21e70491bfbb7a3fa2d1c3c77da6683d8e06d7dba0303d18b2d3eaa1e69",
+        "运行结果/M2/指导恢复/failed4_guided_v2/runtime/deepseek-v4-flash-M2/task78/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~6307~5BFC~6062~590D-failed4_guided_v2-runtime-deepseek-v4-flash-M2-task78--/m2-task78-7ff80def01294917a5dd75024965868e/session.jsonl": "d7c22b1a7a28bd228de32a0bb614412c51a54a436616399692aca3ebe9b773ab",
+        "datasets/unified/78_Task.json": "66614d85c17605ab84cfbce6e37912f22615db674caa18383ef3edcc087f3601",
+        "experiment/M2/prompts/failed4_guidance_v2/tasks/task78_resume_en.txt": "9f59831f14497faebe876c056744a0fb4e96346928b407a573e64492b47c5191"
+      },
+      "source_stop_state": {
+        "prior_cumulative_main_steps": 63,
+        "prior_cumulative_submissions": 7,
+        "execution_ok": false,
+        "saved_program_matches_last_submission": true,
+        "error_kind": "wmx3_run"
+      },
+      "task_parameters": {
+        "mode": "Repeat",
+        "master_axis": 7,
+        "slave_axis": 2,
+        "master_positions": [
+          0,
+          50,
+          100,
+          150
+        ],
+        "slave_positions": [
+          25,
+          75,
+          50,
+          100
+        ],
+        "master_targets": [
+          -300,
+          300
+        ],
+        "velocity": 1000,
+        "move_accelerations": [
+          1000,
+          10000
+        ],
+        "move_decelerations": [
+          1000,
+          10000
+        ],
+        "remove_symbols": [
+          "HasEcamConfigurationTypes",
+          "HasEcamIntTableEntryPoint",
+          "ReportMissingEcamConfigurationInterface"
+        ],
+        "focus": "Replace legacy-interface rejection with explicit Repeat configuration and reinstate the final master move to300."
+      },
+      "code_anchors": [
+        {
+          "symbol_to_remove": "HasEcamConfigurationTypes",
+          "matches": [
+            {
+              "line": 633,
+              "text": "struct HasEcamConfigurationTypes : std::false_type {};"
+            },
+            {
+              "line": 636,
+              "text": "struct HasEcamConfigurationTypes<"
+            },
+            {
+              "line": 655,
+              "text": "HasEcamConfigurationTypes<wmx3Api::AdvSync>::value;"
+            }
+          ]
+        },
+        {
+          "symbol_to_remove": "HasEcamIntTableEntryPoint",
+          "matches": [
+            {
+              "line": 646,
+              "text": "struct HasEcamIntTableEntryPoint : std::false_type {};"
+            },
+            {
+              "line": 649,
+              "text": "struct HasEcamIntTableEntryPoint<"
+            },
+            {
+              "line": 657,
+              "text": "HasEcamIntTableEntryPoint<wmx3Api::AdvSync>::value;"
+            }
+          ]
+        },
+        {
+          "symbol_to_remove": "ReportMissingEcamConfigurationInterface",
+          "matches": [
+            {
+              "line": 673,
+              "text": "[[noreturn]] void ReportMissingEcamConfigurationInterface() {"
+            },
+            {
+              "line": 779,
+              "text": "ReportMissingEcamConfigurationInterface();"
+            }
+          ]
+        }
+      ],
+      "verified_api_evidence": {
+        "runtime_version": "3.7.0.0",
+        "diagnostic_source": "运行结果/参考复测/ecam_current_sdk_v1/task78/Program.cpp",
+        "diagnostic_source_sha256": "f6d4f8a63a85a0598a2d4e7537e6784414e55955eb841217566ff6f3e02309ed",
+        "result_file": "运行结果/参考复测/ecam_current_sdk_v1/task78/result.json",
+        "result_sha256": "8d604249abfd428a9db6ffa9605a59feef8eac1363a45c8b84a8184a8e252806",
+        "all_six_ecam_lifecycle_calls_returned_zero": true,
+        "build_returncode": 0,
+        "run_returncode": 0
+      },
+      "guidance_injected": false,
+      "new_model_calls": 0,
+      "new_vm_submissions": 0
+    }
+  ],
+  "verified_runtime_library": "3.7.0.0",
+  "api_contract": [
+    "AdvSync::ECAMMasterData",
+    "AdvSync::ECAMSlaveData",
+    "slave.masterChannel",
+    "SetECAMMaster(channel,&master)",
+    "SetECAMSlave(channel,&slave)",
+    "StartECAM(channel)",
+    "StopECAM(channel)",
+    "ClearECAMSlave(channel)",
+    "ClearECAMMaster(channel)"
+  ],
+  "source_provenance": {
+    "latest_agent_candidates_inspected": true,
+    "reference_implementations_used_in_engineering_diagnosis": true,
+    "independent_reference_derived_diagnostics_used": true,
+    "diagnostic_verification_file": "运行结果/参考复测/ecam_current_sdk_v1/verification.json",
+    "diagnostic_verification_sha256": "ef69adbb09ba7bc5200271541d73c1eff3bd621594ac24d02254e5ec5af8cd8e",
+    "task_specific_api_configuration_examples_in_prompts": true,
+    "complete_reference_program_in_prompts": false,
+    "reference_trajectory_or_gt_log_in_prompts": false,
+    "strict_verdict_or_reference_final_slave_endpoint_in_prompts": false,
+    "note": "This is engineer-provided, verified SDK37 API assistance for training recovery; do not label a later recovery as unguided generation."
+  },
+  "model_api_calls_for_this_revision": 0,
+  "embedding_calls_for_this_revision": 0,
+  "vm_submissions_for_this_revision": 0,
+  "old_prompts_sessions_code_logs_scores_preserved": true,
+  "dataset_or_training_selection_changed": false,
+  "execution_scope": "Prompt preparation only. Independent diagnostic success does not establish that the Agent has executed the new guidance."
+}

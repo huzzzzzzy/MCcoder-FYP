@@ -1,0 +1,17 @@
+Task 143: Repair the trigger expression while preserving the -300 target and event guard
+
+The Session used 24 steps and one submission. Compilation failed at Motion::TriggerPosCommand axis10TriggeredCommand. Preserve the first PosCommand, ConfigureEventBeforeAxis10Move, and EventRemovalGuard. Adapt only the second command's actual Trigger binding. No replacement binding signature is certified here; a guessed type is not a completed repair.
+
+Keep the distinction from Task 141: this task's second absolute target is -300, not -500. The first target remains -1000 at velocity 600. RemainingDistance=500 triggers the second move at velocity 1000, with acceleration/deceleration 10000 and zero starting/ending velocities.
+
+Create/enable the Axis 2 event before starting Axis 10. Its condition remains Axis 10 command position +100, with action Axis 2 to -200 at velocity 1000. Starting from zero, the specified negative Axis 10 path will not cross +100. Report condition-event setup separately from actual activation. Do not change the trigger position, add positive motion, or interpret initial Axis 2 Idle as completed event motion.
+
+Keep the event guard and bounded waits. The task does not prescribe an event ID. If using automatic allocation or an ID-conflict fallback, handle an actual conflict specifically: the current helper retries every SetEvent error with an automatic ID, which can conceal other parameter/interface errors. Retain cleanup tracking when explicit removal fails; releasing guard ownership must not falsely certify deletion.
+
+Aim for a new complete-task submission within five steps. Report actual Axis 10/2 positions and event state, retaining relevant failure feedback and cleanup.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md

@@ -1,0 +1,5 @@
+{
+    "TaskId": 62,
+    "Instruction": "Write C++ code to execute an absolute position path interpolation motion command for Axis 2 and Axis 5, specifying the motion profile for each segment: linear interpolation to (50, 0) with velocity and end velocity of 1000, clockwise circular interpolation to (75, 25) with center at (50, 25) with velocity and end velocity of 900, linear interpolation to (75, 50) with velocity and end velocity of 800, clockwise circular interpolation to (50, 75) with center at (50, 50) with velocity and end velocity of 700, linear interpolation to (0, 75) with velocity and end velocity of 600, clockwise circular interpolation to (-25, 50) with center at (0, 50) with velocity and end velocity of 700, linear interpolation to (-25, 25) with velocity and end velocity of 800, clockwise circular interpolation to (0, 0) with center at (0, 25) with velocity of 900. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Use a starting velocity of 0 axis units per second.",
+    "Difficulty": 1
+}

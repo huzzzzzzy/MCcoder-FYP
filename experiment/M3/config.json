@@ -1,0 +1,20 @@
+{
+  "generation_base": "M2",
+  "history_mode": "disabled",
+  "reasoningbank": {
+    "mode": "online",
+    "protocol": "reasoningbank_wmx3_v3",
+    "retrieval_top_k": 1,
+    "learning_max_tokens": 16384,
+    "max_learning_input_bytes": 180000,
+    "embedding_model": "text-embedding-3-large",
+    "embedding_dimensions": 3072,
+    "matts": {
+      "mode": "none",
+      "scaling_factor": 1,
+      "parallel_selection": "bon",
+      "selection_seed": 42,
+      "max_submissions_per_stage": null
+    }
+  }
+}

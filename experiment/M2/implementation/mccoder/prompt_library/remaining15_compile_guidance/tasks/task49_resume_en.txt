@@ -1,0 +1,15 @@
+Task 49: Remove compiler probes and restore the Axis 9 triggered velocity sequence
+
+The Session used 23 steps and all three submissions failed to compile. The current source contains ProbeValueShower, __if_exists tests, a local probe used as a non-type template argument, and StartPos(nullptr). The real task is disabled by #if 0. Remove these diagnostic probes and the disabling wrapper completely. Neither an empty task nor a null-pointer API call is a repaired task.
+
+Preserve Axis 9, absolute target 180, initial velocity 30, acceleration/deceleration 1000, and velocity sequence {60,90,60,30} from the disabled implementation. Replace the unavailable Motion::TriggerPosCommand with a command/condition expression supported by the actual interface. Preserve controller-side CompletedTime=700 ms triggering. Focus on PosCommand, Trigger, and the supported triggered-motion/velocity-override mechanism; the replacement binding signature remains unverified. Do not use casts or null pointers to bypass typing.
+
+Do not replace the sequence with four main-thread sleeps or queue four overrides against the same already-satisfied 700 ms condition without synchronization. Advance through 60,90,60,30 using the interface's command-start/override-ready semantics and Wait behavior. Keep the final absolute target 180; velocities are not four new position targets, and each override must not restart from position zero.
+
+Restore a complete task and aim for its first new submission within six steps. The original three submissions exhausted the old correction allowance. The recovery runner must provide a separate new submission/correction budget; this prompt alone does not reset it. Do not spend new submissions on standalone signature probes.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/OverrideVel.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md

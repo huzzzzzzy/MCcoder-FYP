@@ -1,0 +1,5 @@
+{
+    "TaskId": 287,
+    "Instruction": "Write C++ code using WMX3 and the C++17 standard. Before motion, arm a one-shot event with ID 5 that monitors the remaining movement time of Axis 6. When that remaining time falls to 500 ms, the event must start Axis 5 to absolute position -400. Start Axis 6 to absolute position 3500. Use a Trapezoidal profile with velocity 750, acceleration 6000, deceleration 6000, and zero starting and ending velocities for both axes. The source-axis move must continue to its own target, and the action-axis move must be started by the event. Wait until the event has fired and both axes have completed, then remove the event. All listed axes start at command position 0 and are stationary. Distances use axis units, velocities use axis units per second, accelerations and decelerations use axis units per second squared, and jerk limits use axis units per second cubed. Use a bounded completion timeout. After the final motion, retain the final state for at least 50 ms for observation; report and stop the task if a required command fails.",
+    "Difficulty": 2
+}

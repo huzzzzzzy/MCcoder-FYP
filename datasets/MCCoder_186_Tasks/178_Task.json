@@ -1,0 +1,5 @@
+{
+    "TaskId": 178,
+    "Instruction": "Write C++ code to move Axis 8 to the position 180 at a speed of 1000 , acceleration of 10000,deceleration of 10000,jerkAccRatio of 0.5,jerkDecRatio of 0.5 using a JerkRatioFixedVelocityT profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

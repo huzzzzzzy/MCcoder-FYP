@@ -1,0 +1,5 @@
+{
+    "TaskId": 176,
+    "Instruction": "Write C++ code to move Axis 6 to the position 60 at a speed of 1000, acceleration of 10000,deceleration of 10000, jerkAcc of 1000, jerkDec of 1000,starting Velocity of 0,and end Velocity of 0, using a JerkLimitedAdvancedS profile.",
+    "Difficulty": 1
+}

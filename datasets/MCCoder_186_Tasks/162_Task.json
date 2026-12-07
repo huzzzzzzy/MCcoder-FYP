@@ -1,0 +1,5 @@
+{
+    "TaskId": 162,
+    "Instruction": "Write C++ code to move Axis 2 to the position 210 at a speed of 1000 , accTimeMilliseconds of 50ms,decTimeMilliseconds of 50ms,using a TimeAccSin profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

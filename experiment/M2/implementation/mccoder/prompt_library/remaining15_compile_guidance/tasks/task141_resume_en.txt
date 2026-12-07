@@ -1,0 +1,15 @@
+Task 141: Repair the trigger type and report the Axis 2 condition faithfully
+
+The Session used 24 steps and one submission. The first substantive error is the unavailable Motion::TriggerPosCommand triggerCommand. Preserve event setup and the first ordinary PosCommand. Express the second command through PosCommand and a separate Trigger using a supported binding interface. Confirm the exact binding narrowly; do not keep using the rejected type or guessing similar names.
+
+Axis 10 first targets absolute -1000 at velocity 600. At RemainingDistance=500, the next command targets absolute -500 at velocity 1000. Keep acceleration/deceleration 10000, Trapezoidal profiles, and zero starting/ending velocities. Do not substitute DistanceToTarget, main-thread sleep, or waiting until the first move has finished.
+
+Before starting Axis 10, create and enable the condition event: Axis 10 command position equals +100, action Axis 2 to absolute -200 at velocity 1000. Shared initialization starts at zero, and this specified negative Axis 10 path does not cross +100. Do not change +100 to -100 or insert positive motion to manufacture activation. Preserve the condition and report event creation/enabling separately from actual activation. Do not claim an Axis 2 move to -200 if the condition never occurred.
+
+The current waits have no timeout. Use bounded waits and avoid waiting forever for Axis 2 to reach a target whose condition is unsatisfied. Check the actual Axis 10 final target and Axis 2 state, then explicitly remove the event and check the result. Aim for a complete-task submission within five new steps. Do not delete the event just to compile.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/EqualPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md

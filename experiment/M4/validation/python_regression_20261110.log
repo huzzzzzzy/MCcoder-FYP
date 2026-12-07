@@ -1,0 +1,24 @@
+........................................................................ [ 22%]
+.............F.......................................................... [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+________ test_static_index_builders_and_readers_share_the_current_root _________
+
+    def test_static_index_builders_and_readers_share_the_current_root():
+        from experiment.M1.implementation import app_MCCoder_M1_eval as m1
+        from experiment.M1.implementation.src import build_vector_db as m1_builder
+        from experiment.shared.userlib.vector_search_bridge import DEFAULT_DATABASE_PATH
+        assert VECTOR_DATABASE_ROOT == ROOT / "experiment/shared/vector_database"
+        assert {p.name for p in (ROOT / "experiment/shared/deepseek_harness").iterdir() if p.is_dir()} == {"harness_agent", "path_and_code"}
+        assert m1.DATABASE["path"] == m1_builder.default_database_target("both").path == VECTOR_DATABASE_ROOT / "wmx3_cpp_both"
+        for label in ["M2", "M4"]:
+            builder = importlib.import_module(f"experiment.{label}.implementation.mccoder.src.build_vector_database")
+>           assert builder.DEFAULT_DATABASE_PATH == DEFAULT_DATABASE_PATH == VECTOR_DATABASE_ROOT / "wmx3_knowledge"
+E           AssertionError: assert PosixPath('/Users/hu/Documents/study/MCCoder Agent/v4/experiment/shared/vector_database/wmx3_knowledge_sdk37_r2') == (PosixPath('/Users/hu/Documents/study/MCCoder Agent/v4/experiment/shared/vector_database') / 'wmx3_knowledge')
+
+tests/test_main_experiments.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main_experiments.py::test_static_index_builders_and_readers_share_the_current_root
+1 failed, 323 passed in 112.86s (0:01:52)

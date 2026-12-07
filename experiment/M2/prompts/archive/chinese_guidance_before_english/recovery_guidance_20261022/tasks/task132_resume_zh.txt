@@ -1,0 +1,13 @@
+第 132 题：已有运动构造函数，下一步补事件与实际执行入口
+
+你现在只完成了 Axes{1,2}、任务参数以及 MakeTrapezoidalPosCommand，RunTask 主体仍为空。直接复用这个构造函数，不需要再查询如何生成普通梯形运动。当前真正缺少的是“建立事件→使能→启动源轴→确认事件动作→等两轴结束”。
+
+输入用 CoreMotionEventInput 的 RemainingTime：axis=2，timeMilliseconds=1000，invert=0，disableIdleAxisTrigger=1。最后一个字段很关键：事件要在 Axis2 起动前启用，而静止轴的剩余时间不能让事件提前触发。
+
+输出用 CoreMotionEventOutput 的 StartSinglePos，驱动 Axis1 到绝对位置500，速度1000、加减速10000、起止速度0。这个事件输出参数是展开的字段结构；不要把 Motion::PosCommand 指针直接塞进 StartSinglePos，按同一组值填写 axis、target、type、velocity、acc、dec、startingVelocity、endVelocity 即可。
+
+创建并启用事件之后，再调用现有 MakeTrapezoidalPosCommand(2,2000) 启动 Axis2，源轴速度也是1000。Axis1 的动作只由事件发起，主线程只负责发 Axis2 源运动。当前 MonitoredEventId=0 是候选实现的选择，题面没有指定 ID；核对创建返回的 ID 并在清理时使用它即可，不必重新设计一套 ID 分配器。
+
+等待时先确认事件动作确实发生，再等待两轴完成。不要一使能事件就调用 Axis1 的 Wait 然后把起动前的 Idle 当成“500已到位”；也不要等 Axis2 整段结束后才去启用事件。保留有界等待和本题事件清理，把这段接入 TASK_BODY 后首次提交。
+
+定向查阅：wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md、CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md、EventControl/SetEvent.md、EventControl/EnableEvent.md。

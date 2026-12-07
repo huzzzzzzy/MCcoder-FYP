@@ -1,0 +1,5 @@
+{
+    "TaskId": 93,
+    "Instruction": "Write C++ code to set the Home Position parameter of Axis 3 to 8.8. Then do homing for Axis 3. Finally change the parameter to 0.",
+    "Difficulty": 3
+}

@@ -1,0 +1,71 @@
+{
+  "status": "passed_static_checks",
+  "task_ids": [
+    229,
+    230,
+    232
+  ],
+  "prompts": 3,
+  "cited_api_documents": 9,
+  "protected_source_files_checked": 18,
+  "source_code_or_sessions_modified": false,
+  "guidance_injected": false,
+  "model_or_vm_execution": "not_started",
+  "geometry_checks": [
+    {
+      "task_id": 229,
+      "question_geometry_parsed_segments": 18,
+      "full_segments": 36,
+      "circular_segments": 12,
+      "forward_arc_midpoint": [
+        92.67766952966369,
+        7.322330470336315,
+        0.0
+      ],
+      "reverse_first_target": [
+        0.0,
+        0.0,
+        -100.0
+      ],
+      "static_geometry_check": "passed",
+      "compile_or_runtime_check": "not_run"
+    },
+    {
+      "task_id": 230,
+      "question_geometry_parsed_segments": 18,
+      "full_segments": 36,
+      "circular_segments": 12,
+      "forward_arc_midpoint": [
+        111.21320343559643,
+        8.786796564403577,
+        0.0
+      ],
+      "reverse_first_target": [
+        0.0,
+        0.0,
+        -120.0
+      ],
+      "static_geometry_check": "passed",
+      "compile_or_runtime_check": "not_run"
+    },
+    {
+      "task_id": 232,
+      "question_geometry_parsed_segments": 18,
+      "full_segments": 36,
+      "circular_segments": 12,
+      "forward_arc_midpoint": [
+        148.2842712474619,
+        11.715728752538102,
+        0.0
+      ],
+      "reverse_first_target": [
+        0.0,
+        0.0,
+        -160.0
+      ],
+      "static_geometry_check": "passed",
+      "compile_or_runtime_check": "not_run"
+    }
+  ],
+  "manifest_sha256": "d5e55b347ef9635d8982769563730a5c8360256c091e7352e854d24b5e6a8af3"
+}

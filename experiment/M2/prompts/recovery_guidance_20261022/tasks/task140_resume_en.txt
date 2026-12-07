@@ -1,0 +1,11 @@
+Task 140: Use the controller's remaining-distance event rather than a main-thread position trigger
+
+There is no task implementation yet. Register Axes{1,3}, then create a CoreMotionEventInput::DistanceToTarget condition monitoring Axis3 with distance=500, invert=0, and disableIdleAxisTrigger=1. The task explicitly means Axis3 is still moving and is no more than 500 path units from its target. It does not mean absolute position 500 or remaining time 500ms.
+
+Choose StartSinglePos as the event output, with Axis1 absolute target -200, velocity 1000, trapezoidal acceleration/deceleration 10000, and starting/ending velocities 0. Call SetEvent, then EnableEvent, and only then StartPos for Axis3 to absolute position 1200. The event must not trigger while Axis3 is initially stationary, so keep disableIdleAxisTrigger. Keep Axis1's target negative; positive source motion is no reason to change -200.
+
+The task specifies Axis1 velocity 1000 but does not separately give Axis3's source velocity. You may also use 1000 for the source axis as an explicit implementation assumption, disclosed in the run description; do not present it as an additional task-specified fact. Keep acceleration/deceleration and starting/ending velocities as required.
+
+Use bounded waits to confirm the event action and completion of both axes. Do not poll posCmd>=700 in the main thread and manually start Axis1 to imitate a controller event, or start the action only after Axis3 reaches 1200. Position and status reads may observe completion but must not perform the triggering. Clean up this task's event, then submit.
+
+Read wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/DistanceToTarget.md and CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md directly. The input fields are already known; do not keep searching all status members.

@@ -1,0 +1,5 @@
+{
+    "TaskId": 99,
+    "Instruction": "Write C++ code to set the E-Stop Level 1 Type parameter of Axis 9 to DecServoOff. Then check if if this parameter is set correctly, if yes, move Axis 9 to 99.9, otherwise move it to -99.9 with S curve profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "max_model_calls": 1,
+  "max_output_tokens": 32768,
+  "max_prompt_bytes": 2500000,
+  "max_tool_result_bytes": 64000,
+  "max_source_bytes": 67108864,
+  "automatic_semantic_repair": false
+}

@@ -1,0 +1,33 @@
+Task 49, guidance v2: Replace Trigger* with the documented TriggerEvents* and preserve the triggered velocity sequence
+
+Resume this task's latest saved recovery Session and Program.cpp. The previous English-guided continuation made two submissions: the first compiled but deliberately threw an unsupported-interface exception; the second failed with C2665 at StartPos(&triggeredPos,&trigger). The current complete source already contains RunTriggeredVelocitySequence and the correct task values. Keep its initialization, logging, motion parameters, and RunTask entry rather than restoring an older probe or rebuilding the template.
+
+The compiler has already identified the precise mismatch. It lists:
+  int Motion::StartPos(Motion::PosCommand*, wmx3Api::TriggerEvents*)
+but the code passes wmx3Api::Trigger*. These are different descriptors. Do not cast one pointer into the other. Remove the AxisTriggerType template parameter and the __if_exists/__if_not_exists namespace-selection branches; they select the wrong abstraction and are no longer needed for this repair.
+
+Use an explicitly initialized TriggerEvents object. The local API pages document the following construction:
+  wmx3Api::TriggerEvents triggerEvents{};
+  triggerEvents.numEvents = 1;
+  auto& event = triggerEvents.event[0];
+  event.inputFunction = TriggerEventInputFunction::CompletedTime;
+  event.input.completedTime.axis = 9;
+  event.input.completedTime.invert = 0;
+  event.input.completedTime.timeMilliseconds = 700.0;
+  event.outputFunction = TriggerEventOutputFunction::TriggerMotion;
+Pass &triggerEvents, not &trigger, as the second argument of StartPos for each triggered PosCommand. The StartPos parameter type is established by this run's compiler; the nested initialization above is supported by the local manual and still needs the next complete-program compilation to verify compatibility. Do not spend another submission on a standalone signature probe or a null-pointer call.
+
+Preserve the task: Axis9 starts toward absolute180 at velocity30; the subsequent triggered commands use velocities60,90,60,30. All use Trapezoidal with acc=dec=1000 and whole-motion start/end velocity0. Every triggered PosCommand keeps target180. Do not use velocities as position targets, restart from zero, replace controller-side CompletedTime=700ms with host sleeps, or call an untriggered OverrideVel and claim equivalent trigger behavior.
+
+Keep Wait calls and the MotionStartedOverrideReady sequencing, but verify the transition being awaited before queuing another override. A condition already true before the preceding triggered command is consumed must not let all four commands be queued immediately against the same elapsed-time state. Use the documented trigger/wait lifecycle and actual feedback to establish ordered execution. A successful compiler result alone does not establish that all four velocity changes occurred.
+
+Save the targeted type repair and submit the complete task promptly using native wmx3_submit, with no arguments, only when the runner supplies an authorized continuation budget. Handle concrete feedback locally. Use finite waits, preserve errors, and check final command position180 and stopped state before success. Do not fabricate velocity observations from the four constants printed by the program. This guidance does not grant or reset Steps or submission allowance.
+
+Focused documents under wmx3_kb/grep_docs/api/wmx3Api/:
+- Motion/StartPos.md
+- TriggerEvents/_overview.md
+- TriggerEvent/_overview.md
+- TriggerEvent/TriggerEventInputFunctionArguments/CompletedTime.md
+- TriggerEventInputFunction/_overview.md
+- TriggerEventOutputFunction/_overview.md
+- Motion/Wait.md

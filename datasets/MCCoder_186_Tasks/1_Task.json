@@ -1,0 +1,5 @@
+{
+    "TaskId": 1,
+    "Instruction": "Write C++ code to move axis 1 to position 130.2 at a speed of 1060, and acceleration of 11000. Use a Trapezoidal motion profile. Match the deceleration to the specified acceleration; both are 11000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

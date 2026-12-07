@@ -1,0 +1,834 @@
+{
+  "partition": "train",
+  "records": {
+    "111": {
+      "attempt_id": "call_00_ET_8JtS4KYIdiJ8aLCSAzwN4185",
+      "build_returncode": 0,
+      "line_anchors": {
+        "CyclicBufferCommandType::T": [
+          600
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task111/Program.cpp",
+      "program_sha256": "233d45f150d2b396940b3ef748bbdc3ae4163ce49922d8ba5955687cfe34eec6",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task111/trajectory.json",
+      "trajectory_sha256": "0b2d54f4280965b75137a1b367ee4efd68793234771408e82072ff0bc2dcdcf4"
+    },
+    "112": {
+      "attempt_id": "host-native-replay-20261101-task112",
+      "build_returncode": 0,
+      "line_anchors": {
+        "FreeApiBuffer": [
+          732,
+          733,
+          744
+        ],
+        "GetOutBit": [
+          645,
+          646
+        ],
+        "Halt(": [
+          729,
+          743
+        ],
+        "IOEventInput": [
+          753,
+          754
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          779
+        ],
+        "remainingBlockCount": [
+          669,
+          677,
+          678
+        ],
+        "singleShot": [
+          778
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task112/Program.cpp",
+      "program_sha256": "e44d12c5c1fb42811644e1398817a2ddd4872427f1914b95687c0e080e2ecee9",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task112/trajectory.json",
+      "trajectory_sha256": "d48f18ce3eca0d277c8b59a4e88afddcd0662dafffbfd5410421c55a9baad068"
+    },
+    "19": {
+      "attempt_id": "call_00_ET_8ljEVpYXyO84d8PeDfeW6862",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          369,
+          406
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task19/Program.cpp",
+      "program_sha256": "b5fed27ceb7614e5c6ba3932234e347cf741bcfce4ac9ecfb23e07967a74680e",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task19/trajectory.json",
+      "trajectory_sha256": "80c5a3031c65a041b401319724a3cf84767d0bf720c84bdbf610b2bad2a1051c"
+    },
+    "199": {
+      "attempt_id": "host-native-replay-20261101-task199",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          591,
+          592
+        ],
+        "IOEventInput": [
+          671,
+          672
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          700
+        ],
+        "singleShot": [
+          699
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task199/Program.cpp",
+      "program_sha256": "e04f575517cccf3971efe49f584749db1d33832ec1c53e30be9850cd55bbdb59",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task199/trajectory.json",
+      "trajectory_sha256": "37d143e9efb0459bc1011d17a330e7834c6ae7ca0915ee0a7775de94bd9701a6"
+    },
+    "200": {
+      "attempt_id": "call_00_qM4i51fvQXbiJLmDkF6O8493",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          605,
+          607
+        ],
+        "IOEventInput": [
+          704,
+          705
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          702,
+          734
+        ],
+        "singleShot": [
+          733
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task200/Program.cpp",
+      "program_sha256": "2896625e8b73599c4f4fd954ab34bc08a049956878e2d3ff7aa7d3a4a8375f57",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task200/trajectory.json",
+      "trajectory_sha256": "4e47f92ead410f930ebad94ce14b0f9a2af674dc34cbe16e30db4986cf029ea2"
+    },
+    "201": {
+      "attempt_id": "host-native-replay-20261101-task201",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          641
+        ],
+        "IOEventInput": [
+          652,
+          653
+        ],
+        "IOLogInput": [
+          365,
+          402
+        ],
+        "disableAfterActivate": [
+          675
+        ],
+        "singleShot": [
+          674
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task201/Program.cpp",
+      "program_sha256": "cb50b09fb8093d5ce505e8c9ed93eea40cef3006e6ceff5831621a5f3de24b4e",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task201/trajectory.json",
+      "trajectory_sha256": "908446b34ebc4283421a01a75f57b214b4df958a68590cadb18c17cc155b771c"
+    },
+    "202": {
+      "attempt_id": "host-native-replay-20261101-task202",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          625,
+          629
+        ],
+        "IOEventInput": [
+          665,
+          666
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          684,
+          689
+        ],
+        "singleShot": [
+          686,
+          688
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task202/Program.cpp",
+      "program_sha256": "d5241b5795f0cec317413e6056603a87b86d3221d4c172599c7bd29daac3197e",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task202/trajectory.json",
+      "trajectory_sha256": "fbfec4fee13420d9fa30700989dcfaf411bf9b0166a349712db6bb68cd908716"
+    },
+    "203": {
+      "attempt_id": "call_00_ET_05bjLOV4FWZpgMGbmiB88576",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          616,
+          620
+        ],
+        "IOEventInput": [
+          720,
+          721
+        ],
+        "IOLogInput": [
+          365,
+          402
+        ],
+        "disableAfterActivate": [
+          745,
+          799
+        ],
+        "singleShot": [
+          744
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task203/Program.cpp",
+      "program_sha256": "ea00a1a226af8d252dceea0a087d7b33d2c020a7b23829597158141bc9be21a2",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task203/trajectory.json",
+      "trajectory_sha256": "3c765553a0816c23a494eeb027496489af51381b0d04acb1746913086a233cf3"
+    },
+    "204": {
+      "attempt_id": "call_00_3MU6ofltQcdWoJaR9PXF7755",
+      "build_returncode": 0,
+      "line_anchors": {
+        "GetOutBit": [
+          600,
+          601
+        ],
+        "IOEventInput": [
+          656,
+          657
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          691
+        ],
+        "singleShot": [
+          690
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task204/Program.cpp",
+      "program_sha256": "588e38d3eb6c0612e1704733b7ea3f94e60349f941a8b4ba5c5d4be9a5469fb8",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task204/trajectory.json",
+      "trajectory_sha256": "a66e0d0c939ca1e6a5afc695787315100333ea97eb3eaa654b28b794904260dc"
+    },
+    "229": {
+      "attempt_id": "call_00_6A8kGPp9tAIGgFL7mUtt1730",
+      "build_returncode": 0,
+      "line_anchors": {
+        "(std::max)": [
+          673
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "circleIntermediateTarget": [
+          653,
+          907,
+          909,
+          911
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task229/Program.cpp",
+      "program_sha256": "2e174ff71986b9d1a329077c36e6aacfb1e53404ff0ce906cef7bf18fdb906f8",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task229/trajectory.json",
+      "trajectory_sha256": "1c4796fecd20f59803389de9de33e5299991bf33aa7278dd339246e8fe8cf7f1"
+    },
+    "230": {
+      "attempt_id": "host-native-replay-20261101-task230",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          367,
+          404
+        ],
+        "circleIntermediateTarget": [
+          844,
+          846,
+          848
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task230/Program.cpp",
+      "program_sha256": "3d44444d82f4423ec019de2574f9228e78b6015219557b6fd0cda70ecff04c21",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task230/trajectory.json",
+      "trajectory_sha256": "2b607370377dcd351a6f7ade5f7626c5cc14bd635e1d596f9aeb6b11268a1d42"
+    },
+    "231": {
+      "attempt_id": "host-native-replay-20261101-task231",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          365,
+          402
+        ],
+        "circleIntermediateTarget": [
+          943,
+          944,
+          945,
+          974,
+          975
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task231/Program.cpp",
+      "program_sha256": "0ec07ff9e6ae298cddd29042a3425f0c534d3fa64f71a2971e568e48976f3989",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task231/trajectory.json",
+      "trajectory_sha256": "f9a40f1691ca53cf84a45f124b06de1e220dcac941e387945679f21b91beae56"
+    },
+    "232": {
+      "attempt_id": "host-native-replay-20261101-task232",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          368,
+          405
+        ],
+        "circleIntermediateTarget": [
+          906
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task232/Program.cpp",
+      "program_sha256": "93690185926d69669d8e2ee4c280127112c5b6fa1fec89cc423b5b6f17f3e44c",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task232/trajectory.json",
+      "trajectory_sha256": "a2de2cd54cad5956054d53a9f8d1972709c6b991ca5b8ff7a06f45bcb5f1f3fa"
+    },
+    "283": {
+      "attempt_id": "host-native-replay-20261101-task283",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          626,
+          629
+        ],
+        "singleShot": [
+          624,
+          628
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task283/Program.cpp",
+      "program_sha256": "cb57726d13ea2cd068ee6e027a98afbf2ebbbefa54f8fafe2d0c7f9b111789d3",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task283/trajectory.json",
+      "trajectory_sha256": "f268226976386c5a352ed4d8967895e880d9a5a711ef51b28651787fbd8c58dc"
+    },
+    "284": {
+      "attempt_id": "host-native-replay-20261101-task284",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          366,
+          403
+        ],
+        "disableAfterActivate": [
+          611,
+          638
+        ],
+        "singleShot": [
+          637
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task284/Program.cpp",
+      "program_sha256": "a1e2da25cea1ed28f393e58a294e1e3f56dd050dd02b1700d25c614ac1b7bff8",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task284/trajectory.json",
+      "trajectory_sha256": "cedf2fb6e1daddc442520c4ac2a3f659abf0da7f3eeab8ddb65aee2c99f245f7"
+    },
+    "285": {
+      "attempt_id": "host-native-replay-20261101-task285",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          671,
+          736
+        ],
+        "singleShot": [
+          670,
+          735
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task285/Program.cpp",
+      "program_sha256": "d1c9c08e1289da8ed299ad148e0851932a921011374678fa91e8f28a15e5790b",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task285/trajectory.json",
+      "trajectory_sha256": "4f3423c36c47d30eb2a9ded843c30a3f605c1afbc16dc6647732f19473c6e59e"
+    },
+    "286": {
+      "attempt_id": "host-native-replay-20261101-task286",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          369,
+          406
+        ],
+        "disableAfterActivate": [
+          716
+        ],
+        "singleShot": [
+          715
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task286/Program.cpp",
+      "program_sha256": "36efd48b4701fc37db9bd61aea278bb714aec83a936000b6e6e47741494a14d7",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task286/trajectory.json",
+      "trajectory_sha256": "f5546d55ba127ab76c583991bbb1558f15c631589c0b54ab27d593c9ef3fc547"
+    },
+    "287": {
+      "attempt_id": "host-native-replay-20261101-task287",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          664,
+          693,
+          694
+        ],
+        "singleShot": [
+          663,
+          691,
+          692
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task287/Program.cpp",
+      "program_sha256": "942debda615c5f42ff5c09a2f2cf4c46dc8b01204b264266dc5fb2befb792e09",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task287/trajectory.json",
+      "trajectory_sha256": "f285a3bbfd8d99a2811d9e3bb3cc91b7c994ee7c26dfa3cf2c6582e976ef5d86"
+    },
+    "288": {
+      "attempt_id": "host-native-replay-20261101-task288",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          664
+        ],
+        "singleShot": [
+          663
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task288/Program.cpp",
+      "program_sha256": "62840b10ac4825f31c3463b740fe687302a606d014b8e7b7e467b875884811b4",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task288/trajectory.json",
+      "trajectory_sha256": "dfe44dbb43724e489022f011824832a6b88dac174f4448c87125846cf58a330b"
+    },
+    "38": {
+      "attempt_id": "call_00_ET_HinSkh2V57z3pafw5YEh1644",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOEventInput": [
+          595,
+          597
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "disableAfterActivate": [
+          624
+        ],
+        "singleShot": [
+          623
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task38/Program.cpp",
+      "program_sha256": "427d7b35111edeffd5438e57b9ed7ba728b86e910ad820c4a4ede40a16d5f9c4",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task38/trajectory.json",
+      "trajectory_sha256": "0b4dcf11b5f392bcd0e610a9991ca887cfa93a142fdd4f56d1bd63376f6c7ac4"
+    },
+    "40": {
+      "attempt_id": "call_00_ET_Ctop3M0SNedmvieuxSrG2396",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "TriggerEvents": [
+          604
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task40/Program.cpp",
+      "program_sha256": "6bd300cd35fb5b0482f28b80e91e71e5715c5c04faed5510a70b99cd03482c7a",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task40/trajectory.json",
+      "trajectory_sha256": "d99ae54d7d284b0718a4472851048febe8e8717d443595dca6b2eb111be2df3e"
+    },
+    "44": {
+      "attempt_id": "call_00_PgRQHe2s204c2eeItbwF4355",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "TriggerEvents": [
+          628,
+          638
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task44/Program.cpp",
+      "program_sha256": "d362f5ad4595a05f936477f465bf12a038adda655f6c22d6755ddf5f64e27742",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task44/trajectory.json",
+      "trajectory_sha256": "953bce49f14a757190ace2368641173cc2110658a0228e7bdb88a719a5a7b335"
+    },
+    "49": {
+      "attempt_id": "call_00_wdhL9AVfNID1sJ9KOXhJ2221",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "MotionStartedOverrideReady": [
+          589,
+          619,
+          650
+        ],
+        "TriggerEvents": [
+          579,
+          604
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task49/Program.cpp",
+      "program_sha256": "ab8d17d55d967c0420997bf5ad582218760b3e2b675fdaa92036c274d57bf8ee",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task49/trajectory.json",
+      "trajectory_sha256": "6e8a1114598936c064678f96f4bd6fd68ee03f3ecbb138fd02e89fee0efd5d91"
+    },
+    "64": {
+      "attempt_id": "host-native-replay-20261101-task64",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          372,
+          409
+        ],
+        "circleIntermediateTarget": [
+          727
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task64/Program.cpp",
+      "program_sha256": "c1364a9c401fb8c65635a1c0475a191db8502241487440a761051d38aa879936",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task64/trajectory.json",
+      "trajectory_sha256": "d5aa15205da62845c973c85848b002a7c4fed1fb0bc55973fb1692a14b600b21"
+    },
+    "68": {
+      "attempt_id": "host-native-replay-20261101-task68",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          366,
+          403
+        ],
+        "centerPos": [
+          718,
+          719,
+          736,
+          737
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task68/Program.cpp",
+      "program_sha256": "8c40d2ff0589261f6e4a4ffd51d37f4f2cab847eb4d50eb0298454ba9787c4ab",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task68/trajectory.json",
+      "trajectory_sha256": "d7652843680f460b2dd771999d75bf4fb1579d502079818aff91df6d7a91108f"
+    },
+    "75": {
+      "attempt_id": "call_00_bQefbzwIncppYDdrJ3Tq6121",
+      "build_returncode": 0,
+      "line_anchors": {
+        "ClearECAMSlave": [
+          579,
+          580,
+          794,
+          810,
+          811
+        ],
+        "ECAMMasterData": [
+          686
+        ],
+        "ECAMSlaveData": [
+          706
+        ],
+        "IOLogInput": [
+          387,
+          424
+        ],
+        "SetECAMMaster": [
+          646,
+          678,
+          695,
+          696
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task75/Program.cpp",
+      "program_sha256": "950aa3684357e97b78a2e6d13908687b3c611d17fe98d52a392bb4f78349f5b2",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task75/trajectory.json",
+      "trajectory_sha256": "46a0bf6a2147d9cd9e298d37c23b717c90d790f2ed7da929ae06bc3eacd1b507"
+    },
+    "77": {
+      "attempt_id": "call_00_MhOkpRlqVj3USdm6jw8W3359",
+      "build_returncode": 0,
+      "line_anchors": {
+        "ClearECAMSlave": [
+          840,
+          841,
+          896,
+          897
+        ],
+        "ECAMMasterData": [
+          629,
+          630,
+          758
+        ],
+        "ECAMSlaveData": [
+          642,
+          643,
+          759
+        ],
+        "IOLogInput": [
+          364,
+          401
+        ],
+        "SetECAMMaster": [
+          761,
+          762
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task77/Program.cpp",
+      "program_sha256": "8bd1357f2222f2eb3bc5a5758abce9a93c2c0731b80d1d7532a7e8a3fdd1c867",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task77/trajectory.json",
+      "trajectory_sha256": "ae810a58483a8cadeb0383b2666071b1a31c976b6983d26664d16b9b84f825d6"
+    },
+    "78": {
+      "attempt_id": "call_00_CFZAcNx9yiz4BpUjAzPf5711",
+      "build_returncode": 0,
+      "line_anchors": {
+        "ClearECAMSlave": [
+          571,
+          572,
+          835
+        ],
+        "ECAMMasterData": [
+          749
+        ],
+        "ECAMSlaveData": [
+          750
+        ],
+        "IOLogInput": [
+          384,
+          421
+        ],
+        "SetECAMMaster": [
+          89,
+          637,
+          767
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task78/Program.cpp",
+      "program_sha256": "64aeff9ae593704bbc3f95e8762c23428c3fd5535a00c803910586f0dd28662b",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task78/trajectory.json",
+      "trajectory_sha256": "dc9c6a2c41d0e64254356e3223e489bd48dae8136ac757432b11f2a5adde661b"
+    },
+    "80": {
+      "attempt_id": "host-native-replay-20261101-task80",
+      "build_returncode": 0,
+      "line_anchors": {
+        "FreeApiBuffer": [
+          664,
+          665,
+          675,
+          752,
+          753
+        ],
+        "Halt(": [
+          662,
+          749
+        ],
+        "IOLogInput": [
+          365,
+          402
+        ],
+        "remainingBlockCount": [
+          638,
+          643,
+          644,
+          654,
+          655
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task80/Program.cpp",
+      "program_sha256": "deabde13218cd62017457f8936c6de07a0867e1092774552dfd8f841cf91f31c",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task80/trajectory.json",
+      "trajectory_sha256": "8353942dea01382fc33d3132b650711ff4ce0517f10f8b45f9a7a12691d23339"
+    },
+    "89": {
+      "attempt_id": "call_00_ET_lu54kMWiApyqwBw0C4AZ8752",
+      "build_returncode": 0,
+      "line_anchors": {
+        "IOLogInput": [
+          410,
+          447
+        ],
+        "PsoSettingsPending": [
+          145,
+          151
+        ]
+      },
+      "program": "datasets/training_trajectories/tasks/task89/Program.cpp",
+      "program_sha256": "4eab41921c2fff5d118bffa3fda08955726c2efd48dfb99fec7c22f27ec16bd0",
+      "run_returncode": 0,
+      "sha256_ok": true,
+      "trajectory": "datasets/training_trajectories/tasks/task89/trajectory.json",
+      "trajectory_sha256": "59ca5996e91e24d0ced0ce5e2412af8f90666a3dc98f0347f7e58afd21ef8c88"
+    }
+  },
+  "scope": "Historical compile/run evidence. Parameterized notes were statically reviewed.",
+  "topics": {
+    "buffer": [
+      80,
+      112
+    ],
+    "cyclic": [
+      111
+    ],
+    "ecam": [
+      75,
+      77,
+      78
+    ],
+    "event": [
+      201,
+      202,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288
+    ],
+    "io": [
+      19,
+      38,
+      199,
+      200,
+      203,
+      204
+    ],
+    "path": [
+      64,
+      68,
+      229,
+      230,
+      231,
+      232
+    ],
+    "pso": [
+      89
+    ],
+    "trigger": [
+      40,
+      44,
+      49
+    ]
+  },
+  "training_manifest_sha256": "359d939c37ed8753dafa0d8642d789ff91c4ea0ed1f9ef72b82b71845715b304"
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "cascade": [
+    {"model": "deepseek-v4.1-flash", "max_steps": 8},
+    {"model": "deepseek-v4-pro", "max_steps": 8},
+    {"model": "gpt-6.2-sol", "max_steps": 8}
+  ],
+  "providers": {
+    "openai-compatible": {
+      "adapter": "openai-compatible",
+      "api": "openai-completions",
+      "api_key_env": "COMPAT_API_KEY",
+      "base_url_env": "COMPAT_BASE_URL",
+      "models": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4-pro",
+        "gemini-4-hydrogen",
+        "gemini-4-carbon",
+        "gemini-4-argon",
+        "gemini-3.8-flash",
+        "claude-fable-5-2",
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-sol",
+        "gpt-6-luna",
+        "gpt-6-astra"
+      ],
+      "reasoning": "off",
+      "reasoning_efforts": false,
+      "compat": {
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsStrictMode": false,
+        "supportsReasoningEffort": false,
+        "maxTokensField": "max_tokens"
+      },
+      "model_overrides": {
+        "deepseek-v4.1-flash": {
+          "reasoning": "high",
+          "reasoning_efforts": {"off": null, "low": "low", "high": "high", "max": "max"},
+          "compat": {
+            "supportsReasoningEffort": true,
+            "requiresReasoningContentOnAssistantMessages": true,
+            "thinkingFormat": "deepseek"
+          }
+        },
+        "deepseek-v4-pro": {
+          "reasoning": "high",
+          "reasoning_efforts": {"off": null, "low": "low", "high": "high", "max": "max"},
+          "compat": {
+            "supportsReasoningEffort": true,
+            "requiresReasoningContentOnAssistantMessages": true,
+            "thinkingFormat": "deepseek"
+          }
+        },
+        "gpt-6-luna": {
+          "api": "openai-responses",
+          "reasoning": "medium",
+          "reasoning_efforts": {"off": "none", "low": "low", "medium": "medium", "high": "high", "xhigh": "xhigh", "max": "max"},
+          "compat": {"supportsDeveloperRole": false, "supportsStrictMode": false}
+        }
+      }
+    }
+  }
+}

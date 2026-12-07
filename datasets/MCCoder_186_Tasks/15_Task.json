@@ -1,0 +1,5 @@
+{
+    "TaskId": 15,
+    "Instruction": "Write C++ code to start an absolute path interpolation motion command for Axes 5 and 6 with a velocity of 1200. The path includes: Linear interpolation to (-50, -50), Clockwise circular interpolation to (-100, -100) with center at (0, 0); Linear interpolation to (50, 50), Counterclockwise circular interpolation to (-100, -100) with center at (0, 0). Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

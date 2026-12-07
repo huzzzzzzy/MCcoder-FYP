@@ -1,0 +1,41 @@
+# wmx3Api::simuApi::Simu::ClearInBits
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: method family
+Owner: wmx3Api::simuApi::Simu
+
+Aliases:
+- wmx3Api::simuApi::Simu::ClearInBits
+- ClearInBits
+- wmx3Api::simuApi::Simu
+
+## Signatures
+
+```cpp
+SIMUAPIFUNC ClearInBits ( int * pByte , int * pBit , int count )
+```
+
+## Documentation
+
+```cpp
+SIMUAPIFUNC ClearInBits ( int * pByte , int * pBit , int count )
+```
+
+Source: classwmx3_api_1_1simu_api_1_1_simu.html#a8b678b814724a2fda87a0619d3d7a16a
+
+Clear the set value of multiple simulator input bits.
+
+Parameters [in] pByte A pointer to an int array that contains the byte addresses of the input bits. The size of the array must be equal to the count parameter. [in] pBit A pointer to an int array that contains the bit addresses of the input
+bits. The size of the array must be equal to the count parameter. [in] count The number of bits to clear.
+
+Remarks
+
+This function is equivalent to calling the ClearInBit function multiple times, but can be faster due to the reduced overhead. There is no limit to the number of bits that may be specified at once. pByte[0], pBit[0], and pData[0] specify the
+first input bit to clear, pByte[1], pBit[1], and pData[1] specify the second input bit to clear, and so on. The bits can be specified in any order.
+
+The input bits will be updated during the next communication cycle.

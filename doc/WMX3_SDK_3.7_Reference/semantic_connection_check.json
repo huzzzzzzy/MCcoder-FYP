@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "model": "text-embedding-3-large",
+  "query_embedding_calls": 1,
+  "document_embedding_calls": 0,
+  "embedding_usage": {
+    "prompt_tokens": 6,
+    "total_tokens": 6
+  },
+  "hits": [
+    {
+      "id": "kb:document:api/Motion/OverrideProfile.md",
+      "title": "wmx3Api::Motion::OverrideProfile",
+      "similarity": 0.4465019702911377
+    },
+    {
+      "id": "kb:document:api/Motion/PosCommand/PosCommand.md",
+      "title": "wmx3Api::Motion::PosCommand::PosCommand",
+      "similarity": 0.43017110228538513
+    },
+    {
+      "id": "kb:document:api/Motion/StartPos.md",
+      "title": "wmx3Api::Motion::StartPos",
+      "similarity": 0.42679813504219055
+    },
+    {
+      "id": "kb:document:api/Motion/StartVelToPos.md",
+      "title": "wmx3Api::Motion::StartVelToPos",
+      "similarity": 0.4159145951271057
+    },
+    {
+      "id": "kb:document:api/Motion/TriggerPosCommand.md",
+      "title": "wmx3Api::Motion::TriggerPosCommand",
+      "similarity": 0.4111628234386444
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 26,
+    "Instruction": "Write C++ code to establish synchronous control between master axis 6 and slave axis 7, then move Axis 6 to position 120 and 240 respectively with a velocity of 1000. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. After both master-axis moves finish, disengage the synchronous relationship for Axis 7.",
+    "Difficulty": 2
+}

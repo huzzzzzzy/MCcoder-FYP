@@ -1,0 +1,11 @@
+第 288 题：当前只登记了轴号，从零补事件主体而非寻找已有辅助函数
+
+当前 Program.cpp 只把 Axes 改成了{6,7}，TASK_MEMBERS和TASK_BODY仍空。没有已完成的事件辅助函数可以直接调用，下一步应具体实现本题的源运动与事件动作，复用模板已有初始化、GetAxisStatus和错误处理即可。
+
+事件编号是6，监控源轴7的剩余550ms；动作轴是6，目标为绝对-420。用 CoreMotionEventInput 的 RemainingTime，axis=7、timeMilliseconds=550、invert=0、disableIdleAxisTrigger=1；用 CoreMotionEventOutput 的 StartSinglePos，axis=6、target=-420，梯形速度800、加减速6000、起止0。事件ID6恰好和动作轴6相同，但不是源轴，不要据此把监控轴填错。
+
+使用指定ID6的 SetEvent，选项可设为建立时禁用、触发后禁用但保留定义，随后明确EnableEvent。只有事件启用成功后，才给 Axis7 下发到绝对3700的源命令，轮廓仍为800/6000/6000/0/0。主线程不要直接启动Axis6，事件必须承担动作轴的启动。
+
+源运动开始后，先确认动作轴确实被事件起动，再在同一个有限完成期限内等Axis6和Axis7结束。完成后显式移除事件6、保留至少50ms末态。错误路径只清理本题确实创建的事件。不要把静止轴Wait立即返回当作动作完成，也不要让末尾模板的taskSucceeded=true在空任务主体后直接生效。
+
+需要的接口已可定向读取：wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventInput/InputFunctionArguments/RemainingTime.md、CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md、EventControl/SetEvent.md。按上述顺序写入RunTask后，再首次提交。

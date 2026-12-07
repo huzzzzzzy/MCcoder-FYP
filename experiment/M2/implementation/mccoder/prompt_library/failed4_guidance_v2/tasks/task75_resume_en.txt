@@ -1,0 +1,24 @@
+Task 75, guidance v2: Replace the ineffective E-CAM start wrapper and establish actual slave following
+
+Resume the latest complete Program.cpp and preserved Session, not the old disabled/probe-only candidate described by guidance v1. The latest submission compiled, moved master Axis2 to-100 and then300, and printed "E-CAM started", but StopECAM(0) returned65568: one or more axes are not in ECAM operation state. The actual candidate log shows slave CMDPOS1 stayed0 throughout. This is not merely a cleanup error; the required slave following was not established.
+
+The current ecam_detail implementation uses member-detection templates, EcamConfigurationWildcard, and CanStartWithConfiguration. StartEcamWithConfiguration may fall back to StartECAM(EcamChannel) without passing any table configuration, then StartEcamFromMasterCommandPosition unconditionally sets ecamActive=true. Remove this wildcard/fallback mechanism. A zero API return and a success print do not prove that master/slave axes and the table were bound. Do not fix the task by ignoring65568 or moving Axis1 directly to a desired final position.
+
+Keep RunTrapezoidalMove and the complete template. Implement one explicit, evidence-supported E-CAM configuration/start path. It must supply or register the actual seven-point table and bind master2, slave1, Normal, MasterCommandPos, and clutch None before master traversal. Table pairs remain(-100,100),(-50,150),(0,100),(50,50),(100,100),(150,50),(250,150). Printing these arrays is not registering them with the controller.
+
+Resolve only the specific missing setup/start contract using accessible API documentation and saved compiler feedback. Local documentation describes an older StartECAM(channel,ECAMData*) API, while the saved training compiler evidence also exposes an integer-array overload. Neither fact authorizes an invented packed-array layout or the assumption that the first integer is always a channel ID. Establish the actual parameter meaning and the corresponding setup routine before calling it. Do not reintroduce the rejected ECAMData names, reinterpret arbitrary memory as int[], use implicit pointer wildcards, or submit a batch of deliberate type errors. If the available evidence does not specify the setup declaration, identify that exact missing declaration rather than presenting a guessed implementation as repaired. No Windows SDK inspection is required by this guidance.
+
+Required sequence: move master Axis2 to absolute-100, configure/start Normal E-CAM for slave Axis1, move master to absolute300, complete the task's stop sequence, and confirm slave rest. Both master moves retain velocity1000, Trapezoidal, acc=dec=10000, startingVelocity=endVelocity=0. Preserve Axes{1,2} and real logging of both command positions. Keep no-clutch semantics and do not substitute host-side interpolation, manual slave moves, or another E-CAM mode.
+
+Track configuration success, start acceptance, and observed active/following state separately. Use a documented status query if available and the recorded slave command-position behavior to verify activation; do not guess enum values. Start the final master move only after required configuration/start calls succeed. If the slave again stays unchanged while the master traverses this varying table, report incomplete E-CAM behavior rather than claiming success. Stop the actual control entity required by the established API, not an assumed zero channel. Preserve a real StopECAM failure in the normal path and the first failure during cleanup; set resource flags only for resources actually configured/started. Required waits must fail on timeout.
+
+Make focused edits, save Program.cpp, and obtain complete-program feedback with native wmx3_submit only when the runner authorizes continuation. Preserve baseline inputs, logs, and scores. This is new guidance, not evidence of a successful rerun, and does not reset budget.
+
+Focused documents under wmx3_kb/grep_docs/api/wmx3Api/:
+- AdvSync/StartECAM.md
+- AdvSync/ECAMData.md
+- AdvSync/ECAMOptions.md
+- AdvSync/ECAMSourceOptions.md
+- AdvSync/ECAMClutchOptions.md
+- AdvSync/StopECAM.md
+- Motion/Wait.md

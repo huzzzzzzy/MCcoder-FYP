@@ -1,0 +1,5 @@
+{
+    "TaskId": 87,
+    "Instruction": "Write C++ code to set the pitch error compensation table for Axis 4 with the following data points: (0, 2), (10, 4), (20, 6), (30, 8), (40, 10), (50, 12), (60, 14), (70, 16), (80, 18), (90, 20) and (100, -10). Then, move it from 0 to 110 at a speed of 2000. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

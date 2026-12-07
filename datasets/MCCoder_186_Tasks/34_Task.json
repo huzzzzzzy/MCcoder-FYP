@@ -1,0 +1,5 @@
+{
+    "TaskId": 34,
+    "Instruction": "Write C++ code to start a relative position command for Axis 4, with a distance of 100 and a velocity of 1000. The command should be triggered when Axis 0 has 30 units remaining to its target position while moving a relative distance of 110. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

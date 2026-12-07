@@ -1,0 +1,14 @@
+第77题：删除WrongType探针，修Periodic E-CAM表与启动关联
+
+原会话22步、3次失败提交。当前RunTask开头仍构造WrongType并传给StartECAM，这是故意产生C2665的探针，后面还保留已被编译否定的AdvSync::ECAMData。先删掉整段PROBE及其Start/Stop调用，恢复真实任务入口。
+
+最后诊断明确展示StartECAM的一个候选为(int,int[])，不能由此臆断数组布局或把ECAMData地址强转过去。将适配重点放在现有可用的E-CAM表配置与启动接口，确认表如何登记、主从轴如何关联、启动参数表示什么；不要重复枚举不存在的ECAMData类型。当前静态资料未提供已确认的替代配置签名。
+
+保留题面master Axis6、slave Axis9、Periodic表(50,100)、(100,200)、(200,300)，MasterCommandPos、无clutch。master从0按正方向单圈设置运行，编码器范围360000 pulses；启用E-CAM后绝对移动到300，速度1000，加减速度1000，起止速度0。表点值不要按编码器脉冲范围重新缩放或改写。
+
+保留正常与异常分支的StopECAM及临时单圈配置恢复。恢复的是实际原配置；不要未核对就假设原来必定关闭单圈，也不要把无限Wait当作完成证据。争取新增第8步前提交完整任务。此前3次提交已用完原纠错额度，运行器需单列本轮新增提交预算，不能仅在已耗尽额度的循环中附加提示。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md
+- wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md

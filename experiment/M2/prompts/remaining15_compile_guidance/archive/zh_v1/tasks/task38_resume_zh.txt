@@ -1,0 +1,17 @@
+第38题：修正IO事件类型，保留ID5触发Axis8相对运动
+
+原会话已运行24步、提交1次。最后编译错误首先来自Io和IoEventInput未声明，随后io、eventInput及CheckApi错误是连带结果。当前源码尚未修复这些声明。
+
+集中核对IO、IOEventInput及其嵌套事件枚举的实际可用拼写，统一对象声明、函数参数和CheckApi类型实参。已有训练编译经验支持IO/IOEventInput大写形式；只改SDK类型及其作用域，保留你自己的变量名和模板IoBitAddress。不要继续重复查询整套事件系统。
+
+本题动作是事件ID5：Output0.1为0时，让Axis8执行相对+130，速度1000，加减速度10000，梯形轮廓起止速度0。保持IO来源为Output、byte=0、bit=1，NotIOBit及invert的组合应表达“该位为0”，不能误读输入口或反转成高电平条件。事件输出用StartSingleMov及其运动参数，不能改成绝对定位或主线程直接StartMov。
+
+保留创建、启用事件后取得真实触发与运动完成证据的流程。若候选先建立高电平再置低以产生可观测触发，须确保已启用事件后才置低。设置一次动作的事件选项，防止相对+130重复触发；若采用触发后禁用、完成后RemoveEvent，相关选项应放在EventOption而非运动输出参数中。等待要确认动作确实发生并到达起点+130，不能因轴初始Idle就判成功。
+
+争取新增第4步前提交。先取得新编译反馈，再局部修正；保留原会话和已有事件结构，不从空模板重新搭建。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md

@@ -1,0 +1,11 @@
+Task 202: Fix the diagnostic function's C++ parameter type, then check the existing event wait
+
+The Output3.2, event 4, and Axis11 relative -180 flow is already implemented; retain the main structure. First fix a definite C++ mismatch: VerifyTriggerOutput declares its second parameter as const char*, but a call supplies "high while event " + std::to_string(ownedEventId) + " is armed", which produces std::string. Changing the diagnostic parameter to const std::string& is straightforward and still accepts existing string literals. Do not remove the check or event logic to avoid the error.
+
+Next reconcile old SDK type names Io/IoEventInput with IO/IOEventInput in the 3.7 environment, using the actual declarations for nested enums. The existing EventOption.singleShot=false and disableAfterActivate=true strategy supports one activation followed by explicit removal and may remain.
+
+WriteTriggerOutput, VerifyTriggerOutput, the event input, and IOOutputs must all keep address 3.2. Axis11 must still move relative -180; retain the negative sign in StartSingleMov.target. Use velocity 600, acceleration/deceleration 6000, and starting/ending velocities 0. Only event 4 starts the motion. The main thread holds high for 40ms, creates and enables the event, then lowers the output.
+
+WaitForEventMotionStart currently only checks for opState not Idle. Also consider posCmd change from the pre-motion value or supported event status so late polling cannot miss a motion that has already started or finished. Then wait for completion using the time remaining until completionDeadline. Keep a finite total deadline across phases. Retain the existing logic that ensures 40ms low, 50ms final observation, and cleanup ownership via ownedEventId.
+
+After these local fixes, make the first submission and handle actual compiler feedback. Do not describe an uncompiled candidate as having run successfully.

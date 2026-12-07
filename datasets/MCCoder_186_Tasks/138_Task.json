@@ -1,0 +1,5 @@
+{
+    "TaskId": 138,
+    "Instruction": "move axis 10 to -10, 20 and -30 and 40 and 0 respectively using TimeAccAdvancedS; TwoVelocityTrapezoidal; ConstantDec; ParabolicVelocity; and JerkRatioFixedVelocityS profile; Apply the five profiles to the five targets in the stated order. For the Time-Acceleration Advanced-S move, use velocity 1000, equal acceleration and deceleration times of 50 milliseconds, equal jerk ratios of 0.5, and zero boundary velocities. For the Two-Velocity Trapezoidal move, use velocity 1000, second velocity 5000, equal acceleration and deceleration of 10000, and zero boundary velocities. For the Constant-Deceleration move, start at velocity 10000 and end at velocity 2000. For the Parabolic-Velocity move, use velocity 1000, acceleration time 50 milliseconds, deceleration time 150 milliseconds, equal jerk ratios of 0.5, and zero boundary velocities. For the final Jerk-Ratio Fixed-Velocity-S move, use velocity 1000, equal acceleration and deceleration of 10000, equal jerk ratios of 0.5, and zero boundary velocities.",
+    "Difficulty": 3
+}

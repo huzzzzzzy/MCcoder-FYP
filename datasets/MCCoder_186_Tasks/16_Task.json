@@ -1,0 +1,5 @@
+{
+    "TaskId": 16,
+    "Instruction": "Write C++ code to start an absolute path interpolation motion command for Axes 6 and 4 with a velocity of 1200 using a parabolic profile. The path includes: Linear interpolation to (100, 100), Clockwise circular interpolation to (0, 0) with center at (50, 50). The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

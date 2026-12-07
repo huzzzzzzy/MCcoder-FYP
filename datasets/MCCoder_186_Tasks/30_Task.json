@@ -1,0 +1,5 @@
+{
+    "TaskId": 30,
+    "Instruction": "Write C++ code to start the motion for a path interpolation with look-ahead channel 10 for Axis 0 and 1, with a velocity of 1500. The points are (50, 0) with a smooth radius of 2.5, (50, 50) with a smooth radius of 5, (0, 50) with a smooth radius of 10, and (0, 0) with no smooth radius. Use a composite acceleration of 10000 axis units per second squared and a sample distance of 100 path units, and stop when the path buffer is empty.",
+    "Difficulty": 1
+}

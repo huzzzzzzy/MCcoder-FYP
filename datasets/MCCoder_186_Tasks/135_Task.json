@@ -1,0 +1,5 @@
+{
+    "TaskId": 135,
+    "Instruction": "Write C++ code to set the input event to monitor if the CompletedTime of Axis 3's movement is 300ms，then move Axis 1 to the position 300 at a speed of 1000. Move Axis 3 and 2 to 2000; Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for the simultaneous Axis 3 and Axis 2 source moves.",
+    "Difficulty": 3
+}

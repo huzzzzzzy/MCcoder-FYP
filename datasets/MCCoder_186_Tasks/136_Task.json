@@ -1,0 +1,5 @@
+{
+    "TaskId": 136,
+    "Instruction": "Write C++ code to move Axis 30 to the position 10 at a speed of 1000 using a TwoVelocityTrapezoidal profile. The acceleration and deceleration are both 10000 axis units per second squared. Use 5000 axis units per second as the second velocity. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

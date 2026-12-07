@@ -1,0 +1,16 @@
+Task 78: Restore the full template before recovering Repeat E-CAM motion
+
+The Session used 19 steps and three failed submissions. Current Program.cpp is only 783 bytes: StartEcamProbe, StopEcamProbe, StartEcamMissingArgProbe, and a return-0 main. Initialization, logging, and the actual task have been removed. Do not continue repairing this probe or treat its successful compilation as task success.
+
+Restore the full program from this task's preserved ProgramTemplate.cpp. Recover the task parameters and motion structure from the first complete candidate submitted in this same Session, approximately 24 KB. That is existing candidate code, not a reference solution or another batch's successful answer. Preserve Axes{7,2}, normal initialization, and logging. Remove Dummy objects, guessed using declarations, and intentionally incomplete calls.
+
+The master Axis 7 first moves to -300 at velocity 1000 and acceleration/deceleration 1000. Configure/start Repeat E-CAM for slave Axis 2 using (0,25),(50,75),(100,50),(150,100), MasterCommandPos, and no clutch. Then move Axis 7 to absolute 300 at velocity 1000 and acceleration/deceleration 10000. Both moves are Trapezoidal and begin/end at zero velocity. Do not replace Repeat with Periodic or manual following.
+
+Both AdvSync::ECAMData and root-namespace ECAMData have already failed. The StartECAM(int,int[]) diagnostic requires focused clarification of table configuration and start arguments; it does not justify casting arbitrary memory to int[]. Do not submit another standalone signature probe. The replacement configuration interface still needs actual confirmation.
+
+Aim for a restored complete-task submission within eight new steps. After master completion, stop E-CAM and check the slave state. The original three-submission budget is exhausted; the runner must separately grant new submission/correction allowance.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md

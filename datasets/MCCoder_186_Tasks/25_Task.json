@@ -1,0 +1,5 @@
+{
+    "TaskId": 25,
+    "Instruction": "Write C++ code to start a relative linear interpolation motion for Axes 5 and 6 with a distance of (200, 20) and a velocity of 1000 using a Advanced S profile with Acc and Dec as 8000, and jerkAccRatio and jerkDecRatio as 0.8. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

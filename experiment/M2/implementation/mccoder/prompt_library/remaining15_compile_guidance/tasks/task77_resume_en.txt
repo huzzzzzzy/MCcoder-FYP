@@ -1,0 +1,14 @@
+Task 77: Remove WrongType probes and repair Periodic E-CAM table/start association
+
+The Session used 22 steps and three failed submissions. RunTask still passes a deliberately wrong WrongType object to StartECAM, causing C2665, and later uses the rejected AdvSync::ECAMData. Remove the complete PROBE block, including its start/stop calls, before restoring the actual task.
+
+The last diagnostic showed one candidate StartECAM(int,int[]). That does not establish the array layout and does not permit casting ECAMData into that parameter. Focus on the available E-CAM table configuration and start association: how a table is registered, how master/slave axes are connected, and what each start argument represents. Do not keep enumerating nonexistent ECAMData types. This static review does not certify a replacement configuration signature.
+
+Preserve master Axis 6, slave Axis 9, the Periodic table (50,100),(100,200),(200,300), MasterCommandPos, and no clutch. The master starts at zero and uses positive-direction single-turn motion with encoder range 360000 pulses. After enabling E-CAM, move it to absolute 300 at velocity 1000, acceleration/deceleration 1000, with zero starting/ending velocities. Do not rescale the table coordinates to the encoder pulse range.
+
+Keep normal and exceptional StopECAM paths and restore the actual prior single-turn configuration. Do not assume the prior configuration was disabled, and use bounded completion checks. Aim for a complete-task submission within eight new steps. The old three-submission allowance is exhausted: a separate recovery-stage submission budget is required, not just appended prompt text.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMType.md
+- wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md

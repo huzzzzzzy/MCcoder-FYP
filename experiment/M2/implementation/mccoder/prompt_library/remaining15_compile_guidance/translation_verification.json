@@ -1,0 +1,201 @@
+{
+  "status": "passed",
+  "tasks": 15,
+  "guidance_language": "en",
+  "records": [
+    {
+      "task_id": 19,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task19_resume_en.txt",
+      "english_sha256": "58e94f80318c072f2bd00d679ff24db078b34b21a404c18650df4c775ee51218",
+      "chinese_source_sha256": "4f64bc40ed8afa624624a2ce1ff4bd883e9fc4e762e4acceb3450ce178167a1a",
+      "required_technical_tokens": [
+        "OutputByte=1",
+        "OutputBit=1",
+        "CycleCount=5",
+        "200 ms"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 38,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task38_resume_en.txt",
+      "english_sha256": "9310d587dd1864e1211cc065a9214665d07b0b1d88c457623421126172a7a6b3",
+      "chinese_source_sha256": "e954ed0f3eac3814bd4d275fc571098c77ed2e2884ebb12ab2ee3c76c8cb38dd",
+      "required_technical_tokens": [
+        "+130",
+        "1000",
+        "10000",
+        "byte 0, bit 1"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 40,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task40_resume_en.txt",
+      "english_sha256": "a9f60a57131feb0d24ace646959763e1d07f3841f3fb9d22cc898ef363505f02",
+      "chinese_source_sha256": "d95c1dbcea54ca982e5957bd5781dfbb599269adb27f04b3101518049247b91b",
+      "required_technical_tokens": [
+        "-66.6",
+        "+66.6",
+        "600",
+        "100 ms"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 44,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task44_resume_en.txt",
+      "english_sha256": "0787345c64c33c4445b4ea481a3586752a1492db22ff9fffdfe95e6f1b3e306b",
+      "chinese_source_sha256": "7e97098c108cf01fa71631fd2f101f6efe057281bd7feb462a651c7d32af27a3",
+      "required_technical_tokens": [
+        "(100,50)",
+        "200",
+        "DistanceToTarget=20"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 49,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task49_resume_en.txt",
+      "english_sha256": "3c020c04794f33ee0ee1c0a9ed2a5d51c9d950561229d37ada13483773c3fd2a",
+      "chinese_source_sha256": "3dbd6f3bc38ad8567fa8970ec70f29bce8e65a57614d17d5ebba2ebc91cc3e04",
+      "required_technical_tokens": [
+        "23 steps",
+        "180",
+        "{60,90,60,30}",
+        "700 ms"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 75,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task75_resume_en.txt",
+      "english_sha256": "8410343553167cdf40f5e74211e927c2159504d1d4fdb17c1b2980f9dde54c27",
+      "chinese_source_sha256": "ab0322aa8d04ff013b307b5e23e6c4961b2209b5c4f7982c6e991d9df6a30ec5",
+      "required_technical_tokens": [
+        "(-100,100),(-50,150),(0,100),(50,50),(100,100),(150,50),(250,150)",
+        "Normal",
+        "MasterCommandPos"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 77,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task77_resume_en.txt",
+      "english_sha256": "725cf6ac506ceb995d928644903a4211c8cb5a6c5842ead7d97586f0e9cf66e6",
+      "chinese_source_sha256": "95c2572a289e876077dc9338ee8491988f07f0ab4322f80f701054f666c90889",
+      "required_technical_tokens": [
+        "360000",
+        "(50,100),(100,200),(200,300)",
+        "Periodic"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 78,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task78_resume_en.txt",
+      "english_sha256": "48e33c864a9f421796f43f145b8467a716c2a4ad5f77f151c34aa831d3ea1aa3",
+      "chinese_source_sha256": "f6520ee5aee4725d7d9e2956d06b126c7acbb8cdf735cd8b8b38ed015e2b74e5",
+      "required_technical_tokens": [
+        "783 bytes",
+        "-300",
+        "(0,25),(50,75),(100,50),(150,100)",
+        "Repeat"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 89,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task89_resume_en.txt",
+      "english_sha256": "a901b77bc6bb4fe8de0f27dd19fe61c6f456ce9c72f9396110e2e844e0295522",
+      "chinese_source_sha256": "09922a4cc41236e4c08a274c502a1cd01d29a070f37e71fc4c3be1ea08043b72",
+      "required_technical_tokens": [
+        "1557",
+        "11,22,33",
+        "1500",
+        "15000"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 111,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task111_resume_en.txt",
+      "english_sha256": "687a6e6d98e4850396e631184e279a8bd6f5272434800469ffd7a0b11b5e4948",
+      "chinese_source_sha256": "8cba517b8bb8d461b555df0047129cff7ca06636ea474b3a7f665ee8c690dfad",
+      "required_technical_tokens": [
+        "CyclicBufferCommandType::T",
+        "1.5 seconds",
+        "100 cycles",
+        "200 cycles"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 141,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task141_resume_en.txt",
+      "english_sha256": "f1a76981b0f2c963a94019228510a3c19c23b7d6e3a51b42f9513fcf93cdf688",
+      "chinese_source_sha256": "d8e5a09618f6e14e983c9875b260361fe83c14cccb6555eaccc52c9835594566",
+      "required_technical_tokens": [
+        "+100",
+        "-500",
+        "-1000",
+        "RemainingDistance=500"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 143,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task143_resume_en.txt",
+      "english_sha256": "c3d8878ef6e65f87a3cae133730a6e3700a349625a9f8b0bd291fe70ff4f0ca1",
+      "chinese_source_sha256": "264970fca0f307450a8f9b772fdc52c9162446bc780e796e7e5f1969fdb2b829",
+      "required_technical_tokens": [
+        "+100",
+        "-300",
+        "-1000",
+        "RemainingDistance=500"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 200,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task200_resume_en.txt",
+      "english_sha256": "268755427fd5552d7cf7588838efb95fe34923abba9d66243fb5ddc138b5c56a",
+      "chinese_source_sha256": "8cabcedec82b694b16f32275915c45fd8d5d6d663fc1031c84bfd558c40f12ef",
+      "required_technical_tokens": [
+        "Output 1.0",
+        "ID 2",
+        "+140",
+        "6000"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 203,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task203_resume_en.txt",
+      "english_sha256": "e4607e31839de888f093dd4c5d002abac3c7163c63fa21fa24a8b89613c58a18",
+      "chinese_source_sha256": "e0936ceedafcd214afd54e12265905ddb9b61e6b50f958b345db5ec2d1054579",
+      "required_technical_tokens": [
+        "Output 0.3",
+        "ID 5",
+        "-200",
+        "650"
+      ],
+      "english_only": true
+    },
+    {
+      "task_id": 204,
+      "english_file": "experiment/M2/prompts/remaining15_compile_guidance/tasks/task204_resume_en.txt",
+      "english_sha256": "bc4788666200d20da4b052af261e5d1826a444050d951d4cb6b51f5c86f16fbd",
+      "chinese_source_sha256": "94d1b8612bc1eb7539078c719231c869763fcb3808020c2a8604660ab2789169",
+      "required_technical_tokens": [
+        "Output 1.4",
+        "ID 6",
+        "-220",
+        "700"
+      ],
+      "english_only": true
+    }
+  ],
+  "model_calls": 0,
+  "wmx3_submissions": 0
+}

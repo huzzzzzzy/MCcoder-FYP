@@ -1,0 +1,5 @@
+{
+    "TaskId": 156,
+    "Instruction": "Write C++ code to arm an event before motion so Axis 12 moves to -50 when Axis 10 crosses position 100 in the positive direction; implement this as a GreaterPos threshold, not exact cyclic-sample equality. Start Axis 10 toward absolute position -800 at velocity 600 and immediately register an absolute triggered move to 300 at velocity 1000 when DistanceToTarget equals 200. Wait for Axes 10 and 12, then remove the event. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for the event-triggered Axis 12 move.",
+    "Difficulty": 3
+}

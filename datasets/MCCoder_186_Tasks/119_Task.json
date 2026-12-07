@@ -1,0 +1,5 @@
+{
+    "TaskId": 119,
+    "Instruction": "Write C++ code to move Axis 3 to the position 10 at a speed of 12000, accTimeMilliseconds of 50ms, decTimeMilliseconds of 50ms, jerkAccRatio of 1.0, jerkDecRatio of 0.5, using a TimeAccAdvancedS profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

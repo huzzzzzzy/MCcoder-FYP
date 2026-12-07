@@ -1,0 +1,7 @@
+Check whether the current task has a complete candidate ready for submission. If the available interface information is sufficient, implement the required behavior in Program.cpp promptly and obtain actual feedback through the native wmx3_submit tool.
+
+If a critical part is missing, act on the gap that most affects completion. Do not restart the whole task or repeatedly look up confirmed information. Unrelated style changes and extra validation can wait.
+
+If the task body is empty, complete the body and entry point first. If it is implemented, check required parameters, execution order, and waits, then submit. Do not remove task requirements to obtain a submission or submit with a known critical gap.
+
+Within the runner's remaining budget, leave room for the first submission and repairs based on real feedback. There is no required number of search rounds, fixed checklist length, or need for repeated lengthy plans.

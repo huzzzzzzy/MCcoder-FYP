@@ -1,0 +1,17 @@
+第200题：统一IO类型并保留Output1.0触发Axis9的完整生命周期
+
+原会话24步、1次提交。最后错误首先来自WriteRecordedOutput等函数参数和RunTask中的Io类型，再连带造成函数找不到、io未声明；IoEventInput也未声明。优先统一IO、IOEventInput及对应嵌套枚举的实际拼写，已有训练编译经验支持大写形式。只改SDK类型与必要签名，保留模板IoBitAddress、地址常量和WriteRecordedOutput逻辑。
+
+题面固定Output1.0、事件ID2、Axis9相对+140、速度500、加减速度6000、梯形起止0。所有写入、读回、事件输入、日志登记必须引用同一个byte=1、bit=0；不要把140当绝对目标，最终位置应相对实际起点核对。
+
+保留先置高并保持至少40ms、在高电平期间创建和启用事件、再置低并保持至少40ms的顺序。NotIOBit取Output来源并明确invert，不能在事件启用前就降为低电平。为满足动作只执行一次且运动后显式RemoveEvent，可用EventOption.singleShot=false、disableAfterActivate=true；相关选项不能放入StartSingleMov运动参数中。
+
+WaitForEventMotionCompletion须确认动作发生及实际运动完成，不能仅因轴初始Idle而返回成功；使用有界30s期限，完成后显式删除ID2，再保持末态至少50ms。查询事件的异常返回不能一概解释为事件已消失或已触发。
+
+争取新增第4步前提交局部类型修复后的完整候选。编译通过后继续验证高低电平、一次运动及资源清理，而不是停在“类型改好了”。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md

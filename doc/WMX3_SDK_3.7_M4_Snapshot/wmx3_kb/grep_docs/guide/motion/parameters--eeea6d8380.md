@@ -1,0 +1,24 @@
+# Parameters
+
+Reference edition: sdk37-compat-r2
+Target SDK: 3.7 project environment
+Compatibility status: inherited_unverified
+Base manual: 3.6u1
+
+
+TOC: Motion Programming Guideline > Parameters
+Scope: programming
+Manual version: 3.6u1
+Source: _w_m_x_d_o_c__p_a_r_a_m.html
+
+## Parameters
+
+Parameters are system-wide options that affect a wide range of functions. Some parameters are specified per axis, and other parameters are specified once for the whole system.
+
+Parameters are often set during the initialization of the application.
+
+The Config class contains functions that set or get parameter values.
+
+The following sections contain information of the parameters that are available in WMX3.
+
+Overview Feedback Parameters Homing Parameters Limit Parameters Motion Parameters Alarm Parameters Sync Parameters Flight Recorder Parameters Emergency Stop Parameters Axis Parameters

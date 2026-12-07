@@ -1,0 +1,5 @@
+{
+    "TaskId": 179,
+    "Instruction": "Write C++ code to move Axis 8 to the position -580 at a speed of 100000, acceleration of 10000,deceleration of 20000, starting Velocity of 0,and end Velocity of 0, using the native WMX3 Sin profile.",
+    "Difficulty": 2
+}

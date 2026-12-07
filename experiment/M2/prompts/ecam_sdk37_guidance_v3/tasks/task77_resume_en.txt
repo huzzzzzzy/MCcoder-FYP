@@ -1,0 +1,49 @@
+Task 77, engineering guidance v3: Replace the missing-interface branch with verified WMX3 3.7 Periodic E-CAM
+
+Continue the latest saved Session and Program.cpp. The last candidate compiles but intentionally skips E-CAM configuration, moves only the master, restores single-turn settings, and throws MissingEcamDeclarationMessage. Independent diagnostics now establish that WMX3 3.7.0.0 on this VM supports the explicit master/slave API below. Earlier claims that the task requires legacy ECAMData are superseded. This is new engineering guidance, not a successful rerun of your candidate.
+
+Retain the correct task constants: master Axis6, slave Axis9, Axes{6,9}, initial master command position0, positive-direction single-turn behavior with encoder range0 to360000, and Periodic pairs (50,100),(100,200),(200,300). Preserve MasterCommandPos, clutch None, absolute master target300, velocity1000, Trapezoidal, acc=dec=1000, and starting/ending velocities0. Do not rescale the three table coordinates to the encoder range.
+
+Keep the existing GetSingleTurn/readback/restore logic and its finite waits. Delete MissingEcamDeclarationMessage, the comments treating E-CAM setup as impossible, the print that replaces setup, and the final unconditional throw. The ordinary master move must occur only after real E-CAM activation; it cannot stand in for the missing E-CAM step. Do not remove required error handling generally.
+
+Bind an AdvancedMotion wrapper to the existing Wmx3Lib, without creating another device or initialization path. For example, keep the following local wrapper alive through the task:
+  AdvancedMotion advancedMotion{&Wmx3Lib};
+  auto& sync = *advancedMotion.advSync;
+
+The verified configuration fields for this task are:
+  constexpr int channel = 0;
+  constexpr unsigned int pointCount = 3u;
+  const double masterPositions[pointCount] = {50,100,200};
+  const double slavePositions[pointCount]  = {100,200,300};
+  AdvSync::ECAMMasterData master{};
+  AdvSync::ECAMSlaveData slave{};
+  master.axis = 6;
+  master.numPoints = pointCount;
+  master.option.source.type = AdvSync::ECAMSourceType::MasterCommandPos;
+  slave.masterChannel = channel;
+  slave.axisSelection.axisCount = 1;
+  slave.axisSelection.axis[0] = 9;
+  slave.numPoints = pointCount;
+  slave.option.type = AdvSync::ECAMType::Periodic;
+  slave.option.clutch.type = AdvSync::ECAMClutchType::None;
+  slave.option.clutch.simpleCatchUpVelocity = 1000.0;
+  slave.option.clutch.simpleCatchUpAcc = 10000.0;
+  for (unsigned int i=0; i<pointCount; ++i) {
+      master.pos[i] = masterPositions[i];
+      slave.pos[i] = slavePositions[i];
+  }
+
+option is singular; the position arrays are pos[] in the two separate structures. slave.masterChannel is the master channel ID0, not master axis6. The catch-up fields retain tested initialization while the clutch remains None; their values do not change the required master motion acceleration/deceleration1000.
+
+After saving and applying the temporary single-turn setting, actually execute:
+  CheckCoreMotion(sync.SetECAMMaster(channel, &master), "SetECAMMaster");
+  CheckCoreMotion(sync.SetECAMSlave(channel, &slave), "SetECAMSlave");
+  CheckCoreMotion(sync.StartECAM(channel), "StartECAM");
+
+Only then issue the existing absolute master move to300 and wait for completion with the existing finite timeout. Keep zero starting/ending velocities. The slave must be driven by Periodic E-CAM; do not add a direct Axis9 move, switch mode, or accept a master-only run as task success.
+
+The verified cleanup order is checked StopECAM(channel), a 20ms settling interval, checked ClearECAMSlave(channel), checked ClearECAMMaster(channel), and bounded confirmation that relevant axes are at rest. Restore the exact single-turn enable flag and encoder count captured before this task, including on failure, and verify readback. Do not assume restoration always means disabled. Track master-configured, slave-configured, and started flags separately; stop only a channel actually started and clear only definitions created. Release resources on partial setup failure. Preserve the primary task error if cleanup or setting restoration also reports an error.
+
+Keep real logs for both axes and check actual controller status. A printed table or stationary slave only proves neither table registration nor following. The master must reach300, the slave must show actual table-driven behavior, cleanup and restoration must complete, and failures must remain failures. Do not add a separate slave command or manually edit a log to obtain an endpoint.
+
+Use the explicit API contract above, which compiled and ran in the independent current-SDK diagnostic. Do not gate it on the old ECAMData type existing, invent an int[] layout, submit type probes, or repeat full-library searches. Make the focused replacement in Program.cpp, connect it to RunTask, save, and obtain actual feedback with native wmx3_submit once the runner authorizes continuation. This prompt grants no extra Steps or submission budget. Do not read the task reference source or GT trajectory; configuration guidance is provided here and table/motion values are from the task statement.

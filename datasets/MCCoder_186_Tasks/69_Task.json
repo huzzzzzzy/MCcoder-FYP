@@ -1,0 +1,5 @@
+{
+    "TaskId": 69,
+    "Instruction": "Write C++ code to execute path interpolation with look-ahead for Axis 9 and Axis 6 at a velocity of 2000. The points are: (200, 0), (200, 200), (0, 200), (0, 0), and (200, 200). The sample distance is 50. Use a composite acceleration of 2000 axis units per second squared and stop when the path buffer is empty.",
+    "Difficulty": 1
+}

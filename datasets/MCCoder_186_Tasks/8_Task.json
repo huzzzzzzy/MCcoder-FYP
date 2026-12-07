@@ -1,0 +1,5 @@
+{
+    "TaskId": 8,
+    "Instruction": "Write C++ code to move Axis 8 by a distance of 60 with a velocity of 1400, and then move it by a distance of -30, 20, -30, 20, -30, 20, -30 respectively. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

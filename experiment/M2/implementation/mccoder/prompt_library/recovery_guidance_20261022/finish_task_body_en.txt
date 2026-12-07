@@ -1,0 +1,5 @@
+The current task does not yet have a complete executable body. Read the relevant definitions and entry point in Program.cpp, reuse existing helpers, and connect the required behavior to the actual execution path.
+
+Implement the required action sequence while preserving axis IDs, targets, profiles, trigger conditions, and waits. Defining helpers, filling metadata, or adding headers does not replace execution of the task.
+
+Query only the key interface information still needed. Once the body and entry point are connected and cover all required behavior, call the native wmx3_submit tool for actual compilation and execution feedback. The first candidate must cover the full task; an empty body or placeholder that omits actions is not completion.

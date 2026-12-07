@@ -1,0 +1,17 @@
+# CoreMotion
+
+- [wmx3Api::CoreMotion](wmx3Api/CoreMotion/_overview.md)
+- [wmx3Api::CoreMotion::ApiLogToString](wmx3Api/CoreMotion/ApiLogToString.md)
+- [wmx3Api::CoreMotion::ClearVibrationStatus](wmx3Api/CoreMotion/ClearVibrationStatus.md)
+- [wmx3Api::CoreMotion::CoreMotion](wmx3Api/CoreMotion/CoreMotion.md)
+- [wmx3Api::CoreMotion::ErrorToString](wmx3Api/CoreMotion/ErrorToString.md)
+- [wmx3Api::CoreMotion::ExecEStop](wmx3Api/CoreMotion/ExecEStop.md)
+- [wmx3Api::CoreMotion::GetLibVersion](wmx3Api/CoreMotion/GetLibVersion.md)
+- [wmx3Api::CoreMotion::GetStatus](wmx3Api/CoreMotion/GetStatus.md)
+- [wmx3Api::CoreMotion::GetVersion](wmx3Api/CoreMotion/GetVersion.md)
+- [wmx3Api::CoreMotion::IsDeviceValid](wmx3Api/CoreMotion/IsDeviceValid.md)
+- [wmx3Api::CoreMotion::operator=](wmx3Api/CoreMotion/operator--8b4db83f.md)
+- [wmx3Api::CoreMotion::ReleaseEStop](wmx3Api/CoreMotion/ReleaseEStop.md)
+- [wmx3Api::CoreMotion::ResetFlightRecorder](wmx3Api/CoreMotion/ResetFlightRecorder.md)
+- [wmx3Api::CoreMotion::TriggerFlightRecorder](wmx3Api/CoreMotion/TriggerFlightRecorder.md)
+- [wmx3Api::CoreMotion::~CoreMotion](wmx3Api/CoreMotion/destructor-CoreMotion.md)

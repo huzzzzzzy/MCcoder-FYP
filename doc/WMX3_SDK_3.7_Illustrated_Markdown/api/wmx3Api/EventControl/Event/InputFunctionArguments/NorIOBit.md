@@ -1,0 +1,43 @@
+# wmx3Api::EventControl::Event::InputFunctionArguments::NorIOBit
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: type
+Owner: wmx3Api::EventControl::Event::InputFunctionArguments
+
+Aliases:
+- wmx3Api::EventControl::Event::InputFunctionArguments::NorIOBit
+- NorIOBit
+- EventControl_Event_InputFunctionArguments_NorIOBit
+- EventControl::Event::InputFunctionArguments::NorIOBit
+- byteAddress
+- bitAddress
+- invert
+- ioSourceType
+
+Source pages:
+- structwmx3_api_1_1_event_control_1_1_event_1_1_input_function_arguments_1_1_nor_i_o_bit.html
+- structwmx3_api_1_1_event_control_1_1_event_1_1_input_function_arguments_1_1_nor_i_o_bit.html
+
+## Overview
+
+This structure contains arguments for the NorIOBit input function type.
+
+## Data members
+
+Data member: unsigned int byteAddress [2]
+Description: The byte address of the first I/O bit is specified in byteAddress[0]. The byte address of the second I/O bit is specified in byteAddress[1].
+
+Data member: unsigned char bitAddress [2]
+Description: The bit address of the first I/O bit is specified in bitAddress[0]. The bit address of the second I/O bit is specified in bitAddress[1].
+
+Data member: unsigned char invert [2]
+Description: If invert[0] is set to 1, the value of the first I/O bit will be inverted when calculating the event trigger. If invert[0] is set to 0, the first I/O bit is processed normally. If invert[1] is set to 1, the value of the second
+I/O bit will be inverted when calculating the event trigger. If invert[1] is set to 0, the second I/O bit is processed normally.
+
+Data member: IOSourceType::T ioSourceType [2]
+Description: Determines the source of the I/O (input or output). ioSourceType[0] corresponds to the first I/O bit and ioSourceType[1] corresponds to the second I/O bit.

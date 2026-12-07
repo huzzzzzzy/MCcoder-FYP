@@ -1,0 +1,13 @@
+Task 68: Keep the rotation-path configuration; fix completion detection and release timing first
+
+RunPathInterpolationWithRotation already creates the buffer, configures the path and single-turn setting, adds five segments, starts execution, and frees resources. Retain Axes{8,9,0,1}, rotation center (30,30), and encoderCount=360 for each revolution of Axis 0.
+
+Fix WaitForRotationPathCompletion first. It currently succeeds when Idle and executedCommandCount>=totalCommandCount, which can accept the initial 0>=0. More clearly, it also returns after more than 10 seconds of Idle without observing Executing. That branch does not establish path completion. Require evidence that this run's five segments executed, such as 5 segments added, the execution count reaching this run's total, and an Idle state, followed by completion of the relevant axes. Failure to start or complete must follow the existing timeout error path; expiration of a grace period is not success. A fast motion need not be sampled in Executing if execution counts and the final state establish completion.
+
+Keep the path parameters: 8/9 are XY, 0 is the rotation axis, and 1 is Z. The five Z values are 25,50,75,100,125. Each segment uses trapezoidal velocity 1000 and acceleration/deceleration 2000. Angle correction uses trapezoidal velocity 1000 and acceleration/deceleration 1800. All starting and ending velocities are 0. direction=1 for the two arcs matches this rotation-path API's counterclockwise definition; do not apply the ordinary arc command's clockwise=0/1 convention.
+
+centerPos is this API's center field, unlike circleIntermediateTarget in the 3D path API. Preserve the task's coordinates and check the rotation-path coordinate convention first. If the actual SDK rejects these arcs under that convention, record the geometric-input issue; do not alter the centers or reinterpret them as intermediate points. Do not move any of the four path axes after adding the path: the documentation says doing so invalidates the defined path.
+
+Call FreePathIntplWithRotationBuffer and restore single-turn settings only after the path and relevant axes have actually completed. Make these local fixes, then call wmx3_submit.
+
+Documents under wmx3_kb/grep_docs/api/wmx3Api/: AdvMotion/PathIntplWithRotationStatus.md, PathIntplWithRotationCommandPoint.md, AddPathIntplWithRotationCommand.md, and Config/SetSingleTurn.md.

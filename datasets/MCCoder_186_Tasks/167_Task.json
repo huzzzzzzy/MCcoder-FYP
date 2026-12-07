@@ -1,0 +1,5 @@
+{
+    "TaskId": 167,
+    "Instruction": "Write C++ code to move Axis 1 to the position 101 at a speed of 1000 using a TimeAccJerkRatio profile; move axis 2 to 202 using JerkRatio profile; move axis 3 to 303 using TrapezoidalMAT profile; move axis 4 to 404 using TimeAccTrapezoidal profile; move axis 5 to 505 using JerkRatioFixedVelocityS profile; move axis 6 to 606 using JerkLimitedFixedVelocityT profile; Use velocity 1000 and zero boundary velocities for all six moves. For Axis 1, use equal acceleration and deceleration times of 50 milliseconds and equal jerk ratios of 0.5. For Axis 2, use equal acceleration and deceleration of 10000 and equal jerk ratios of 0.5. For Axis 3, use equal acceleration and deceleration of 10000 and a moving-average time of 50 milliseconds. For Axis 4, use equal acceleration and deceleration times of 50 milliseconds. For Axis 5, use equal acceleration and deceleration of 10000 and equal jerk ratios of 0.5. For Axis 6, use equal acceleration and deceleration of 10000 and equal jerk limits of 1000 axis units per second cubed.",
+    "Difficulty": 3
+}

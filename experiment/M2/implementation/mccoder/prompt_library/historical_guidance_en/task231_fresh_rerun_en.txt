@@ -1,0 +1,9 @@
+Task 231: Rebuild the continuous 36-segment path from the template using the current task
+
+This is an independent rerun for training-source preparation. Write code using only this task statement, WMX3 interface documentation, and actual compilation/runtime feedback. Establish PathIntpl3DCommand fields and Profile type ownership first. Profile belongs to wmx3Api; do not assume AdvMotion::Profile exists. Read wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md and AdvMotion/PathIntpl3DCommand.md as needed.
+
+Represent the 18 forward segments as data and construct 18 reverse segments in the opposite order. Reverse lines exchange starts and ends. Reverse arcs preserve centers and radii and correctly reverse angular direction; avoid reversing both normal and angular direction. Fill arc intermediate points as required by the interface, not directly with the task's centers.
+
+Join both parts into one 36-segment path using one StartPathIntpl3DPos, enableConstProfile=1, numPoints=36, and a shared trapezoidal resultant-velocity profile. Axis order is 6,7,4, resultant velocity 260, and acceleration/deceleration 2000. Velocity is 0 at the start of segment1 and the end of segment36. Insert no explicit stop, dwell, or profile restart at the forward/reverse junction, and preserve the complete reverse traversal.
+
+Keep the bounded completion wait, return-to-origin check, and at least 50ms final hold. Use the 24-step budget effectively: after necessary interface checks, write Program.cpp promptly and call wmx3_submit, then fix actual compilation/runtime feedback. Writing code or self-review does not replace submission. Preserve the log-collection template.

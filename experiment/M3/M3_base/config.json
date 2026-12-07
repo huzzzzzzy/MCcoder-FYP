@@ -1,0 +1,20 @@
+{
+  "_comments": {
+    "max_tool_rounds_per_candidate": "Default cumulative Harness model-Step limit when --max-steps is omitted.",
+    "max_correction_attempts": "Fallback corrected-submission limit for methods without an agent-specific override.",
+    "max_correction_attempts_by_agent": "null removes the independent submission cap; the cumulative model-step budget remains enforced.",
+    "context_window_tokens": "Deployment context window advertised to Harness compaction.",
+    "context_compaction_ratio": "Automatic compaction pressure threshold.",
+    "context_retain_ratio": "Recent uncompressed surface retained after compaction.",
+    "main_model_max_tokens": "Maximum output tokens for each main Harness request.",
+    "compaction_max_tokens": "Maximum output tokens for a compaction summary."
+  },
+  "max_tool_rounds_per_candidate": 24,
+  "max_correction_attempts": 2,
+  "max_correction_attempts_by_agent": {"m2": null, "m3": null, "m4": null},
+  "context_window_tokens": 64000,
+  "context_compaction_ratio": 0.8,
+  "context_retain_ratio": 0.16,
+  "main_model_max_tokens": 16384,
+  "compaction_max_tokens": 8192
+}

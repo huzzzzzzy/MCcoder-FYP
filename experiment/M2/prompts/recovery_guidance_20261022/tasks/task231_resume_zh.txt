@@ -1,0 +1,11 @@
+第 231 题：保留正反几何生成器，优先核对 Profile 类型归属
+
+你已经写了 BuildForwardPath、BuildReversePath 和 CircularIntermediateTarget，还把18段正向与18段逆向拼成完整命令。保留这套数据驱动生成方式；它已经表达了反向交换起终点、保留圆心和法向、反转 arcDirection 的思路。
+
+先核对 MakePathProfile：当前返回类型、局部变量和后续常量都写成 AdvMotion::Profile，而接口目录把 Profile 声明在 wmx3Api 下，PathIntpl3DCommand.profile 的元素也是这个 Profile。优先改用文档支持的 Profile／wmx3Api::Profile 并统一相关声明，不要继续寻找不存在的 AdvMotion/Profile 页面；最终兼容性由当前 SDK 的编译反馈确认。
+
+本题坐标顺序是 Axis6、7、4，合成速度260、加减速2000，起止0。正向三个平面的法向分别是 +Z、+Y、-X。现在45度过点由起始半径和 normal×radius 生成，反向用负扫角；不要再同时把法向也翻一次，否则可能把旋转方向翻回去。
+
+检查 FillPathIntpl3DCommand 仍写入36段，enableConstProfile=1，自动平滑关闭，不因回到原点就省略18段逆向。当前题只要求完整路径起止静止，不必自行增加“正向第18段后必须停稳”的条件。已有几何检查用于检查这份构造，先修接口类型，不要为使程序继续而删除它们。
+
+保留一次有限的完成等待与至少50ms末态观察，完成类型核对后提交。定向文档是 wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md 和 AdvMotion/PathIntpl3DCommand.md。

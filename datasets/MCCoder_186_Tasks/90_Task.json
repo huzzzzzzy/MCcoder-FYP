@@ -1,0 +1,5 @@
+{
+    "TaskId": 90,
+    "Instruction": "Write C++ code to demonstrate a PSO function using the Equal, PositiveDirection, and NegativeDirection comparison type with Channel 0, 1, 2 respectively. The position synchronization values of Axis 2 are: 12, 24, 36, with the PSO IO output at 3.0, 3.1, 3.2. Move Axis 2 to the target position of 48, with a speed of 1000, and acceleration and deceleration are set to 10000. Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

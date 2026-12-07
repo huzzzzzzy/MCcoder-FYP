@@ -1,0 +1,5 @@
+{
+    "TaskId": 148,
+    "Instruction": "Write C++ code to move Axis 7 to the position 99 at a speed of 1000 using a TimeAccJerkRatio profile. The acceleration time and deceleration time are both 50 milliseconds. The acceleration jerk ratio and deceleration jerk ratio are both 0.5. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,46 @@
+Task 78, engineering guidance v3: Implement Repeat E-CAM with the verified WMX3 3.7 master/slave setup
+
+Continue the latest saved Session and complete Program.cpp. The last candidate moves master Axis7 to-300 and then unconditionally calls ReportMissingEcamConfigurationInterface. No E-CAM or second master move occurs. Independent diagnostics have now compiled and run the master/slave API below on this VM, with runtime version3.7.0.0. Earlier conclusions based on the absent legacy ECAMData structure are superseded; the new guidance itself has not yet been run through your Agent continuation.
+
+Keep Axes{7,2}, master Axis7, slave Axis2, EcamChannel0, template initialization/logging, GetAdvancedMotion, and the useful master-motion helper. Preserve Repeat pairs (0,25),(50,75),(100,50),(150,100), MasterCommandPos source, and clutch None. The first master move is absolute-300 at velocity1000, Trapezoidal, acc=dec=1000, starting/ending velocities0. After E-CAM activation, the second move is absolute+300 at velocity1000, Trapezoidal, acc=dec=10000, starting/ending velocities0. Spell both zero velocities explicitly in the profile constructor; do not drop the second move.
+
+Remove HasEcamConfigurationTypes, HasEcamIntTableEntryPoint, their availability constants, LogEcamInterfaceAvailability, ReportMissingEcamConfigurationInterface, and the unconditional error call in RunEcamRepeatTask. Remove stale comments saying configuration is impossible. Replace numeric mode/source/clutch guesses with the named enums below. Do not replace the complete task body or restore an old probe-only file.
+
+After MoveMasterAxis(-300,1000,1000,1000,...) has actually completed, fill these explicit structures using the existing AdvancedMotion wrapper:
+  constexpr int channel = 0;
+  constexpr unsigned int pointCount = 4u;
+  const double masterPositions[pointCount] = {0,50,100,150};
+  const double slavePositions[pointCount]  = {25,75,50,100};
+  auto& sync = *GetAdvancedMotion().advSync;
+  AdvSync::ECAMMasterData master{};
+  AdvSync::ECAMSlaveData slave{};
+  master.axis = 7;
+  master.numPoints = pointCount;
+  master.option.source.type = AdvSync::ECAMSourceType::MasterCommandPos;
+  slave.masterChannel = channel;
+  slave.axisSelection.axisCount = 1;
+  slave.axisSelection.axis[0] = 2;
+  slave.numPoints = pointCount;
+  slave.option.type = AdvSync::ECAMType::Repeat;
+  slave.option.clutch.type = AdvSync::ECAMClutchType::None;
+  slave.option.clutch.simpleCatchUpVelocity = 1000.0;
+  slave.option.clutch.simpleCatchUpAcc = 10000.0;
+  for (unsigned int i=0; i<pointCount; ++i) {
+      master.pos[i] = masterPositions[i];
+      slave.pos[i] = slavePositions[i];
+  }
+
+The field is option, singular. Each structure has its own pos[] array. slave.masterChannel links the slave definition to master channel0; it is not axis7. The catch-up fields retain tested initialization while the clutch remains None. Keep the two motion profiles' distinct acceleration values unchanged.
+
+Execute these checked calls, in order, instead of the missing-interface branch:
+  CheckCoreMotion(sync.SetECAMMaster(channel, &master), "SetECAMMaster");
+  CheckCoreMotion(sync.SetECAMSlave(channel, &slave), "SetECAMSlave");
+  CheckCoreMotion(sync.StartECAM(channel), "StartECAM");
+
+This single-argument StartECAM on channel0 has been verified after both definitions are set. No packed int table or zero/one channel retry is needed. Set ecamStarted only after the checked start succeeds. Then perform the missing final master move to absolute300 using acceleration/deceleration10000, wait with a finite timeout, and retain real slave-motion evidence. E-CAM must generate the slave commands; do not use manual slave positioning, Periodic mode, or a changed table origin.
+
+After master completion, use checked StopECAM(channel), wait20ms as in the verified settling sequence, then checked ClearECAMSlave(channel) and checked ClearECAMMaster(channel). Wait for the relevant axes to settle and read/report actual final status. Track master/slave definition ownership separately from ecamStarted, including partial-setup cleanup. The current global Cleanup only stops ecamChannelArgument: update ownership consistently so all created definitions are cleared and an already stopped/cleared resource is not stopped twice. ecamChannelArgument, if retained, must be the known channel0, not a guessed accepted variant. On failure preserve the primary error, stop only actual active control, clear only created definitions, and propagate failure.
+
+Keep LogEcamTable as descriptive output, but only successful configuration calls and real following evidence establish E-CAM operation. Servo-enabled/alarm-free prerequisites alone do not prove following. Verify completion of the final master move to300 and stopped final axes; do not report success after the initial-300 position or merely because compilation succeeds.
+
+The supplied contract replaces the old3.6u1 documentation assumption for this task. Use it directly rather than rechecking that ECAMData is absent or inventing alternative signatures. Read the necessary current code region once, make the focused implementation change, save Program.cpp, and submit the complete task promptly with native wmx3_submit only under an authorized runner continuation budget. This prompt does not reset Steps or attempts. Do not fetch the task reference source or GT trajectory; the required API guidance is supplied here and task parameters are from the task statement.

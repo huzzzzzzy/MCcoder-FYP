@@ -1,0 +1,5 @@
+{
+    "TaskId": 106,
+    "Instruction": "1. Write C++ code to move Axis 6 to position 220 with a speed of 1600; 2. move Axis 6 as a distance of 110 with a speed of 600; 3. start an absolute linear interpolation for Axes 6 and 8 to position (200, 50) with a velocity of 1100. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

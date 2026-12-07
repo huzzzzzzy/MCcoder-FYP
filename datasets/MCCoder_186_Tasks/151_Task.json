@@ -1,0 +1,5 @@
+{
+    "TaskId": 151,
+    "Instruction": "Write C++ code to set an event that triggers the output to stop the movement of Axis 0 when Axis 0 moves to the position of 1000. Move Axis 0 to 2200. Move Axis 0 to the position 2000 at a speed of 1000 using a JerkLimitedFixedVelocityT profile. Use a Trapezoidal profile with velocity 1000, equal acceleration and deceleration of 10000, and zero boundary velocities for the move to 2200. For the final Jerk-Limited Fixed-Velocity-T move, use equal acceleration and deceleration of 10000, equal jerk limits of 1000 axis units per second cubed, and zero boundary velocities.",
+    "Difficulty": 3
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 33,
+    "Instruction": "Write C++ code to start a helical interpolation motion command with a counterclockwise circular interpolation of Axis 3 and 6, with a center position of (50, 50), a rotation degree of 1080, and a velocity of 2048, while concurrently moving Axis 4 linearly to position 200. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

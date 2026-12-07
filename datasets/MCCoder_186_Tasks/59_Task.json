@@ -1,0 +1,5 @@
+{
+    "TaskId": 59,
+    "Instruction": "Write C++ code to execute a trapezoidal profile type cubic spline for Axis 9 and Axis 6 with the points (0, 0), (25, -50), (50, 0), (75, 50), and (100, 0) at a velocity of 1600. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

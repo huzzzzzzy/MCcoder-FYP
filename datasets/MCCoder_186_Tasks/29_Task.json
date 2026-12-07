@@ -1,0 +1,5 @@
+{
+    "TaskId": 29,
+    "Instruction": "Write C++ code to create and execute a cyclic buffer memory space for Axis 9. Move to position 60 within 100 cycles, then move a relative distance of 140 within 100 cycles, then move to position -100 within 200 cycles, and close the cyclic buffer.",
+    "Difficulty": 1
+}

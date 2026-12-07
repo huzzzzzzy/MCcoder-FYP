@@ -1,0 +1,5 @@
+{
+    "TaskId": 46,
+    "Instruction": "Write C++ code to move Axis 6 to 50, -50, 100, and -100, respectively, with blocking waits. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Use a velocity of 1000 axis units per second. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

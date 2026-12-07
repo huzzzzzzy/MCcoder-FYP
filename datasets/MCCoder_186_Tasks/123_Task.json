@@ -1,0 +1,5 @@
+{
+    "TaskId": 123,
+    "Instruction": "Write C++ code to set the input event to monitor if the RemainingDistance of Axis 0's movement is 1000，then move Axis 1 to the position 800 at a speed of 1000; Move Axis 0 to 2000. Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use velocity 1000 axis units per second for the Axis 0 source move.",
+    "Difficulty": 2
+}

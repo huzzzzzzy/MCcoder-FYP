@@ -1,0 +1,1072 @@
+{
+  "revised_documents": {
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/AddPathIntplLookaheadCommand.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/AddPathIntplWithRotationCommand.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplLookaheadBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplWithRotationBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreateSplineBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/FreePathIntplLookaheadBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/FreePathIntplWithRotationBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/FreeSplineBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/GetPathIntplLookaheadStatus.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/GetPathIntplWithRotationStatus.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md": [
+      "path"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplWithRotationCommandPoint.md": [
+      "path"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/SetPathIntplLookaheadConfiguration.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/SetPathIntplWithRotationConfiguration.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartCSplinePos.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntplLookahead.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntplPos.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntplWithRotation.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ClearECAMMaster.md": [
+      "ecam",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ClearECAMSlave.md": [
+      "ecam",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMData.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMMasterData.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/ECAMSlaveData.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/GetECAM.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/SetECAMMaster.md": [
+      "ecam",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/SetECAMSlave.md": [
+      "ecam",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StartECAM.md": [
+      "ecam",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/StopECAM.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvSync/_overview.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AdvancedMotion/ErrorToString.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/ApiBuffer.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/ApiLogToString.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Clear.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/ClearMultipleChannel.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/CreateApiBuffer.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/EndRecordBufferChannel.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/ErrorToString.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Execute.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/ExecuteMultipleChannel.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FlowElse.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FlowElseIf.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FlowEndIf.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FlowIf.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/FreeApiBuffer.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetLibVersion.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetOptions.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetRecordingBufferChannel.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetStatus.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetVersion.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/GetWatch.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Halt.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/HaltMultipleChannel.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/IsDeviceValid.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Rewind.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/RewindMultipleChannel.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/SetOptions.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/SetWatch.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Sleep.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/StartRecordBufferChannel.md": [
+      "buffer",
+      "io",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/USleep.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/Wait.md": [
+      "buffer",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/_overview.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/destructor-ApiBuffer.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBuffer/operator--8b4db83f.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/ApiBufferStatus/_overview.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AxisControl/ClearAmpAlarm.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AxisControl/ClearAxisAlarm.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/AxisControl/SetServoOn.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Config/GetHomeParam.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Config/GetLimitParam.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Config/SetHomeParam.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Config/SetSingleTurn.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/GetStatus.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/GetOutputData.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/GetOutputModuleId.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/ExecEStop.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/ExecQuickStopSingleAxis.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/LinearIntplMov.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/LinearIntplPos.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/OverrideVelSingleAxis.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/ResetFlightRecorder.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartMultipleMov.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartMultiplePos.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StopSingleAxis.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/TriggerFlightRecorder.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/SetOutputData.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/_overview.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/AddCommand.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/CloseCyclicBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/OpenCyclicBuffer.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/CyclicBufferCommandType/_overview.md": [
+      "cyclic"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/EnableEvent.md": [
+      "event",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetEventOption.md": [
+      "event",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetPSOConfig.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetPSOData.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetPSODataCount.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetPSOIntervalData.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/GetPSOStatus.md": [
+      "pso",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/PSOOption.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/PSOOutput.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/PSOOutput/PSOOutput.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/PSOOutputType.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/PSOStatus.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/RemoveEvent.md": [
+      "event",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md": [
+      "event",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOConfig.md": [
+      "pso",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOIntervalData.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOMultipleData.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetPSOSingleData.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/StartPSO.md": [
+      "pso",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventControl/StopPSO.md": [
+      "pso",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventInput/GetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventInput/GetInputModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventInput/SetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventOutput/GetOutputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventOutput/GetOutputModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/EventOutput/SetOutputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Home/StartHome.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/ApiLogToString.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/ErrorToString.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInAnalogDataUShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInBit.md": [
+      "io",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInBitEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInByteEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInBytesEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInitialOutByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInitialOutByteInterruptId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInitialOutBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetInitialOutBytesInterruptId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetLibVersion.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutAnalogDataUShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBit.md": [
+      "io",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBitEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBitMaskBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBitMaskByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBitMaskBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBitMaskMode.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutByteEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetOutBytesEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/GetVersion.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/Io.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/IsDeviceValid.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetInitialOutByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetInitialOutBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUChar.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUCharEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUInt.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUIntEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUShort.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutAnalogDataUShortEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md": [
+      "io",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitMaskBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitMaskBits.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitMaskByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitMaskBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitMaskMode.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBits.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBitsEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutByte.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutByteEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBytesEx.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/_overview.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/destructor-Io.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Io/operator--8b4db83f.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/GetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/GetInputModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/AndIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/DelayIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/EqualIOBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/GreaterIOBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/IOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/LessIOBytes.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NandIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NorIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/NotIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/OrIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/XnorIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/InputFunctionArguments/XorIOBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/SetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/GetOutputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/GetOutputModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/OutputFunctionArguments.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/OutputFunctionArguments/SetIOOutBit.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/SetOutputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoEventOutput/_overview.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoLogInput/GetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoLogInput/GetModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoLogInput/SetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoLogInput/_overview.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/IoLogOutput/GetModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/GetLogOption.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/SetIOLog.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/SetLog.md": [
+      "io",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/SetLogFilePath.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/SetLogOption.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/SetMemoryLog.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/StartLog.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Log/StopLog.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/LogInput/GetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/LogInput/GetModuleId.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/LogInput/SetInputData.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartLinearIntplPos.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartMov.md": [
+      "trigger",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPT.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPVT.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md": [
+      "trigger",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartTrqToMov.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartTrqToPos.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartVT.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartVelToMov.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/StartVelToPos.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/Stop.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/TriggerPosCommand.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/TriggerPosCommand/TriggerPosCommand.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md": [
+      "path",
+      "trigger",
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/Motion/_overview.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/WMX3Api/CloseDevice.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/WMX3Api/CreateDevice.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/WMX3Api/SetDeviceName.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/WMX3Api/StartCommunication.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/WMX3Api/StopCommunication.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/api/wmx3Api/_overview.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/ethercat/general-statements--a7ed30bcb6.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/general/function-calls-for-special-processing--7ae91a7630.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/general/function-calls-to-blocking--1f2f167fd1.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/general/functions-calls-affected-by-interrupts--c738970bd7.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/general/self-devices--1eccbd63cc.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/general/version-numbers--5e08f7e0c1.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/blending-override--60a0109ae1.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/command-mode--ae6e3b3bda.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/extracting-the-api-log-information--784cd80dc5.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/fast-blending-override--24e45980d0.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/i-o-error-codes--8395bc0a79.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/input-address-space--bccc707ebd.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/loggable-data--1d84d20f20.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/loggable-data--32e18e73cc.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/output-address-space--48e70c200e.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/overview--ceecdb58fb.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/overview--fd3d039f4f.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/motion/wait-with-interpolation-overrides--65927020bb.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/buffer.md": [
+      "buffer"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/compiler_audit.md": [
+      "compiler_audit"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/cyclic.md": [
+      "cyclic"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/ecam.md": [
+      "ecam"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/event.md": [
+      "event"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/io.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/path.md": [
+      "path"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/pso.md": [
+      "pso"
+    ],
+    "wmx3_kb/grep_docs/guide/sdk37-compat/trigger.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/i-o-inputs--855dd5fa16.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/i-o-outputs--4d12e60412.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/overview--38cf4ebb35.md": [
+      "trigger"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/overview--cb91e50726.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/usage-examples--57f7069648.md": [
+      "io"
+    ],
+    "wmx3_kb/grep_docs/guide/trigger/wait-with-trigger-motion--313abc762d.md": [
+      "trigger"
+    ]
+  },
+  "superseded_samples": [
+    {
+      "source_block_sha256": "708418cab5d7bf2f4b0d62b637df3aaaa45b579b647516e310da4dcc2769112a",
+      "source_start_line": 3710,
+      "topics": [
+        "trigger"
+      ]
+    },
+    {
+      "source_block_sha256": "ea183698453384d1c37b75de50e17504c62df17119581f959dd5d0c75ffb6d24",
+      "source_start_line": 3767,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "bbcc024b9ac85933990293ec5d43c5df8fc34dc643abbc68db1c8855128f9c60",
+      "source_start_line": 3882,
+      "topics": [
+        "trigger"
+      ]
+    },
+    {
+      "source_block_sha256": "c2704e40c55502257db8434aff23af449e192314ae52ca4c332b3b3f9818c9e8",
+      "source_start_line": 3985,
+      "topics": [
+        "compiler_audit"
+      ]
+    },
+    {
+      "source_block_sha256": "cb992f6005a561b2d417cb235f1db042ebf89783dbce3baf74cdb6f230a9364f",
+      "source_start_line": 4027,
+      "topics": [
+        "compiler_audit"
+      ]
+    },
+    {
+      "source_block_sha256": "538d1cacc5d8f08977a098cb8a2e66c255bdb67e80d6c95a4048b159165a6469",
+      "source_start_line": 4122,
+      "topics": [
+        "compiler_audit"
+      ]
+    },
+    {
+      "source_block_sha256": "7f545ea980e6320251e65666b1ed5dfa0be353dc64cd0c94a808a10b39d423a9",
+      "source_start_line": 4213,
+      "topics": [
+        "trigger"
+      ]
+    },
+    {
+      "source_block_sha256": "6d5a7be386f74c3982a0fe8b72d2cc990de25d2adfa1fee34f11d152a841f273",
+      "source_start_line": 4264,
+      "topics": [
+        "trigger"
+      ]
+    },
+    {
+      "source_block_sha256": "52e1583db5c36bfa45f9ce9de65a5cd89c3a521cae58af1419c1932793dd2f36",
+      "source_start_line": 4316,
+      "topics": [
+        "compiler_audit"
+      ]
+    },
+    {
+      "source_block_sha256": "e284dc0d8498359faaf4c2145110e30eb4ae28a551d8cfe73cef59b93e8995b0",
+      "source_start_line": 7015,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "6c504c009a99472b3fd8edb1a39663728be3869fa4efa151f79eef0b94677347",
+      "source_start_line": 7087,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "3cbe48ac0a0e0f1fd97184ec5884fa42e61e6da46d13b7ad3571983ba475064e",
+      "source_start_line": 7137,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "ca1759b68b7c008b869e0c03914cb13d6bae2b6514227693371889b3036ea2d9",
+      "source_start_line": 7187,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "158c465e194e3f169aae6d3d411ba238c8e2c0b5f0801af10f33c47252ef801e",
+      "source_start_line": 7241,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "aaa4b68486f70722bbe3573eb96ce2670cd093eb1a158776efc2b698a4ecc3f9",
+      "source_start_line": 7291,
+      "topics": [
+        "ecam"
+      ]
+    },
+    {
+      "source_block_sha256": "31bc6da87cdfbb5ffb2ff64d77b5aab546432036c4537c4b48e86d3aeb761a80",
+      "source_start_line": 7343,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "a56de0858b9ad7d616a1115e0c70c6b7fabf0475d9c5c8c155dccdf1b1f0041b",
+      "source_start_line": 7412,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "bd859deaa08dce1d6fc2763ce2f0119de38e8da5b5304f77980ee871565cee8c",
+      "source_start_line": 7483,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "f200cc7cd277b8997d4b8d59595ee3c2019a0a145069514cf2045716696f3c4c",
+      "source_start_line": 7541,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "c33d372e1bc112b0d6cbc67438bceb9a75a305702b1e552fcb4c7b5263008bac",
+      "source_start_line": 7597,
+      "topics": [
+        "buffer"
+      ]
+    },
+    {
+      "source_block_sha256": "574d76231a870bc0cea035a4a6b1a820a425fb6f5109f5239ce24349288dab2c",
+      "source_start_line": 8543,
+      "topics": [
+        "buffer"
+      ]
+    }
+  ]
+}

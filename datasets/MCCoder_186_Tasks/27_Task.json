@@ -1,0 +1,5 @@
+{
+    "TaskId": 27,
+    "Instruction": "Write C++ code to start an absolute path interpolation for Axes 7 and 8 with a velocity of 1500. The path includes the following points to comprise a pentastar: (0.00, 0.00), (22.45, -69.10), (95.11, -69.10), (36.33, -111.80), (58.78, -180.90), (0.00, -138.20), (-58.78, -180.90), (-36.33, -111.80), (-95.11, -69.10), (-22.45, -69.10). Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

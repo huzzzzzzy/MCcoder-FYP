@@ -1,0 +1,12 @@
+{
+  "status": "used_in_completed_guided_recovery",
+  "guidance_injected": true,
+  "full_task_accepted": true,
+  "execution_ok": true,
+  "strict_passed": true,
+  "new_main_steps": 8,
+  "new_vm_submissions": 1,
+  "execution_evidence": "运行结果/M2/指导恢复/task49_guided_v3/final_verification.json",
+  "execution_evidence_sha256": "455e38ab33d12ac478e1a98863abcacd44966d66df2351d9a27010f5c10da3cc",
+  "current_training_dataset": "datasets/training_experience/manifest.json"
+}

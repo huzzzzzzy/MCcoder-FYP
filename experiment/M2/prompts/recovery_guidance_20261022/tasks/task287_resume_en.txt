@@ -1,0 +1,11 @@
+Task 287: Make one-shot options explicit; keep the connected Axis6-to-Axis5 event implementation
+
+RunTask already implements event ID5: Axis6 remaining time 500ms starts Axis5 toward absolute -400, while the source continues to 3500. Both use trapezoidal velocity 750, acceleration/deceleration 6000, and starting/ending velocities 0. Keep event-action detection, the shared bounded deadline, and 50ms final observation.
+
+Make the single-activation semantics explicit first. SetEvent currently receives only pId, input, output, and MotionEventId, without EventOption. A "one-shot" comment does not establish which defaults apply. Create EventOption with enable=false, singleShot=false, and disableAfterActivate=true, pass it as the fifth argument to the explicit-ID overload, and retain EnableEvent. The event is disabled after activation and explicitly removed after completion, matching EventRemovalGuard ownership.
+
+Monitoring source axis6 with disableIdleAxisTrigger=1 already supports enabling before source motion begins. Keep it. The output must remain StartSinglePos with target=-400; the main thread issues only Axis6's source move to 3500. Do not add an Axis5 command to bypass the event.
+
+The existing eventFired detection using action-axis non-Idle or posCmd change may remain. Sequential waits using the remaining deadline preserve the overall completion limit. Completion evidence should show action-axis -400 and source-axis 3500; printing target constants alone does not establish execution. Make the options explicit and check any necessary interface detail, then submit for the first time without rewriting connected helpers.
+
+Read the explicit-ID plus EventOption overload in wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md and EventOption/_overview.md.

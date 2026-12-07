@@ -1,0 +1,16 @@
+第111题：先提交已改好的枚举类型，再核对六段复合任务
+
+原会话24步、1次失败提交。最后报错来自CyclicSegment把CyclicBufferCommandType类本身当作枚举值类型，导致初始化项过多及类型转换失败；当前源码已在失败后改为CyclicBufferCommandType::T，尚未重新提交。先确认这一改动仍在，再尽快提交完整现有候选，不要重复修改已经修过的类型或重新搜索整个CyclicBuffer库。
+
+保留RunCyclicBufferMotion、RunPvtMotion、RunPtMotion、RunVtMotion、RunRelativeMoveMotion、RunSplineMotion六个步骤及其调用顺序。轴1的三条循环命令仍为绝对60/100cycles、相对+140/100cycles、绝对-100/200cycles；不能因remainCount短暂为0就关闭缓冲，应结合已添加命令实际执行、轴状态及最终-100确认完成后再关闭。
+
+PVT、PT、VT三组点列按题面完整保留，按接口对时间字段的定义处理题面的时刻，不要随意删掉time=0的点或把累计时刻误作每段时长。Axis5的相对+60、速度1400及之后Axis5/6五点三次样条都必须执行，不能为排除编译错误跳过其中一段。
+
+当前SplineProfileVelocity=155只是“约1.5秒”的速度估算，不能代替题面明确的总时1.5s。编译修复后应定向核对样条的定时/总时长接口，让完整五点对应规定总时长；起点坐标及前一个Axis5相对运动也要按绝对/相对接口语义衔接，不能误把前一步位置当新的零点。必要的buffer完成、停止和释放错误要保留。
+
+争取新增第2步前首次提交当前已修类型的版本，后续依真实反馈修复；不要把“枚举已改”当作六个运动步骤都已通过运行验证。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/CyclicBufferCommandType/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CyclicBuffer/CloseCyclicBuffer.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartCSplinePos.md

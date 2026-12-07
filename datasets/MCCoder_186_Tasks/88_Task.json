@@ -1,0 +1,5 @@
+{
+    "TaskId": 88,
+    "Instruction": "Write C++ code to set the positive direction BacklashCompensation for Axis 8. Backlash High and Backlash Low is 11 and 4. Distance High and Distance Low is 80 and 30. Then, Move it from 0 to the absolute position 122.6 at a speed of 2000. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Keep backlash compensation enabled throughout this move. The target 122.6 refers to the reported command position while compensation is enabled. Evaluate completion when the requested move has reached command position 122.6 and stopped, before any compensation cleanup. After successful completion, the program may disable backlash compensation as cleanup; leaving it enabled is also acceptable. A change in the reported command coordinate caused solely by disabling compensation during cleanup is outside the completed move's endpoint requirement. Cleanup must not issue an additional motion command.",
+    "Difficulty": 1
+}

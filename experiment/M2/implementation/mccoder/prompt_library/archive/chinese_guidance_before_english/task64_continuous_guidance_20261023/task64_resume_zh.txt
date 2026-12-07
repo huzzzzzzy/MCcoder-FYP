@@ -1,0 +1,34 @@
+第64题：接着当前24步会话，把已设计的连续42段路径真正写入并提交
+
+你正在接续最近一次新版第64题的会话。上一轮在24步预算结束时没有调用wmx3_submit，也没有编译或运行反馈。当前Program.cpp已设置Axes{4,5,2}、AdvancedMotion Wmx3Lib_adv{&Wmx3Lib}、CheckAdvancedMotion，以及<array>头文件，但TASK_MEMBERS和TASK_BODY仍为空。你第23步的推理已经设计了正反向段表、命令构造和等待流程；现在需要把这个方案落实到文件中。
+
+先解决你停下来的具体疑问：AxisSelection的正确文档路径是wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md，字段是int axisCount和int axis[constants::maxAxes]。设置axisCount=3，前3项依次为4、5、2即可。上轮读取wmx3Api/AxisSelection.md失败是路径错误，不是缺少这个类型；第24步的检索已经找到了正确位置。
+
+这次以当前新版题面为准：题面列出的9个圆弧点已经明确是圆弧经过点，直接作为对应圆弧的circleIntermediateTarget。原先关于“这些坐标是否应当作为圆心”的讨论已经由题面修订解决，不需要再推算另一组圆弧点。
+
+建议沿用你已经设计好的实现，把题面中的正向21段定义为一张段表，每段保存类型、目标点和圆弧经过点；同时从原点(0,0,0)开始，记录每段的起点。先依次写入正向21段，再按正向段索引20到0倒序生成21个反向段。每个反向段的目标是该正向段的起点，段类型和圆弧经过点保持，不能只把正向终点数组倒序复制。
+
+可以用两个局部关系检查自己的索引：反向第一段是从原点直线回到(0,0,-90)；下一段逆行原第20段圆弧，目标(0,10,-100)，经过(0,2.929,-97.071)。最后一个反向段沿原第1段直线回到原点。所有其余目标、段类型和经过点仍按题面逐项保留。
+
+命令类型使用AdvMotion::PathIntpl3DCommand，初始化整个对象，并按下面的结构填入数据：
+- axis[0]=4、axis[1]=5、axis[2]=2，坐标维度与这个顺序一致。
+- numPoints=42、enableConstProfile=1，全部42段共享profile[0]。
+- profile[0]为梯形轮廓，合成速度300，加速度和减速度各2000，整条路径起止速度0。已核对的构造入口是wmx3Api::Profile::SetupTrapezoidal(300.0,2000.0,2000.0,0.0,0.0)，也可以使用与其等价的明确字段设置。
+- type[段号]使用AdvMotion::PathIntplSegmentType::Linear或Circular；target和circleIntermediateTarget的下标顺序均为[坐标维度][段号]。
+- 保留原几何，enableAutoSmooth=0，不额外加入Pause段。
+
+在TASK_MEMBERS中补齐段表与构造辅助函数，再在TASK_BODY中真正调用它们。一次Wmx3Lib_adv.advMotion->StartPathIntpl3DPos(...)提交全部42段，交给CheckAdvancedMotion检查返回。正向21段与反向21段的交接处不另发运动命令、不等待停稳或停留，也不重新启动轮廓。
+
+命令成功启动后，用包含4、5、2三个轴的AxisSelection执行Wmx3Lib_cm.motion->Wait(&selection,timeoutMs)，并检查返回码，保持题目要求的有限有界完成等待。完成后至少保持最终停稳状态50ms，并通过已有CoreMotion/GetStatus辅助读取和报告三轴的posCmd、velocityCmd及opState，确认回到原点且为Idle。遇到必要命令失败或等待超时，报告具体错误并走模板已有的失败及停止清理路径，不要继续宣称任务完成。设备初始化、日志采集和全局清理沿用现有模板。
+
+目前关键接口与字段已经足够实现。请先把完整任务主体写入Program.cpp，确认辅助函数已在RunTask中实际调用，然后用wmx3_submit取得真实编译运行反馈。需要时可以查文档，尤其是收到明确的类型或成员错误时做针对性核对；优先推进代码落盘和真实提交，避免让已形成的方案继续只留在推理中。若采用std::unique_ptr/std::make_unique，记得补<memory>；也可以选用合适的对象存储方式。
+
+必要时可直接读这些已确认的文档：
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplSegmentType.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/GetStatus.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md

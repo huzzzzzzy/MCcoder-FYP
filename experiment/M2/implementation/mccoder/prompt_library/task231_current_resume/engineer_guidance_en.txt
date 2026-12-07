@@ -1,0 +1,25 @@
+Revised task231: Continue from the 24-step retrieval stop, complete the code, and actually submit
+
+Continue the original Session for the current revised task231. Retain previously read documents and current Program.cpp. The previous 24 steps performed 17 read, 16 grep, 1 vector_search, and 1 edit; that edit only added array and memory headers. Axes remains empty, TASK_MEMBERS and TASK_BODY are unimplemented, and wmx3_submit has not been called. Complete an executable implementation rather than investigating the entire WMX3 interface again.
+
+1. Concrete changes to the current file
+
+1) Set Axes in TASK_METADATA to {6,7,4}. This task adds no IO requirements. Keep template initialization, sampling, logging, cleanup, and error handling.
+2) In TASK_MEMBERS, represent the task's 18 forward segments using simple structures with start, end, center, normal, and arc direction. Preserve every geometric value in the current task. Generate 18 reverse segments by traversing the forward array backward: exchange starts/ends, keep arc centers, radii, and normals, and reverse only angular direction.
+3) Combine them into 36 segments in one PathIntpl3DCommand. Documented fields are axis[coordinate dimension], type[segment], target[coordinate dimension][segment], and circleIntermediateTarget[coordinate dimension][segment]. Do not swap target's indices.
+4) circleIntermediateTarget is a point on the arc, not the center. For this task's 90-degree arcs, use radius r=S-C, unit normal n, and signed sweep theta to compute C+r*cos(theta/2)+(n cross r)*sin(theta/2). For reverse traversal, calculate from the new start with a negative sweep; do not also reverse the normal.
+5) Set numPoints=36, enableConstProfile=1, and enableAutoSmooth=0. Use wmx3Api::Profile/Profile, ProfileType::Trapezoidal, velocity=260, acc=2000, dec=2000, startingVelocity=0, endVelocity=0. The documentation says enableConstProfile=1 uses only profile[0], so populate that element. Do not search for AdvMotion::Profile.
+6) In RunTask, create or bind the AdvMotion interface as in the previously read 3D example and call StartPathIntpl3DPos once. Do not split it into two 18-segment starts or insert Stop, Pause, sleep, or a profile restart at the forward/reverse junction.
+7) Use the confirmed Motion::Wait(AxisSelection*, unsigned int) overload for axes 6,7,4 with a finite timeoutMs and check its return code. After completion, check all three command positions return to 0 and retain at least 50ms final observation. Reuse GetAxisStatus, CheckCoreMotion, and CheckApi instead of looking up another status/error-string interface. Keep taskSucceeded=true only after required commands, completion waiting, and final-state checks succeed.
+
+2. Priorities for continuation steps
+
+Existing interface information is sufficient to begin. Make one targeted read to identify the current replacement regions, then focus on Axes, TASK_MEMBERS, and TASK_BODY. Aim to call the first wmx3_submit before additional step6. This goal does not permit omitting behavior or submitting an empty template.
+
+If an interface detail actually blocks implementation, consult the relevant field/signature in these confirmed pages, spending at most two steps before returning to code. Stop repeated library-wide grep, repeated StartPathIntpl3DPos searches, and full-template rereads:
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md (bounded wait is overload2)
+
+After the first submission, make targeted repairs from actual compilation/runtime feedback and resubmit. Search again only for specific unknown fields exposed by feedback. Natural-language self-checks or completion statements do not replace wmx3_submit; without a successful tool result, do not claim compilation/runtime success. Do not remove any of the 36 segments, change log sampling, or suppress errors to obtain success.

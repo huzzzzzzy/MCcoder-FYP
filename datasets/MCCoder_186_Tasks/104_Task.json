@@ -1,0 +1,5 @@
+{
+    "TaskId": 104,
+    "Instruction": "Write C++ code that moves Axis 2 to position 80 with a speed of 900, and an end velocity of 800, then moves it to 100 with a start velocity of 800. Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration.",
+    "Difficulty": 2
+}

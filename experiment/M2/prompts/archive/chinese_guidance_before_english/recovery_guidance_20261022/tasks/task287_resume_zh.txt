@@ -1,0 +1,11 @@
+第 287 题：明确 one-shot 选项，保留已接通的 Axis6→Axis5 事件实现
+
+当前RunTask已经有完整主线：事件ID5，Axis6剩余500ms时启动 Axis5 到绝对-400；随后源轴继续到3500；两轴梯形速度750、加减速6000、起止0。现有事件动作观察、共享有限deadline和50ms末态保留可以沿用。
+
+优先把事件的一次性语义明确写出来。当前 SetEvent 只传了 pId、输入、输出和 MotionEventId，没有显式传 EventOption，代码注释“one-shot”本身不能说明采用了哪个默认选项。建议创建 EventOption，enable=false、singleShot=false、disableAfterActivate=true，并作为第五个参数传入指定ID的重载；然后保留当前 EnableEvent。这样触发后禁用、完成后显式RemoveEvent，EventRemovalGuard的生命周期也一致。
+
+输入里监控源轴6、disableIdleAxisTrigger=1 已正确表达“启动前先使能事件”的要求。保持这个安排。输出必须仍是 StartSinglePos 且 target=-400，主线程只发 Axis6 到3500的源运动，不能补一条Axis5运动命令来绕过事件。
+
+现有 eventFired 用动作轴非Idle或 posCmd变化来判断，可保留；按剩余deadline依次等两个轴，也能保持整体完成期限。完成说明里应能看到动作轴-400与源轴3500，单纯输出目标常量不代表真实执行。先完成选项明确化和必要接口核对，再首次提交，不重写已接通的辅助函数。
+
+精确查看 wmx3_kb/grep_docs/api/wmx3Api/EventControl/SetEvent.md 的指定ID＋EventOption重载，以及 EventOption/_overview.md。

@@ -1,0 +1,5 @@
+{
+    "TaskId": 22,
+    "Instruction": "Write C++ code to start an absolute linear interpolation for Axes 2 and 4 to position (-100, -50) with a velocity of 800 using a Jerk Limited profile with Acc as 8000 and jerkAcc as 20000. Match the deceleration to the specified acceleration; both are 8000 axis units per second squared. Match the deceleration jerk limit to the specified acceleration jerk limit; both are 20000 axis units per second cubed. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

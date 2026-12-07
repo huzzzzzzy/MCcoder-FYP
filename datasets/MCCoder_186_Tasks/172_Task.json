@@ -1,0 +1,5 @@
+{
+    "TaskId": 172,
+    "Instruction": "Write C++ code to move Axis 1 to the position 10 and -10 and 10 and -10 and 10 and -10 and 10 and -10 and0 at a speed of 1000 , accTimeMilliseconds of 50ms,decTimeMilliseconds of 50ms,starting Velocity of 0,and end Velocity of 0, using a TimeAccSCurve profile.",
+    "Difficulty": 1
+}

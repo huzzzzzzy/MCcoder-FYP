@@ -1,0 +1,5 @@
+{
+    "TaskId": 58,
+    "Instruction": "Write C++ code to Execute a total time(1.5s) cubic spline of Axis 8 and Axis 9 with the points: (0, 0), (25, 50), (50, 0), (75, -50), (100, 0).",
+    "Difficulty": 1
+}

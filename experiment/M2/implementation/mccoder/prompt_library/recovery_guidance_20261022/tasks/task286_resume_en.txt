@@ -1,0 +1,11 @@
+Task 286: Remove event options from the wrong structure; preserve the existing two-axis flow and waits
+
+Event 4 already monitors Axis5 remaining time 450ms and starts Axis4 toward absolute -380, while the source moves to 3300. Velocity is 700, acceleration/deceleration 6000, and starting/ending velocities 0. WaitForEventOutput, waits for both axes under one deadline, command-endpoint reporting, and ScopedEventRemoval already exist; retain them.
+
+First remove actionCommand.singleShot=0 and actionCommand.disableAfterActivate=1. actionCommand holds eventOutput.output.startSinglePos motion parameters, which do not document these members. singleShot and disableAfterActivate belong to EventOption. The later eventOption already correctly sets singleShot=false and disableAfterActivate=true and is passed to SetEvent. Delete the duplicate assignments on the motion object and retain the event-options object. There is no actual compilation result yet; these are priority checks identified from structure declarations.
+
+Keep disableIdleAxisTrigger=1 so enabling the event while Axis5 is stationary cannot trigger it. The main thread starts only source Axis5; the event starts action Axis4. ActionTarget=-380 is an absolute coordinate, not a relative move or positive value. Do not stop the source when the action begins; it must continue to 3300.
+
+The existing WaitForEventOutput observes non-Idle or posCmd movement from initial 0 and can detect a short action that has already finished. After both axes complete, remove event 4 normally and Release the guard; reserve guard cleanup for failure. FinalStateHoldMs=100 satisfies at least 50ms and need not become exactly 50ms.
+
+After fixing member ownership, check axis mapping and profiles and make the first submission. Focus on EventOption/_overview.md and CoreMotionEventOutput/OutputFunctionArguments/StartSinglePos.md under wmx3_kb/grep_docs/api/wmx3Api/.

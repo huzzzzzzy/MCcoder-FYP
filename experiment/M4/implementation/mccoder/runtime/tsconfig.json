@@ -1,0 +1,4 @@
+{
+  "extends": "../../../../M2/implementation/mccoder/runtime/tsconfig.json",
+  "include": ["m2_plugin.ts", "experience_first.ts", "budget_state.ts", "tool_surface.ts", "test/**/*.ts", "vitest.config.ts"]
+}

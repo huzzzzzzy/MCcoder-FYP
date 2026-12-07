@@ -1,0 +1,5 @@
+{
+    "TaskId": 107,
+    "Instruction": "1. Write C++ code to move Axis 7 to position 220 with a speed of 1500; 2. set IO output bit 0.7 to 1, sleep for 0.2 seconds, then set it to 0; 3. start an absolute linear interpolation for Axes 7 and 9 to position (200, 50) with a velocity of 1200; 4. start an relative linear interpolation for Axes 7 and 9 to position (-100, 50). Use a Trapezoidal motion profile. Apply 10000 axis units per second squared during both acceleration and deceleration. Start the motion from rest and finish at zero velocity. Use the preceding absolute interpolation velocity of 1200 for the relative interpolation as well.",
+    "Difficulty": 3
+}

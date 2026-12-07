@@ -1,0 +1,33 @@
+Task 80 recovery continuation prompt (draft, not executed at preparation)
+
+Prerequisite: the runner has prepared an isolated recovery copy of this task's current code and explicitly permits calls in this round. Do not use the original M2 trajectory directory as an overwritable recovery workspace.
+
+Original task:
+Write C++ code to record and execute an API buffer with the following sequence: First, move Axis 3 to a target position of 111 at a speed of 1000. When the remaining time is 8 ms, move to the target position of 222 at a speed of 2000. Finally, when the remaining time is 9 ms, move to the target position of 333 at a speed of 3000. Use Trapezoidal profiles. For the three buffered moves, use acceleration and deceleration values of 1000, 10000, and 10000 axis units per second squared, respectively. Use starting velocities of 0, 1000, and 2000 and ending velocities of 1000, 2000, and 0, respectively, so adjacent moves remain velocity-continuous.
+
+State verified from the saved session:
+- The previous run exhausted 24 model Steps and ended blocked. Native wmx3_submit calls: 0. There is no compilation/runtime result.
+- The task body contains non-comment statements, but completeness and compilability are unverified.
+- First edit step: 22; last edit step: 24.
+
+Next priority for this task:
+The API Buffer implementation was written in steps22 through24. Check body/helper calls and recording-to-execution transitions while preserving required actions and velocity continuity. Make necessary fixes and submit for the first time instead of researching Buffer from scratch.
+
+General continuation guidance:
+Continue the current WMX3 C++ task. The previous run stopped because model steps were exhausted, before compilation or execution feedback. This does not mean the code failed to compile. Keep the current Program.cpp and confirmed interface information and continue the unfinished work.
+
+Identify the specific gap: whether the task body actually executes, helpers are connected, and required actions and waits are complete. Read relevant portions if necessary; do not reread the entire template or repeat searches when existing information is clear.
+
+If the task body is empty, first implement the full required behavior in Program.cpp and connect its entry point. Reuse helpers. Defining functions without calling them or substituting a simplified program that omits required actions is insufficient.
+
+If the body is already implemented, fix only concrete issues affecting compilation or task behavior. Focus searches on a specific gap, such as class ownership, overload arguments, or a structure field, then apply the answer. Do not let error-string formatting, repeated field checks, or style polishing keep delaying the first submission.
+
+Once the implementation covers the task and no known critical gap remains, call the currently registered native wmx3_submit tool with no arguments. It submits the Program.cpp actually saved on disk. Saying "completed" does not replace submission. You need not resolve every noncritical uncertainty before the first compilation and execution.
+
+If editing is needed, confirm the write succeeded before submitting. Independent tool operations may share a round; operations depending on a previous result belong in a later round.
+
+If submission returns a repairable compilation or runtime failure, locate and fix it using the actual feedback, then resubmit. Successful compilation and execution establish only those results. Do not invent a task-pass verdict or add unrequested actions, validation programs, or fixed endpoint conditions.
+
+Edit only Program.cpp in the current recovery workspace. ProgramTemplate.cpp is an optional read-only reference. Preserve motion parameters, action order, waits, timeouts, and resource cleanup; do not omit critical behavior to save time.
+
+The runner's actual remaining allowance governs model calls. This prompt does not add or reset budget. Continue only when the runner allows further calls. If budget or infrastructure still blocks progress, report the block without fabricating compilation or execution results.

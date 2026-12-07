@@ -1,0 +1,5 @@
+{
+    "TaskId": 166,
+    "Instruction": "Write C++ code to execute a PVT command for Axis 1 with points in the format (Position, Velocity, Time): (0, 0, 0), (50, 1000, 100), (100, 2000, 200), (200, 3000, 300), (300, 1000, 400), (200, 0, 500); Write C++ code to start an absolute linear interpolation for Axes 1 and 3 to position (100, 100) with a velocity of 1000; start a cubic spline motion command for Axes 8 and 9 with a total time of 1000ms to complete. The points are: (0, 0), (10, 10), (-20, -20), (30, 30), (-40, -40), (50, 50), (-60, -60), (70, 70), (-80, -80). Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

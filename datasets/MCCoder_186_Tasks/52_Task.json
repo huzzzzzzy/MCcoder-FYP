@@ -1,0 +1,5 @@
+{
+    "TaskId": 52,
+    "Instruction": "Write C++ code to execute a PVT command for Axis 2 using points in the format (Position, Velocity, Time): (-2i, 5i, 10i) for i from 0 to 9.",
+    "Difficulty": 2
+}

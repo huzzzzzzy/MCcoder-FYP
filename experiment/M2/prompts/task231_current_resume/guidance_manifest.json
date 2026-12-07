@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_ids": [
+    231
+  ],
+  "purpose": "Finish implementation and submit after observed retrieval-only budget exhaustion.",
+  "source_directory": "运行结果/M2/新版231重跑/runtime/deepseek-v4-flash-M2/task231",
+  "source_session_id": "m2-task231-8d54df36e0394a53af1689c61bdef55d",
+  "source_session_file": "运行结果/M2/新版231重跑/runtime/deepseek-v4-flash-M2/task231/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~65B0~7248231~91CD~8DD1-runtime-deepseek-v4-flash-M2-task231--/m2-task231-8d54df36e0394a53af1689c61bdef55d/session.jsonl",
+  "source_session_sha256": "1344ae7a4bdc46d29e462d314303d48b95adf1691e9e67365997eaed6c448ab0",
+  "source_program_sha256": "3360f420148863971715e080778d293630dc125debeca2cc91afa5d59e73780f",
+  "source_events_sha256": "77877017ade0349414317dd03617153eb99216feb59947e62b9ce8165ae09b24",
+  "current_task_file": "datasets/unified/231_Task.json",
+  "current_task_sha256": "70330c65ccc2e12f883a3ca4bde2ad54ed16cce4d3133d193228b0a43b2d5ac2",
+  "instruction_sha256": "178120b05fbb1b40bb6c1b15503fa79fa4baf784ef60e7c7b3668ff94f0c4f9e",
+  "guidance_basis": "Actual current instruction, raw Session/tool history, current source file and WMX3 API documentation.",
+  "api_evidence": {
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md": "43552b7e62d2d4bd9dc42d07d627f20412201258d1204dffc283d0cb2b6231e2",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md": "49facbbc408007f53d87c93f268fca297d64388d0c614d7f14f1f43d35f31276",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md": "a45fd3f8198329e86205c6400cb012230ca33a39ed0a0826713a9713b5feb6b1",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9"
+  },
+  "prior_main_steps": 24,
+  "prior_vm_submissions": 0,
+  "proposed_continuation": {
+    "preserve_same_session_id": true,
+    "preserve_prior_history": true,
+    "additional_step_limit": 24,
+    "cumulative_step_limit": 48,
+    "first_submission_target_new_step": 6
+  },
+  "external_verdicts_or_reference_solutions_in_prompt": false,
+  "language": "en",
+  "status": "english_translation_prepared_not_executed",
+  "prompt_sha256": "69e4110854bd8d082f3439b4d0c929e0a98a0d54e91bec5ee7936683478ed681",
+  "translation_source": "experiment/M2/prompts/task231_current_resume/engineer_guidance_zh.txt",
+  "translation_source_sha256": "63ad88b631b74ad54c55daa2973bc839a624ea7107e919e010b2edcb05ba8fca",
+  "guidance_injected": false,
+  "model_calls_for_translation": 0,
+  "vm_submissions_for_translation": 0,
+  "guidance_version": "task231-current-continuation-v1-en",
+  "updated_on": "2026-10-26",
+  "guidance_file": "experiment/M2/prompts/task231_current_resume/engineer_guidance_en.txt",
+  "guidance_sha256": "69e4110854bd8d082f3439b4d0c929e0a98a0d54e91bec5ee7936683478ed681",
+  "new_model_calls": 0,
+  "new_vm_submissions": 0,
+  "primary_training_sources_changed": false,
+  "old_guidance_preserved": true,
+  "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/task231_current_resume/guidance_manifest.json"
+}

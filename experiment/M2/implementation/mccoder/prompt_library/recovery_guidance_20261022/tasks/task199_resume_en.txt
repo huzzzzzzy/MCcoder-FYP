@@ -1,0 +1,13 @@
+Task 199: Keep the Output0.7 event flow; fix SDK types and event-option ownership first
+
+The implementation already raises Output0.7 for 40ms, enables event 1, lowers it for at least 40ms, waits for Axis8, and removes the event. Axes{8} and IOOutputs{{0,7}} are registered. Keep this structure and fix the specific issues identified in the source and interface descriptions.
+
+The code uses old spellings Io, IoEventInput, and CheckApi<Io>. Existing training compilation feedback indicates IO and IOEventInput in the current 3.7 SDK. Check and replace the SDK types and their nested enums, preserving your variable names and template types such as IoBitAddress. Zero-initialize the input, output, and EventOption structures. Explicitly set NotIOBit, Output source, byte=0, bit=7, and invert=0 so an uninitialized inversion flag cannot alter the trigger.
+
+Remove the assignments to startSingleMov.singleShot and startSingleMov.disableAfterActivate. These are EventOption settings; StartSingleMov describes the motion axis, displacement, and profile and does not document those members. Retain EventOption.singleShot=false and disableAfterActivate=true so the action triggers once and the event definition remains available for explicit RemoveEvent after motion completion.
+
+StartSingleMov.target must be relative displacement +120, not expectedPosition. The current start is 0, so equal numeric values conceal the semantic difference. expectedPosition=startCommandPosition+120 is appropriate for endpoint reporting, while the event command itself must use MoveDistance. Keep velocity 450, acceleration/deceleration 6000, and starting/ending velocities 0. Do not issue another Axis8 move from the main thread.
+
+Keep event creation during the high level, followed by the low transition. If a required readback in SetOutputBit fails, retain the explicit error or inability to confirm the level; do not silently proceed as if confirmed. Motion detection may also use command-position change to avoid missing a fast motion by checking only non-Idle. Preserve one bounded completion deadline, at least 40ms low, and at least 50ms final observation. Fix these local issues, then obtain the first actual compilation and execution feedback.
+
+Documents under wmx3_kb/grep_docs/api/wmx3Api/: CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md, CoreMotionEventOutput/_overview.md, EventOption/_overview.md, and IoEventInput/InputFunctionArguments/NotIOBit.md. The IO pages use older type spellings.

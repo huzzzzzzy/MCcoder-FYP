@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "deepseek": {
+      "adapter": "openai-compatible",
+      "api": "openai-completions",
+      "api_key_env": "COMPAT_API_KEY",
+      "base_url_env": "COMPAT_BASE_URL",
+      "default_model": "deepseek-v4.1-flash",
+      "models": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4-flash",
+        "deepseek-v4-pro"
+      ],
+      "reasoning": "high",
+      "reasoning_efforts": {
+        "off": null,
+        "low": "low",
+        "high": "high",
+        "max": "max"
+      },
+      "compat": {
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsStrictMode": false,
+        "supportsReasoningEffort": true,
+        "requiresReasoningContentOnAssistantMessages": true,
+        "thinkingFormat": "deepseek",
+        "maxTokensField": "max_tokens"
+      }
+    }
+  }
+}

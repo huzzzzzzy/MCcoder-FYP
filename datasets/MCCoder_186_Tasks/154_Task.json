@@ -1,0 +1,5 @@
+{
+    "TaskId": 154,
+    "Instruction": "Write C++ code to move Axis 1 to the position 101 at a speed of 1000 using a SCurve profile; move axis 2 to 202 using Parabolic profile; move axis 3 to 303 using Trapezoidal profile; move axis 4 to 404 using Sin profile; move axis 5 to 505 using AdvancedS profile; move axis 6 to 606 using TimeAccJerkRatio profile. Use velocity 1000 and zero boundary velocities for every move. For Axes 1 through 4, use equal acceleration and deceleration of 10000. For Axis 5, also use equal acceleration and deceleration of 10000 and equal jerk ratios of 0.5. For Axis 6, use equal acceleration and deceleration times of 50 milliseconds and equal jerk ratios of 0.5.",
+    "Difficulty": 3
+}

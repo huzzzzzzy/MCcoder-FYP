@@ -1,0 +1,5 @@
+{
+    "TaskId": 3,
+    "Instruction": "Write C++ code to move Axis 3 to the position 88.8 at a speed of 1200, using an trapezoidalMaT profile with moving average time as 50ms. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

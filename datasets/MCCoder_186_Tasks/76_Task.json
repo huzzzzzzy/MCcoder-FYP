@@ -1,0 +1,5 @@
+{
+    "TaskId": 76,
+    "Instruction": "Write C++ code to establish a Periodic type E-CAM motion for master Axis 5 and slave Axis 4. Move Axis 5 to -400 with a velocity of 2000. Then set up an E-CAM table with the pairs (-100, 100), (-50, 150), (0, 100), (50, 50), and (100, 100) and start the E-CAM motion. Finally, move Axis 5 to 800. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use the master-axis command position as the E-CAM source and do not use a clutch. Reuse the stated velocity of 2000 axis units per second for the final move to 800.",
+    "Difficulty": 1
+}

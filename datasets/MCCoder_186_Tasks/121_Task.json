@@ -1,0 +1,5 @@
+{
+    "TaskId": 121,
+    "Instruction": "Write C++ code to move Axis 1 to the position 101 at a speed of 1000 using a SCurve profile; move axis 2 to -202 using Parabolic profile; move axis 3 to 303 using TimeAccAdvancedS profile; move axis 4 to -404 using JerkLimitedFixedVelocityS profile; For Axis 1, use equal acceleration and deceleration of 10000 and zero boundary velocities. For Axis 2, also use velocity 1000, equal acceleration and deceleration of 10000, and zero boundary velocities. For Axis 3, use velocity 1000, equal acceleration and deceleration times of 50 milliseconds, equal jerk ratios of 0.5, and zero boundary velocities. For Axis 4, use velocity 1000, equal acceleration and deceleration of 10000, equal jerk limits of 11000 axis units per second cubed, and zero boundary velocities.",
+    "Difficulty": 3
+}

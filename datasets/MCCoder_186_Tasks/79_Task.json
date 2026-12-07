@@ -1,0 +1,5 @@
+{
+    "TaskId": 79,
+    "Instruction": "Write C++ code to establish a Repeat type E-CAM motion for master Axis 6 and slave Axis 3. On the WMX3 evaluation configuration, one encoder pulse equals one Axis 6 user-angle unit, so configure single-turn mode with an encoder count of 360 for the physical range 0 to 360 degrees. Use MasterCommandPos as the E-CAM source and no clutch. Set up the table with the pairs (0, 125), (50, 75), (100, 150), (150, 100), and (200, 180), start the E-CAM, then command Axis 6 from 0 to the absolute multi-turn target 1500 at a speed of 1000. Wait for completion, stop the E-CAM, and restore the temporary single-turn setting. The expected single-turn phase after 1500 degrees is 60 degrees. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

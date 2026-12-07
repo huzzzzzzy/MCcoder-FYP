@@ -1,0 +1,14 @@
+{
+  "guidance_version": "task229-en-v2-20261101",
+  "language": "en",
+  "status": "prepared_for_future_use_not_injected",
+  "scope": "Original 24-step checkpoint continuation",
+  "previous_source": "experiment/M2/prompts/training_remaining3_guidance/task229_resume_en.txt",
+  "previous_sha256": "8c0eeaf0d94a61128613d8eb8043df9bb97e7fc9388a128b4665370fdb26d3ff",
+  "current_source": "experiment/M2/prompts/training_remaining3_guidance/task229_resume_en_v2.txt",
+  "current_sha256": "964c37d88696999599e1726daf6ab82213ac5c400cab154ef4feca13e8a6a412",
+  "reason": "Add Windows max/min macro compatibility, preserve geometry checks and the original bounded timeout.",
+  "validation_evidence": "run_results/M2/english_guided/task229_compatibility_fix_20261101/verification.json",
+  "validation_scope": "One-expression host patch was compiled/run and strictly scored; revised guidance itself has not been model-tested.",
+  "new_model_calls": 0
+}

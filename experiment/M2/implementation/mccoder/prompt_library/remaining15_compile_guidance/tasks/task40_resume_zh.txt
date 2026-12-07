@@ -1,0 +1,14 @@
+第40题：保留两段目标，修正不可用的触发命令类型
+
+原会话24步、1次提交，编译明确报告Motion::TriggerPosCommand不存在。RunTask中普通Motion::PosCommand已用于首段，后段却声明为TriggerPosCommand，并假定内部有trigger成员；先集中修复这个接口表达，不要重复换几个相近的未确认类型名。
+
+保留Axis0先以600到绝对-66.6，再在RemainingTime=100ms时以1000转向绝对+66.6；两段均为梯形，加减速度10000，题面起止速度要求保留。触发轴仍为Axis0，triggerValue仍为100，不能改成等待首段完成后再执行第二段，也不能用主线程sleep(100ms)模拟剩余时间条件。
+
+优先以现有Motion::PosCommand和独立Trigger表达后段，再按当前可用声明将触发条件绑定到命令并启动。具体绑定方法或重载尚未在本次静态审阅中确认，须在已读接口资料或后续真实编译反馈中定点确认；不得把猜测出的成员名当作已知API，也不要沿用已证实不存在的TriggerPosCommand。
+
+保留有界完成等待，并核对Axis0实际完成的是+66.6目标；后段仍等待触发时不能因暂时Idle而提前宣布成功。争取新增第4步前在完整任务程序上提交，后续只围绕编译反馈修复触发绑定。
+
+定向资料入口（按需查具体字段，不重复通读）：
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md

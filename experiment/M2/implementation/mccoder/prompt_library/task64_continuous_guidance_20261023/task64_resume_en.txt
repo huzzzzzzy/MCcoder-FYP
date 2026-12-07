@@ -1,0 +1,34 @@
+Task 64: Continue the current 24-step session, implement the planned continuous 42-segment path, and submit
+
+You are resuming the latest session for the revised task64. The previous 24-step budget ended without wmx3_submit or compilation/runtime feedback. Program.cpp already has Axes{4,5,2}, AdvancedMotion Wmx3Lib_adv{&Wmx3Lib}, CheckAdvancedMotion, and <array>, but TASK_MEMBERS and TASK_BODY remain empty. Your step23 reasoning already planned the forward/reverse segment table, command construction, and waits. Implement that plan in the file now.
+
+Resolve the specific question at the stop point: the correct AxisSelection document is wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md. Its fields are int axisCount and int axis[constants::maxAxes]. Set axisCount=3 and the first three entries to 4,5,2. Failure to read wmx3Api/AxisSelection.md was a path error, not absence of the type; the step24 search found the correct location.
+
+Use the revised task statement. Its 9 arc points are explicitly points on the arcs and should directly populate circleIntermediateTarget. The task revision has resolved the earlier question of whether these coordinates are centers; do not derive a different set of points.
+
+Keep the implementation you already planned. Store the 21 forward segments in a table containing type, target, and arc intermediate point, and accumulate each segment's start from (0,0,0). Fill the forward 21 segments, then generate 21 reverse segments for forward indices 20 down to 0. Each reverse target is the corresponding forward start; keep type and intermediate point. Do not merely reverse the forward endpoint array.
+
+Check two local indexing relationships: the first reverse segment is a line from the origin to (0,0,-90); the next traverses original arc20 backward to (0,10,-100), through (0,2.929,-97.071). The final reverse segment follows original line1 back to the origin. Preserve every other target, type, and intermediate point from the task.
+
+Use AdvMotion::PathIntpl3DCommand, initialize the complete object, and fill it as follows:
+- axis[0]=4, axis[1]=5, axis[2]=2, with matching coordinate dimensions.
+- numPoints=42 and enableConstProfile=1; all 42 segments share profile[0].
+- Use a trapezoidal profile with resultant velocity 300, acceleration/deceleration 2000, and whole-path starting/ending velocities 0. The verified constructor is wmx3Api::Profile::SetupTrapezoidal(300.0,2000.0,2000.0,0.0,0.0); equivalent explicit field initialization is acceptable.
+- type[segment] is AdvMotion::PathIntplSegmentType::Linear or Circular. Both target and circleIntermediateTarget are indexed [coordinate dimension][segment].
+- Preserve geometry, set enableAutoSmooth=0, and do not add Pause segments.
+
+Implement the table and construction helpers in TASK_MEMBERS and actually call them from TASK_BODY. Submit all 42 segments through one Wmx3Lib_adv.advMotion->StartPathIntpl3DPos(...) call and check it with CheckAdvancedMotion. Do not issue another command, wait for rest, dwell, or restart the profile at the forward21/reverse21 junction.
+
+After successful start, use AxisSelection containing 4,5,2 with Wmx3Lib_cm.motion->Wait(&selection,timeoutMs), checking the return code and using a finite completion bound. Hold the final stopped state for at least 50ms. Use existing CoreMotion/GetStatus helpers to read/report posCmd, velocityCmd, and opState for all three axes, confirming origin and Idle. On a required-command failure or timeout, report the specific error and follow the template's failure/stop cleanup path instead of claiming completion. Reuse existing initialization, logging, and global cleanup.
+
+The key interfaces and fields are sufficient to implement now. Write the complete task body to Program.cpp, ensure RunTask calls the helpers, then obtain actual feedback with wmx3_submit. Read documents as needed, particularly for concrete type/member errors. Prioritize saved code and actual submission rather than leaving the plan only in reasoning. If using std::unique_ptr/std::make_unique, add <memory>; another suitable object-storage arrangement is acceptable.
+
+Confirmed documents for targeted reading:
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntplSegmentType.md
+wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md
+wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md
+wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotion/GetStatus.md
+wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md

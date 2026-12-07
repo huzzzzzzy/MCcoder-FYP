@@ -1,0 +1,5 @@
+{
+    "TaskId": 63,
+    "Instruction": "Write C++ code to execute an absolute position path interpolation motion command for Axis 3 and 6 with auto-smoothing and a velocity of 1000. Move to (-40, -30) with autoSmoothRadius 10, (10, -50) with autoSmoothRadius 20, (-40, -70) with autoSmoothRadius 30, (10, -90) with autoSmoothRadius 40, (-40, -110) with autoSmoothRadius 50, and (10, -130). Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "wmx3_function_knowledge_v1",
+  "sdk_version": "3.7",
+  "snapshot_sha256": "6a802a4d21596f5421dc7b5aa6d605b8872fc618b5730d268d96224f0705ce42",
+  "revision": "revisions/6a802a4d21596f5421dc7b5aa6d605b8872fc618b5730d268d96224f0705ce42",
+  "counts": {
+    "api": 1459,
+    "guide_documents": 447,
+    "examples": 158,
+    "functional_guides": 17,
+    "functions": 22,
+    "nodes": 2087,
+    "edges": 4449,
+    "source_files": 2065
+  },
+  "scope": "static_document_knowledge",
+  "files": {
+    "graph.sqlite3": "3a0bc777ed84ba0281721336a137189a0700f8f8e0817c1f4006a92b8123d954",
+    "graph.json": "e7b016b3db081d2ecdbafb7a69f44cea49f74fed8d4e7a3ec7ce7e85617eaff2"
+  },
+  "vectors": {
+    "matrix": "vectors/d0ebbbd498221a5399895e334c605ade471300ab222f61441e37f58a7b601d53.npy",
+    "matrix_sha256": "d0ebbbd498221a5399895e334c605ade471300ab222f61441e37f58a7b601d53",
+    "rows": "vectors/a5c98c3702cdb6cb9f2525bd4673c929f727e91b3e299013c81bac14651486fa.json",
+    "rows_sha256": "a5c98c3702cdb6cb9f2525bd4673c929f727e91b3e299013c81bac14651486fa",
+    "count": 2074,
+    "dimension": 3072,
+    "model": "text-embedding-3-large",
+    "query_endpoint": "https://api.openai-proxy.org/v1/embeddings",
+    "source_manifest_sha256": "54d193ffa787abb91bf529d749a44d8fc7fb0b45f1807f3b0ec3abaac3f8f547",
+    "reused": true,
+    "document_embedding_calls": 0
+  },
+  "classification": "Functional placement is navigation metadata; source content remains authoritative."
+}

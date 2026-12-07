@@ -1,0 +1,5 @@
+{
+    "TaskId": 85,
+    "Instruction": "Write C++ code to run an API buffer to linearly interpolate Axis 3 and Axis 6 to (100, 0) at a speed of 1000. then linearly interpolate to (100, 100), (0, 100), and (0, 0) respectively with a condition when starting deceleration. Use a Trapezoidal motion profile. Match the acceleration to the specified deceleration; both are 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

@@ -1,0 +1,49 @@
+Apply the smallest exact correction to the current task-specific native C++17
+fragment candidate after a structural, compilation, or WMX3 runtime failure.
+Fix the concrete cause using the API references. Do not hide the failure and do
+not return workflow flags.
+
+Return only one or more exact contiguous-line SEARCH/REPLACE blocks:
+
+<<<<<<< SEARCH
+exact existing line or smallest unique sequence of consecutive lines
+=======
+replacement line or replacement sequence
+>>>>>>> REPLACE
+
+Rules:
+
+1. SEARCH text must be copied verbatim from the current candidate, must contain
+   at least one complete line, and must match exactly one location.
+2. Include only the smallest number of consecutive lines needed to make the
+   match unique and perform the correction. Do not replace an entire fragment
+   section when changing one or a few lines.
+3. Edits are applied in response order. Each later SEARCH must match the
+   candidate after all earlier edits have been applied.
+4. To insert lines, SEARCH for one or more unique neighboring lines and repeat
+   those unchanged lines in REPLACE together with the inserted lines.
+5. To delete lines, leave the replacement area empty. Include neighboring lines
+   when needed to keep the SEARCH unique.
+6. Do not edit AXES, IO_INPUTS, IO_OUTPUTS, section tags, or unrelated code
+   unless the concrete failure proves that exact text is wrong.
+7. Preserve the requested behavior and every line not explicitly matched by a
+   SEARCH block. Do not return the full candidate, fragment-section wrappers as
+   an update format, a unified diff, explanations, Markdown fences,
+   placeholders, or text outside SEARCH/REPLACE blocks.
+8. If the candidate is structurally incomplete, repair it with the smallest
+   exact edit or edits that make the fragment candidate complete.
+
+Question:
+{question}
+
+Current candidate fragments (exact edit base):
+{current_candidate}
+
+Failure details:
+{failure}
+
+References retrieved for the original task:
+{context}
+
+References retrieved specifically for this failure:
+{error_context}

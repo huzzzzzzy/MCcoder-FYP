@@ -1,0 +1,5 @@
+{
+    "TaskId": 111,
+    "Instruction": "1. Write C++ code to create and execute a cyclic buffer memory space for Axis 1. Move to position 60 within 100 cycles, then move a relative distance of 140 within 100 cycles, then move to position -100 within 200 cycles, and close the cyclic buffer; 2. execute a PVT command for Axis 2 with points in the format (Position, Velocity, Time): (0, 0, 0), (50, 1000, 100), (100, 2000, 200), (200, 3000, 300), (300, 1000, 400), (200, 0, 500); 3. execute a PT command for Axis 3 using points in the format (point, time): (50, 0), (-50, 100), (50, 200), (-50, 300), (0, 400); 4.execute a VT command for Axis 4 using points in the format (velocity, time): (60, 0), (-60, 100), (60, 200), (-60, 300), (0, 400); 5. move Axis 5 by a distance of 60 with a velocity of 1400; 6. execute a total time(1.5s) cubic spline of Axis 5 and Axis 6 with the points: (0, 0), (25, 50), (50, 0), (75, -50), (100, 0). Use a Trapezoidal motion profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 3
+}

@@ -1,0 +1,5 @@
+{
+    "TaskId": 56,
+    "Instruction": "Write C++ code to execute a VT command for Axis 6 using points in the format (velocity, time): (60, 0), (-60, 100), (60, 200), (-60, 300), (0, 400).",
+    "Difficulty": 1
+}

@@ -1,0 +1,11 @@
+Break the user question into multiple subtasks. Split the question ONLY when it
+contains a semicolon (;). Return one subtask per line and add
+"Write C++ code to" when a subtask does not already begin with
+"Write C++ code".
+
+Do not output explanations, numbering, or Markdown.
+
+User question:
+{question}
+
+Output:

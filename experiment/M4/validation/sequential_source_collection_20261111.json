@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "protocol": "sequential_source_collection_v1",
+  "status": "offline_verified",
+  "environment": "conda test-2",
+  "verification": {
+    "new_source_collection_tests": 8,
+    "existing_m8_regressions": 40,
+    "total_unique_tests": 48,
+    "full_regression": "48 passed in 53.58s",
+    "final_source_check": "8 passed in 15.89s",
+    "real_models_called": false,
+    "real_embedding_endpoint_called": false,
+    "real_wmx3_device_used": false
+  },
+  "verified_behaviors": [
+    "documents-only cold start without a query embedding",
+    "fixed-order sequential source tasks with pinned pre-task memory",
+    "task two reads task one approved experience and code through native graph tools",
+    "successful and failed trace-only tasks remain searchable",
+    "distillation errors preserve trajectories without importing summaries",
+    "publication errors retain old snapshot and stop unsafe resume",
+    "same-plan committed-prefix resume; no deletion or budget reset of partial tasks",
+    "collected final library can initialize a separate formal online test",
+    "source collection rejects held-out task IDs and parallel workers"
+  ],
+  "preview": {
+    "task_ids": [
+      1,
+      9
+    ],
+    "mode": "preview",
+    "output_created": false,
+    "document_files": 1907
+  },
+  "entrypoint": "python -m experiment.M8.collect_trajectories",
+  "default_mode": "preview; --call-api is required to run models, embeddings and VM",
+  "historical_data_modified": false,
+  "code_sha256": {
+    "experiment/M8/collect_trajectories.py": "e9b0badc8e1960175240c0be7b813cf7d497a4a61ef16c071ff7761c42ff1af9",
+    "experiment/M8/implementation/mccoder/src/m8_experiment.py": "cdb7e3d6107c16fb53e3f4b71ae1a59814f4cab5d0fce4adb73d30a65b42cbe5",
+    "experiment/M8/implementation/mccoder/src/online_memory.py": "5fb81c7d8d21b62aba3899509e1d145ce1e2763cea57354bdcb9d6f348de4cb6",
+    "experiment/M8/implementation/mccoder/src/retrieval_history_vector.py": "99fabe64466e2322fa6888f1934d05e755e20d31881c99404ba065de4ff9ebc0",
+    "experiment/M8/implementation/mccoder/src/distilled_graph.py": "02c38f08478ad71b30cbafe9f48d63c67cac7be46544c87e78268720135b2e6e",
+    "experiment/M8/implementation/mccoder/src/experience_management.py": "bf33fab546764504cc229dd9eb80e7761dacd7900acaf063df67d871ed642ec1",
+    "tests/test_m8_source_collection.py": "c38c735b67b5cbc10da72215b671ddb81fe7215ed7f4892a0a03c37cd53acac3"
+  }
+}

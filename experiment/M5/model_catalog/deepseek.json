@@ -1,0 +1,7 @@
+{
+  "vendor": "DeepSeek",
+  "models": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro"
+  ]
+}

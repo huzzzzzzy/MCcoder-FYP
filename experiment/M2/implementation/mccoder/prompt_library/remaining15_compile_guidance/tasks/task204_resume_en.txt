@@ -1,0 +1,17 @@
+Task 204: Fix IO types and remove event options from motion-action parameters
+
+The Session used 24 steps and one submission. CheckIo, ReadTaskOutputBit, and RunTask use Io, while event input uses IoEventInput. The compiler also explicitly rejects relativeMove.singleShot and relativeMove.disableAfterActivate because StartSingleMov does not own those fields.
+
+Check and consistently use the available IO, IOEventInput, and nested enum declarations; existing training compilation evidence supports uppercase module types. Keep Wmx3Lib_Io as your variable and preserve the template's IoBitAddress. Delete the two assignments on relativeMove. Retain the already-correct EventOption.singleShot=false, disableAfterActivate=true, and its SetEvent argument. Motion parameters, event options, and event input are separate objects.
+
+Keep Output 1.4, event ID 6, Axis 0 relative -220, velocity 700, acceleration/deceleration 6000, and Trapezoidal zero starting/ending velocities. Hold high for at least 40 ms, create/arm during high, then hold low for at least 40 ms. All IO reads/writes, event input, and logging must reference Output 1.4, not an input or a different bit.
+
+Preserve the initial-position-plus-distance check, observation of actual activation before Motion.Wait, RemainingWaitMilliseconds, and explicit RemoveEvent. Do not suppress arbitrary query/removal errors. The current 100 ms final observation satisfies the minimum 50 ms requirement and need not be changed to fit a fixed waveform.
+
+This is mainly a local type/member-ownership repair. Aim for a new submission within four steps. Use actual feedback to verify one -220 move and event removal; do not remove error checks or allow repeated activation to obtain a success marker.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Io/SetOutBit.md
+- wmx3_kb/grep_docs/api/wmx3Api/IoEventInput/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md

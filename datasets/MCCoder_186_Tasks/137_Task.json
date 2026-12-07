@@ -1,0 +1,5 @@
+{
+    "TaskId": 137,
+    "Instruction": "move axis 3 to 303 using TrapezoidalMAT profile; move axis 4 to 404 using ParabolicVelocity profile; move axis 5 to -505 using TimeAccAdvancedS profile; move axis 6 to -606 using TwoVelocityTrapezoidal profile; move axis 7 to 707 using ConstantDec profile; For Axis 3, use velocity 1000, equal acceleration and deceleration of 10000, a moving-average time of 50 milliseconds, and zero boundary velocities. For Axis 4, use velocity 1000, acceleration time 50 milliseconds, deceleration time 150 milliseconds, equal jerk ratios of 0.5, and zero boundary velocities. For Axis 5, use velocity 1000, equal acceleration and deceleration times of 50 milliseconds, equal jerk ratios of 0.5, and zero boundary velocities. For Axis 6, use velocity 1000, second velocity 5000, equal acceleration and deceleration of 10000, and zero boundary velocities. For the Constant-Deceleration move on Axis 7, start at velocity 10000 and end at velocity 2000.",
+    "Difficulty": 3
+}

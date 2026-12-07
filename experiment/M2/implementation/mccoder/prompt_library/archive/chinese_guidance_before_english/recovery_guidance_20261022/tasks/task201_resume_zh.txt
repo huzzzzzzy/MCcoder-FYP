@@ -1,0 +1,13 @@
+第 201 题：明确“只触发一次但保留到最后删除”的事件生命周期
+
+当前代码已经覆盖 Output2.1、事件3、Axis10相对+160、速度550、加减速6000、起止0，以及高低各40ms、有限完成期限和末态50ms。先保留这些已有行为，处理类型兼容和删除逻辑。
+
+源码里的 Io/IoEventInput 是需要与当前3.7 SDK核对的旧名称，已有训练编译反馈支持使用 IO/IOEventInput。NotIOBit 输入中的 invert=0 是有文档依据的，应保留，ioSourceType 必须继续是 Output，地址始终为2.1。
+
+你把 eventOption.singleShot 设为 true，同时后面还要 RemoveEvent，然后把 GetEventOption 的任意失败解释为“事件已经自动删除”。EventOption 文档说明 singleShot=true 会在触发后清除定义；普通查询失败还可能是其他错误，不能都当成已清除。较直接的方案是 singleShot=false、disableAfterActivate=true，触发后禁用但保留定义，完成后正常 RemoveEvent；这样 Guard 的 Arm/Disarm 和异常清理也能保持清楚。如果保留自动删除策略，则必须只针对明确的“事件不存在”返回码处理，不能吞掉所有非零结果。
+
+相对动作保留 target=RelativeDistance=160。现有 motionStarted 通过非Idle或 posCmd-startPosCmd 变化识别动作，这比只观察瞬时运动状态更稳，可以保留。事件启用后再把 Output2.1 拉低；不要把 NotIOBit 换成输入端子的低电平，也不要额外手动给 Axis10 发运动命令。
+
+完成局部修改后直接提交。返回材料应能说明同一输出位的高→低变化及事件后的相对位移，而不是只打印“event fired”就认为已完成。
+
+文档：wmx3_kb/grep_docs/api/wmx3Api/EventOption/_overview.md、EventControl/RemoveEvent.md、IoEventInput/InputFunctionArguments/NotIOBit.md。

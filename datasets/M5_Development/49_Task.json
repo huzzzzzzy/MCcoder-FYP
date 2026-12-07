@@ -1,0 +1,5 @@
+{
+    "TaskId": 49,
+    "Instruction": "Write C++ code to execute a sequence of trigger motion functions and Wait. Move Axis 9 to position 180 with a velocity of 30, and trigger the velocity override to 60, 90, 60, and 30 respectively when the completed time is 700ms. Use a Trapezoidal motion profile. The acceleration and deceleration are both 1000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

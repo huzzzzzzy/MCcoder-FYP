@@ -1,0 +1,53 @@
+Task 49, engineering guidance v3: remove the blocking feedback gate and preserve the complete controller-triggered velocity sequence
+
+Continue from this task's latest saved Session and Program.cpp. The current candidate already compiles and runs on the installed SDK, but it does not establish the required complete motion behavior. This is a stronger, explicitly engineer-assisted repair of that candidate. Preserve the initialization, logging, task identity and complete conversation history.
+
+The concrete defect is in RunTriggeredVelocitySequence. After each triggered StartPos, the code calls WaitForTriggeredVelocity(overrideVelocities[index]). That helper polls actualVelocity for up to5000ms. The returned execution output shows all four polls timing out with actualVelocity still0. Each timeout returnsfalse, but the caller ignores it. The next command is consequently submitted several seconds too late, after the axis can already have reached180. This is a task failure even though the process returns0 and the endpoint is correct. This environment's observed actualVelocity field is not a reliable acknowledgment signal for this sequence; do not claim that a zero reading proves no commanded motion.
+
+Apply the following targeted correction first:
+1. Remove the call to WaitForTriggeredVelocity from the command-scheduling loop. Remove the helper and its now-unused constants if they have no other callers. Do not replace it with a shorter polling loop, a host sleep, an actual-position wait, or a new per-command velocity-settling gate.
+2. Keep the already compiled Motion::PosCommand plus TriggerEvents overload of StartPos. Keep one CompletedTime trigger event on Axis9, timeMilliseconds700.0, invert0, outputFunction TriggerMotion, and the initialized reserved field. The previous compiler accepted this API layout. Do not reintroduce the earlier incompatible StartPos(PosCommand*, Trigger*) call or namespace-detection templates.
+3. Start the ordinary position command to180 at velocity30 once. For each subsequent velocity60,90,60,30, copy the original position command, change only profile.velocity, and submit that command with the CompletedTime TriggerEvents descriptor. Every target remains180. Keep Trapezoidal, acc=dec=1000, and the specified starting/end velocity0.
+4. Between successive triggered commands, use the SDK's native MotionStartedOverrideReady WaitCondition. After the first three triggered commands, call the checked finite-time Wait on this condition, then queue the next triggered command immediately. After the fourth command, proceed directly to the checked final axis-idle Wait. Do not wait for axis idle between overrides.
+
+Here is the intended scheduling skeleton, adapted to the names and SDK overload already present in your candidate. This is a concrete engineer-provided implementation example; integrate it into the task function rather than adding a second test program:
+
+    Motion::WaitCondition overrideReady{};
+    overrideReady.waitConditionType =
+        Motion::WaitConditionType::MotionStartedOverrideReady;
+    overrideReady.axisCount = 1;
+    overrideReady.axis[0] = TaskAxis;
+
+    CheckCoreMotion(
+        Wmx3Lib_cm.motion->StartPos(&posCommand),
+        "StartPos initial position command");
+
+    const double velocities[] = {60.0, 90.0, 60.0, 30.0};
+    for (unsigned int index = 0; index < 4u; ++index) {
+        Motion::PosCommand next = posCommand;
+        next.profile.velocity = velocities[index];
+        CheckCoreMotion(
+            Wmx3Lib_cm.motion->StartPos(&next, &triggerEvents),
+            "StartPos triggered velocity override");
+        if (index + 1u < 4u) {
+            CheckCoreMotion(
+                Wmx3Lib_cm.motion->Wait(&overrideReady, OverrideReadyTimeoutMs),
+                "Wait MotionStartedOverrideReady");
+        }
+    }
+    CheckCoreMotion(
+        Wmx3Lib_cm.motion->Wait(TaskAxis, MotionCompleteTimeoutMs),
+        "Wait final axis idle");
+
+The meaning of the native wait is important. MotionStartedOverrideReady waits for the active motion to be started and overridable (or idle); trigger motion is not considered started until its trigger condition is satisfied. It is not an instruction to wait until actualVelocity equals a commanded velocity. Let the controller implement CompletedTime=700ms for each triggered command. Do not emulate these trigger times with sleeps or run all velocity changes as untriggered overrides.
+
+Retain final position180 and stopped-state checks, checked return codes, bounded native waits, and the normal collected command-position log. API errors and wait timeouts must propagate as errors. If you retain diagnostic prints, label commanded values as commands and observed values as observations; never print fabricated evidence that all velocity phases occurred. Do not add blocking diagnostic checks inside this timing-sensitive loop. The returned motion log will be checked offline after this Agent run to determine whether the complete velocity progression actually happened.
+
+Make this small, concrete change and submit the complete Program.cpp promptly through native wmx3_submit with no arguments. Use actual compile/runtime feedback for any authorized repairs. Do not rewrite the full template, add API signature probes, change the task parameters, alter logs, or search for reference programs. This guidance does not itself increase Steps or submissions; the runner grants the separate recorded continuation budget.
+
+Focused manual pages under wmx3_kb/grep_docs/api/wmx3Api/:
+- Motion/StartPos.md
+- Motion/Wait.md
+- Motion/WaitConditionType.md
+- TriggerEvents/_overview.md
+- TriggerEvent/TriggerEventInputFunctionArguments/CompletedTime.md

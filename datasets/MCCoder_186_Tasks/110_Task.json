@@ -1,0 +1,5 @@
+{
+    "TaskId": 110,
+    "Instruction": "1. Write C++ code to Record and execute an API buffer: move Axis 7 to position 150 and Axis 8 to position 180; 2. linearly interpolate Axis 7 and 8 to (191, 222) at a velocity of 1000 with acceleration and deceleration of 10000; 3. execute a trapezoidal profile type cubic spline for Axis 7 and Axis 8 with the points (0, 0), (25, -50), (50, 0), (75, 50), and (100, 0) at a velocity of 1600; 4. set IO output bit 3.1 to 1, wait 0.2 seconds, then set it to 0, repeating this cycle 5 times; Start the motion from rest and finish at zero velocity. For the initial Axis 7 and Axis 8 moves, use velocity 1000, equal acceleration and deceleration of 10000, and zero boundary velocities. For the linear interpolation and spline, also use equal acceleration and deceleration of 10000 and zero boundary velocities.",
+    "Difficulty": 3
+}

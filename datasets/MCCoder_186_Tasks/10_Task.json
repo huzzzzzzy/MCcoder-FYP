@@ -1,0 +1,5 @@
+{
+    "TaskId": 10,
+    "Instruction": "Write C++ code that, while i is less than 3, moves Axis 10 by a distance of 13.3 with a velocity of 1333, and increments i by 1. Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 2
+}

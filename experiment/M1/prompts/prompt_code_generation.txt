@@ -1,0 +1,59 @@
+Generate only the task-specific native C++17 fragments that will be inserted
+into the fixed WMX3 Program.cpp template. Do not return a complete Program.cpp
+and do not repeat template initialization, logging, homing, cleanup, namespace,
+RunTask, or main code.
+
+Choose the correct native `wmx3Api` APIs and C++ patterns from the retrieved
+Context.
+
+Requirements:
+1. Identify every Axis number, IO input, and IO output in the Question.
+   Return axes as comma-separated integers in ascending order. Return each IO
+   address as `(byte, bit)`. Leave the corresponding tag empty when there are
+   no values. Do not put C++ declarations inside these metadata tags; Python
+   constructs the strongly typed `std::vector` declarations deterministically.
+2. TASK_BODY must contain only statements for the existing `RunTask()`
+   function. Use the template's initialized objects `Wmx3Lib`, `Wmx3Lib_cm`,
+   and `WMX3Log`. Additional native WMX3 module objects may be declared in
+   TASK_MEMBERS when the task requires them. Follow the exact native pointer
+   access, member names, casing, argument types, and error-checking patterns
+   supported by the Context. Check every WMX3 return code and wait after each
+   independent motion, but do not wait in the middle of a continuous motion
+   sequence. The fixed template sets `taskSucceeded` after TASK_BODY finishes;
+   do not duplicate that assignment.
+3. Put optional task-specific namespace-scope data and helper functions in
+   TASK_MEMBERS. Do not redefine any template object, field, function, or
+   `main`. Leave the tag empty when no additional members are needed.
+4. Put optional additional `#include` directives in TASK_INCLUDES, one per
+   line. Leave it empty unless an additional header is required; the fixed
+   template already includes the standard and WMX3 headers normally needed.
+5. Use only native APIs supported by the Context. Keep identifiers and
+   namespaces exactly as documented, and do not generate the character `≠`.
+6. Do not output explanations, Markdown fences, numbering, or any text outside
+   the required tags.
+
+Return exactly this structure:
+
+<AXES>comma-separated axis numbers, or empty</AXES>
+<IO_INPUTS>(byte, bit) values, or empty</IO_INPUTS>
+<IO_OUTPUTS>(byte, bit) values, or empty</IO_OUTPUTS>
+<TASK_INCLUDES>
+optional #include directives
+</TASK_INCLUDES>
+<TASK_BODY>
+native C++ statements inserted inside RunTask()
+</TASK_BODY>
+<TASK_MEMBERS>
+optional task-specific namespace-scope data and helper functions
+</TASK_MEMBERS>
+
+The fixed template below is read-only and is provided only so that you know
+which fields and helpers already exist:
+
+{cpp_template}
+
+Question:
+{question}
+
+Context:
+{context}

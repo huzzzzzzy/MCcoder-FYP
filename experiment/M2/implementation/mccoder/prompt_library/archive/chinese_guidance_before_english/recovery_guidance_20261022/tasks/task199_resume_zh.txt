@@ -1,0 +1,13 @@
+第 199 题：保留 Output0.7 联动流程，先修 SDK 类型和事件参数归属
+
+这份实现已有“Output0.7拉高40ms→使能事件1→拉低至少40ms→等待Axis8→移除事件”的骨架，Axes{8} 和 IOOutputs{{0,7}} 也已登记。不要整段重写，先修几处已经能从源码和接口说明定位的问题。
+
+当前用了 Io、IoEventInput、CheckApi<Io> 等旧拼写。已有本训练集编译反馈表明当前3.7 SDK使用 IO、IOEventInput；针对 SDK 类型及其嵌套枚举核对替换，保留你自己的变量名和 IoBitAddress 等模板类型。输入结构、输出结构和 EventOption 都用零初始化，明确填上 NotIOBit、Output来源、byte=0、bit=7、invert=0，避免未初始化的反相标志改变触发条件。
+
+把 startSingleMov.singleShot 和 startSingleMov.disableAfterActivate 两处赋值移走。这两个是 EventOption 的选项，StartSingleMov 结构描述运动轴、位移和轮廓，文档没有这两个成员。可以保留 EventOption.singleShot=false、disableAfterActivate=true，使动作只触发一次且事件仍能在运动完成后显式 RemoveEvent。
+
+StartSingleMov.target 应表达相对位移+120，不是 expectedPosition。当前起点为0，两者数值相同会掩盖这个语义问题；expectedPosition=startCommandPosition+120 适合用于终点说明，事件命令自身仍填 MoveDistance。轮廓保持速度450、加减速6000、起止0。主线程不能再额外发一次 Axis8 移动。
+
+沿用当前高电平期间建事件、再拉低的顺序。SetOutputBit 中的必要读回若失败，要保留明确错误或不能确认状态的事实，不要静默按“已确认电平”推进。动作等待也可结合命令位置变化，避免只等一次非Idle而漏掉已很快完成的运动。保持一次有限完成期限、低电平至少40ms、末态至少50ms。先修上述局部点，再取得首次真实编译运行反馈。
+
+重点文档：CoreMotionEventOutput/OutputFunctionArguments/StartSingleMov.md、CoreMotionEventOutput/_overview.md、EventOption/_overview.md、IoEventInput/InputFunctionArguments/NotIOBit.md；均在 wmx3_kb/grep_docs/api/wmx3Api/ 下，IO页面使用旧版类型拼写。

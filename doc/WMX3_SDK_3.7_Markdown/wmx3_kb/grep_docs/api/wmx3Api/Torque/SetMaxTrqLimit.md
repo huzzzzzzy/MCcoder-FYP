@@ -1,0 +1,41 @@
+# wmx3Api::Torque::SetMaxTrqLimit
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: method family
+Owner: wmx3Api::Torque
+
+Aliases:
+- wmx3Api::Torque::SetMaxTrqLimit
+- SetMaxTrqLimit
+- WMX3APIFUNC SetMaxTrqLimit(int axis, double torque);
+- wmx3Api::Torque
+- Torque
+
+## Signatures
+
+```cpp
+WMX3APIFUNC SetMaxTrqLimit ( int axis , double torque )
+```
+
+## Documentation
+
+```cpp
+WMX3APIFUNC SetMaxTrqLimit ( int axis , double torque )
+```
+
+Source: classwmx3_api_1_1_torque.html#aa820e6d0493d56b3e93a0c74e5ef782c
+
+Set the maximum torque limit of an axis.
+
+Parameters [in] axis The axis to set the torque limit. [in] torque The maximum torque that the axis will apply, in units of %.
+
+Remarks
+
+This function sets the maximum torque output of an axis. The axis servo will only apply up to the maximum torque limit set using this function.
+
+See the discussion under Max Trq Limit for additional information regarding the parameter set by this function.

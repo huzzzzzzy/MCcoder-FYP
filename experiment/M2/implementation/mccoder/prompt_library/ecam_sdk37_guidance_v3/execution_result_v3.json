@@ -1,0 +1,52 @@
+{
+  "stage": "completed",
+  "run_directory": "运行结果/M2/指导恢复/ecam_guided_v3",
+  "summary_file": "运行结果/M2/指导恢复/ecam_guided_v3/summary.json",
+  "verification_file": "运行结果/M2/指导恢复/ecam_guided_v3/final_verification.json",
+  "task_results": [
+    {
+      "task_id": 75,
+      "execution_ok": true,
+      "strict_passed": false,
+      "new_steps": 10,
+      "new_submissions": 1,
+      "dtw_distances": {
+        "CMDPOS1": 0.0049999999999954525,
+        "CMDPOS2": 0.0
+      },
+      "endpoint_ok": true
+    },
+    {
+      "task_id": 77,
+      "execution_ok": true,
+      "strict_passed": true,
+      "new_steps": 11,
+      "new_submissions": 1,
+      "dtw_distances": {
+        "CMDPOS6": 0.0,
+        "CMDPOS9": 0.0
+      },
+      "endpoint_ok": true
+    },
+    {
+      "task_id": 78,
+      "execution_ok": true,
+      "strict_passed": false,
+      "new_steps": 15,
+      "new_submissions": 2,
+      "dtw_distances": {
+        "CMDPOS2": 0.026457513110621843,
+        "CMDPOS7": 0.0
+      },
+      "endpoint_ok": true
+    }
+  ],
+  "execution_pass_count": 3,
+  "strict_pass_count": 1,
+  "independent_semantic_review_calls": 0,
+  "source_preparation_manifest_preserved": true,
+  "new_main_steps": 36,
+  "new_compaction_calls": 3,
+  "new_vm_submissions": 4,
+  "reported_new_tokens": 1477878
+}

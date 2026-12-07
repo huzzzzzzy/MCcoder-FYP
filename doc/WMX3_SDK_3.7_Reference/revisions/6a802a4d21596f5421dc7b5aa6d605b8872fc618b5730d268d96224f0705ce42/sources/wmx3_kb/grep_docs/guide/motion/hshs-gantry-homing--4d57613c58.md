@@ -1,0 +1,41 @@
+# HSHS (Gantry Homing)
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+TOC: Motion Programming Guideline > Homing > Gantry Homing Home Types > HSHS (Gantry Homing)
+Scope: programming
+Source: _w_m_x_d_o_c__f_u_n_c__h_o_g__h_s_h_s__g_t.html
+
+## HSHS (Gantry Homing)
+
+The homing procedure depends on the value of the Gantry Homing Use Slave HS parameter.
+
+Use Slave HS | Procedure
+Disabled | The master axis will search for the home switch in the homing direction at the Fast Homing Velocity . After detecting the home switch, the axis stops and reverses direction to search for the falling edge of the home switch, and
+then moves and additional Homing Reverse Distance . Afterwards, the master axis will search for the home switch again at the Slow Homing Velocity . The master axis sets the feedback position on the cycle that the home switch was found as
+the home position. Each slave axis will set its feedback position at this time as the home position.
+Enabled | The master axis and slave axes will search for their home switch in the homing direction at the Fast Homing Velocity . After all home switches are found, the axes reverse direction and search for the falling edges of their home
+switches. After all falling edges are found, the axes move an additional Homing Reverse Distance in the reverse direction. Afterwards, the axes search for their home switch again at the Slow Homing Velocity . Each axis sets the feedback
+position on the cycle that its home switch was found as its home switch position. After all axes have found their home switch, synchronization is released and each axis moves to its own home switch position plus its Home Shift Distance .
+
+If the limit switch of any of the axes is triggered, all sync axes will reverse to find the falling edges of all home switches. Homing will continue only after the falling edges of all home switches have been found. (Also see Limit Switches
+During Homing .)
+
+If the home switch is on at the beginning of homing for one or more sync axes, and the Gantry Homing Use Slave HS parameter is enabled, all sync axes will reverse synchronously until all home switches are off. Then, an additional Homing
+Reverse Distance is traveled. Then, the axes will continue the normal homing procedure starting from the second home switch search. (Also see Home Switch is Initially On .)
+
+See Sync Homing for additional information regarding how to measure the appropriate values for the Home Shift Distance of each axis to minimize gantry skew.
+
+## State Diagram
+
+The following state diagram shows the Home States of this homing procedure.
+
+## State Diagram > Position Diagram
+
+The following position diagram shows an example of the motion of the master axis during this homing procedure.
+
+## State Diagram > Profile
+
+The following are the velocity and acceleration plots for the above example motion.

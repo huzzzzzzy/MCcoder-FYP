@@ -1,0 +1,5 @@
+{
+    "TaskId": 91,
+    "Instruction": "Write C++ code for a PSO of Axis4 with the Equal, PositiveDirection, and NegativeDirection comparison type and Channel 0, 1, 2 respectively. Interval position synchronization output parameters: a range start of 0, a range end of 30, and an interval of 5 with the position synchronization IO output point at 5.0, 5.1, 5.2. Move Axis 4 to 60, with a speed of 1000, and acceleration and deceleration are set to 10000. Use a Trapezoidal motion profile. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

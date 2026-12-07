@@ -1,0 +1,5 @@
+{
+    "TaskId": 109,
+    "Instruction": "1. Write C++ code to start an absolute path interpolation motion command for Axes 9 and 2 with a velocity of 1200. The path includes: Linear interpolation to (-50, -50), Clockwise circular interpolation to (-100, -100) with center at (0, 0), Linear interpolation to (50, 50), Counterclockwise circular interpolation to (-100, -100) with center at (0, 0); 2. start an absolute linear interpolation for Axes 9 and 2 to position (100, 200) with a velocity of 1000; 3. start a clockwise circular interpolation motion command for Axis 9 and 2, with a center position of (100, 100), an arc length of 180, and a velocity of 1200; 4. Move Axis 9 and 2 to (100, 200). Use a Trapezoidal motion profile. The acceleration and deceleration are both 10000 axis units per second squared. Start the motion from rest and finish at zero velocity. Use a velocity of 1000 axis units per second for the simultaneous final moves to (100, 200).",
+    "Difficulty": 3
+}

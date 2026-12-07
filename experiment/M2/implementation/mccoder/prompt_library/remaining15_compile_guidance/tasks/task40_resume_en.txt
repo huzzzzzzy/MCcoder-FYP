@@ -1,0 +1,14 @@
+Task 40: Preserve both absolute targets and replace the unavailable trigger command type
+
+The original Session used 24 steps and one submission. The compiler explicitly rejected Motion::TriggerPosCommand. The first move already uses Motion::PosCommand, while the second declares TriggerPosCommand and assumes an embedded trigger member. Repair this interface expression first; do not cycle through guessed type names.
+
+Preserve Axis 0 moving first to absolute -66.6 at velocity 600, followed by an absolute +66.6 command at velocity 1000 when RemainingTime reaches 100 ms. Keep Trapezoidal profiles, acceleration/deceleration 10000, and the requested starting/ending velocities. The trigger axis remains Axis 0 and triggerValue remains 100. Do not wait for the first move to finish or replace remaining-time triggering with a main-thread 100 ms sleep.
+
+Organize the second move using the existing PosCommand and a separate Trigger, then connect the condition using the binding interface or start overload actually supported by the available declarations. The exact replacement binding signature has not been certified in this static review. Confirm it through focused interface information or actual compilation feedback; do not present a guessed member as established API.
+
+Keep bounded completion waiting and verify the actual final +66.6 target. A temporarily idle axis while a command is waiting for its trigger does not establish completion. Aim to submit the complete task within four new steps, then focus on the concrete trigger-binding diagnostics.
+
+Focused documentation, only for the specific unresolved member:
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/StartPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Trigger/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/TriggerType/_overview.md

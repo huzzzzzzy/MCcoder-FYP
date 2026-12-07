@@ -1,0 +1,13 @@
+第 68 题：保留旋转路径配置，先修正完成判定和释放时机
+
+当前 RunPathInterpolationWithRotation 已经串起建缓冲、配置、设置单圈、加入五段、启动和释放。Axes{8,9,0,1}、旋转中心 (30,30)、Axis 0 每圈 encoderCount=360 都已写入，可以沿用。
+
+先改 WaitForRotationPathCompletion：当前代码在 Idle 且 executedCommandCount>=totalCommandCount 时直接成功，初始 0>=0 也可能满足；更明显的是，Idle 且未观察到 Executing 超过10秒后也直接 return。这个分支不能代表路径完成。完成应有本次五段已执行的依据，例如已加入5段、计数达到本次总数并进入 Idle，再等待相关轴运动结束；没有启动或没有完成应沿现有超时路径报错，不能把宽限期到时当成功。快速完成的运动不要求一定被轮询捕获 Executing，执行计数和最终状态同样可以支持完成。
+
+保留路径参数：8/9 为 XY，0 为旋转轴，1 为 Z；五段 Z 依次 25、50、75、100、125。每段梯形速度1000、加减速2000，角度修正梯形速度1000、加减速1800，所有起止速度为0。两段圆弧的 direction=1 与该旋转路径 API 的逆时针定义一致，不要套用普通圆弧命令的 clockwise=0/1 规则。
+
+centerPos 是该 API 的圆心字段，和3D路径的 circleIntermediateTarget 不同。保留原题给出的点位，先核对旋转路径坐标约定；若真实 SDK 按其坐标规则拒绝这些圆弧，明确记录几何输入问题，不擅自更改圆心或把它当成过点。加入路径后也不要再移动四个路径轴，文档说明这会让已定义路径失效。
+
+只有路径与相关轴真正完成后，再 FreePathIntplWithRotationBuffer，并恢复单圈配置。先完成这几处局部修正，再调用 wmx3_submit。
+
+文档落点：AdvMotion/PathIntplWithRotationStatus.md、PathIntplWithRotationCommandPoint.md、AddPathIntplWithRotationCommand.md，以及 Config/SetSingleTurn.md；都位于 wmx3_kb/grep_docs/api/wmx3Api/ 下。

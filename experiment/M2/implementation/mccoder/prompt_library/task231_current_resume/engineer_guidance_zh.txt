@@ -1,0 +1,25 @@
+第231题新版：从24步检索停点接续，完成代码并实际提交
+
+你继续的是当前新版第231题的原Session。保留此前已经读过的文档和当前Program.cpp。上轮24步中完成了17次read、16次grep、1次vector_search及1次edit；这次edit只加入了array、memory头文件。Axes仍为空，TASK_MEMBERS和TASK_BODY仍未实现，wmx3_submit尚未调用。当前需要完成可执行实现，不需要重新调查整套WMX3接口。
+
+一、先完成当前文件中的具体改动
+
+1. 将TASK_METADATA内的Axes配置为{6,7,4}；本题没有新增IO要求。保留模板的初始化、采样、日志、清理和错误处理。
+2. 在TASK_MEMBERS中用简单数据结构记录题面18段正向路径的起点、终点、圆心、法向及圆弧方向。完全沿用当前题面的几何数据，不省略中间段。再倒序遍历正向数组构造18段逆向：交换每段起终点，圆弧保留圆心、半径和法向，只反转角方向。
+3. 将两部分拼接为36段，填入一个PathIntpl3DCommand。字段按文档为axis[坐标维]、type[段号]、target[坐标维][段号]和circleIntermediateTarget[坐标维][段号]。不要把target的两个下标写反。
+4. 圆弧的circleIntermediateTarget是圆弧经过点，不是圆心。对于本题90度圆弧，可由起点半径r=S-C、题面单位法向n及有符号扫角θ计算中间点C+r*cos(θ/2)+(n×r)*sin(θ/2)。逆向从新的起点计算并使用负扫角；不要再同时翻转法向。
+5. 设置numPoints=36、enableConstProfile=1、enableAutoSmooth=0。共享轮廓使用wmx3Api::Profile／Profile，ProfileType::Trapezoidal，velocity=260、acc=2000、dec=2000、startingVelocity=0、endVelocity=0。文档说明enableConstProfile=1时仅使用profile[0]，填好该元素即可；不要寻找AdvMotion::Profile。
+6. 在RunTask中按此前已读过的3D示例创建或绑定AdvMotion接口对象，只启动一次StartPathIntpl3DPos。不要拆成两次18段启动，也不要在正反交接处加入Stop、Pause、sleep或重新启动轮廓。
+7. 使用已确认的Motion::Wait(AxisSelection*, unsigned int)重载，选择轴6、7、4，超时有限时长，并检查返回码。等待完成后检查三轴命令位置回到0，保留至少50ms末态观察。模板已有GetAxisStatus、CheckCoreMotion及CheckApi，不需要另查一套状态或错误字符串接口。只有必要命令成功、完成等待和末态检查成功后才保留taskSucceeded=true。
+
+二、接续步骤的优先级
+
+前面的接口资料已经足够开始实现。接续开始后只需一次定向读取确认当前待替换区域，随后集中完成Axes、TASK_MEMBERS及TASK_BODY，尽量在新增第6步前调用第一次wmx3_submit。这个步骤目标不允许省略题目行为或提交空模板。
+
+若确有阻塞实现的接口细节，优先在下列已确认页面定向读取对应字段或签名，最多用两步解决，随后返回写代码；停止重复全库grep、重复检索StartPathIntpl3DPos或重复读取完整模板：
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md
+- wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md
+- wmx3_kb/grep_docs/api/wmx3Api/Profile/_overview.md
+- wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md（有界等待为重载2）
+
+第一次提交后，根据真实编译或运行错误定点修改并重新提交。仅在反馈暴露具体未知字段时再检索该字段。不要以自然语言自查或“已完成”说明代替wmx3_submit；没有工具返回的成功结果就不能声称编译运行成功。不得删减36段路径、改动日志采样或屏蔽错误来取得成功状态。

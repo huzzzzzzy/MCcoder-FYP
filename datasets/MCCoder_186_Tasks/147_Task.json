@@ -1,0 +1,5 @@
+{
+    "TaskId": 147,
+    "Instruction": "Write C++ code to move Axis 22 to the position 120 at a speed of 1000 using a JerkRatioFixedVelocityS profile. Use equal acceleration and deceleration values of 10000 axis units per second squared. Use equal acceleration jerk ratio and deceleration jerk ratio values of 0.5. Start the motion from rest and finish at zero velocity.",
+    "Difficulty": 1
+}

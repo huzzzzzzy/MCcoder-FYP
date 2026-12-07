@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "task_ids": [
+    229,
+    230,
+    232
+  ],
+  "intended_use": "Append the corresponding task-specific prompt to a preserved copy of its current24-Step Session, with the actual question and Program.cpp. Additional budget must be explicitly configured by a future recovery runner.",
+  "source_inputs": {
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/execution_events.jsonl": "dc229dfb05dec9bea4c6ea9e33c46720563665643e710d40418c1292ffa0fc30",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/Program.cpp": "c72be0b0e9c094ef67668e0ecd72d654883faf55e7d57380c54aced201bb3781",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task229--/m2-task229-6ad21bac92c94abda59dfef5799843f0/session.jsonl": "edec57c290e66e5d1bbc5463c336175c299f6ca4b5bb4235ac17f9dd2d7c0b7b",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/result_final_failed.txt": "4ee0466e0f490557415b8565733b8663b28c52d1a4a494dd6245fb683c0a93a9",
+    "datasets/unified/229_Task.json": "6dc6e768463af98d33d2f32c9f188ea51baafd26d5788bbd721c2c7455bc727a",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/execution_events.jsonl": "756c3f635198e551758f89f7ed1cfc767f40ee3a454fe784c58b747f4cf8dd58",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/Program.cpp": "93396cc9313fe8f2984eeccaef531145a7d98a94f61c1945a4553152acbe275b",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task230--/m2-task230-e1d38cfa36224df1a2cf597a257ab5ad/session.jsonl": "bf9018d4844f9fd2e41ffcfca449d2ac536aafe5a9e5509b02322c3b909d98cf",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/result_final_failed.txt": "4ee0466e0f490557415b8565733b8663b28c52d1a4a494dd6245fb683c0a93a9",
+    "datasets/unified/230_Task.json": "0536b7f64c2aa6325e9f0a377a7bbdd3d8045b1fca7d876d908c52d94313cdff",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/execution_events.jsonl": "fc92e645b5207db2e33d04b9c0df76b0c51d5c0d3b3bb4563b4d57da4625f48f",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/ProgramTemplate.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/Program.cpp": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task232--/m2-task232-3c39ed6066c24859b523b55711c55f0e/session.jsonl": "c5ee8a3451ce868fba5fa40f076af145a967cc8384d82f06dd9d49e3203647ed",
+    "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/result_final_failed.txt": "4ee0466e0f490557415b8565733b8663b28c52d1a4a494dd6245fb683c0a93a9",
+    "datasets/unified/232_Task.json": "dbf91cf32590e8c1ce6bb9959ca58abcec1c8b9a10b3f4769b3bce43b3970be3"
+  },
+  "api_sources": {
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md": "251b30747f56b41e1e54642539e0e39ad087d70a52275ec4ca40e37d330d4ee9",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md": "ff793a4403cdfea61a9d1d5499fae08327700248d4e9c289e5ab8537a8e6eb37",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md": "43552b7e62d2d4bd9dc42d07d627f20412201258d1204dffc283d0cb2b6231e2",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md": "49facbbc408007f53d87c93f268fca297d64388d0c614d7f14f1f43d35f31276",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md": "23c9c0d80236b63364c397cb92a4d11df36dfb432001df337be35a11472e3cda",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md": "8bd1a0757435c957488440ce7de13f4b18938fe582a45a7b3b354dda63a419b0",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md": "e60b01918527b65da8e175a30c2f28940b0fa7e678685c825d8bd4cb6e6c9eac",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md": "635e317ce2e40736c872ff8b4e22bfc97a32a9dae5653f87029c6740c72aeb15",
+    "docs/wmx3/wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md": "83f6fc757a4a1df517822f2deffd35cbd114315f212142bac3b61ab3af36b698"
+  },
+  "reference_program_or_canonical_log_used": false,
+  "external_strict_or_semantic_verdict_used": false,
+  "guidance_version": "training-remaining3-engineer-v1-en",
+  "updated_on": "2026-10-26",
+  "status": "english_translation_prepared_not_executed",
+  "language": "en",
+  "task_specific_prompts": [
+    {
+      "task_id": 229,
+      "axes": [
+        4,
+        5,
+        2
+      ],
+      "velocity": 220,
+      "acceleration": 2000,
+      "deceleration": 2000,
+      "source_state": "complete_task_code_written_no_submission",
+      "next_action": "Change const AxisSelection to mutable selection for the documented Wait(AxisSelection*, unsigned int), retain existing geometry and submit.",
+      "session_id": "m2-task229-6ad21bac92c94abda59dfef5799843f0",
+      "source_session": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task229--/m2-task229-6ad21bac92c94abda59dfef5799843f0/session.jsonl",
+      "source_directory": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task229",
+      "source_main_steps": 24,
+      "source_tool_calls": 40,
+      "source_tool_counts": {
+        "read": 14,
+        "vector_search": 1,
+        "grep": 20,
+        "edit": 5
+      },
+      "source_wmx3_submissions": 0,
+      "task_body_empty": false,
+      "program_changed_from_template": true,
+      "program_anchors": [
+        {
+          "text": "const std::vector<int> Axes{4, 5, 2};",
+          "lines": [
+            59
+          ]
+        },
+        {
+          "text": "Vector3D ComputeArcIntermediate(",
+          "lines": [
+            657
+          ]
+        },
+        {
+          "text": "std::vector<PathSegment3D> BuildCompletePath() {",
+          "lines": [
+            796
+          ]
+        },
+        {
+          "text": "const AxisSelection axisSelection = MakePathAxisSelection();",
+          "lines": [
+            918
+          ]
+        },
+        {
+          "text": "    ExecutePathInterpolation();",
+          "lines": [
+            945
+          ]
+        }
+      ],
+      "source_task_file": "datasets/unified/229_Task.json",
+      "source_task_sha256": "6dc6e768463af98d33d2f32c9f188ea51baafd26d5788bbd721c2c7455bc727a",
+      "source_program_sha256": "c72be0b0e9c094ef67668e0ecd72d654883faf55e7d57380c54aced201bb3781",
+      "source_session_sha256": "edec57c290e66e5d1bbc5463c336175c299f6ca4b5bb4235ac17f9dd2d7c0b7b",
+      "api_documents": [
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "8c0eeaf0d94a61128613d8eb8043df9bb97e7fc9388a128b4665370fdb26d3ff",
+      "translation_source": "experiment/M2/prompts/training_remaining3_guidance/task229_resume_zh.txt",
+      "translation_source_sha256": "28dfccebdc9a8782851dc2b960701ee03959d3437b8000cecdfe974e5a1ec8af",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "task229_resume_en.txt",
+      "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/training_remaining3_guidance/guidance_manifest.json"
+    },
+    {
+      "task_id": 230,
+      "axes": [
+        5,
+        6,
+        3
+      ],
+      "velocity": 240,
+      "acceleration": 2000,
+      "deceleration": 2000,
+      "source_state": "axis_metadata_and_module_declared_task_sections_empty",
+      "next_action": "Preserve Axes and Wmx3Lib_adv; write segment construction and real RunTask invocation before submission.",
+      "session_id": "m2-task230-e1d38cfa36224df1a2cf597a257ab5ad",
+      "source_session": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task230--/m2-task230-e1d38cfa36224df1a2cf597a257ab5ad/session.jsonl",
+      "source_directory": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task230",
+      "source_main_steps": 24,
+      "source_tool_calls": 36,
+      "source_tool_counts": {
+        "read": 15,
+        "grep": 18,
+        "edit": 3
+      },
+      "source_wmx3_submissions": 0,
+      "task_body_empty": true,
+      "program_changed_from_template": true,
+      "program_anchors": [
+        {
+          "text": "const std::vector<int> Axes{5, 6, 3};",
+          "lines": [
+            60
+          ]
+        },
+        {
+          "text": "AdvancedMotion Wmx3Lib_adv{&Wmx3Lib};",
+          "lines": [
+            72
+          ]
+        },
+        {
+          "text": "// Add task-specific helper functions and data declarations here.",
+          "lines": [
+            569
+          ]
+        }
+      ],
+      "source_task_file": "datasets/unified/230_Task.json",
+      "source_task_sha256": "0536b7f64c2aa6325e9f0a377a7bbdd3d8045b1fca7d876d908c52d94313cdff",
+      "source_program_sha256": "93396cc9313fe8f2984eeccaef531145a7d98a94f61c1945a4553152acbe275b",
+      "source_session_sha256": "bf9018d4844f9fd2e41ffcfca449d2ac536aafe5a9e5509b02322c3b909d98cf",
+      "api_documents": [
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "6fda10cfd5b08715eeaf6e831642bd83d1ef52fc60d51ad78453580da0fa6a77",
+      "translation_source": "experiment/M2/prompts/training_remaining3_guidance/task230_resume_zh.txt",
+      "translation_source_sha256": "8b987bc70710094fcc8a85b0f95cca08426af331c7bc0b6782917e380a058b10",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "task230_resume_en.txt",
+      "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/training_remaining3_guidance/guidance_manifest.json"
+    },
+    {
+      "task_id": 232,
+      "axes": [
+        7,
+        8,
+        5
+      ],
+      "velocity": 280,
+      "acceleration": 2000,
+      "deceleration": 2000,
+      "source_state": "program_identical_to_template_no_code_mutations",
+      "next_action": "Set Axes and module, implement 18-forward plus18-reverse path, use known status fields and bounded Wait, then submit.",
+      "session_id": "m2-task232-3c39ed6066c24859b523b55711c55f0e",
+      "source_session": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232/harness_sessions/--Users-hu-Documents-study-MCCoder~0020Agent-v4-~8FD0~884C~7ED3~679C-M2-~8BAD~7EC3~8865~8DD17~9898-runs-deepseek-v4-flash-M2-task232--/m2-task232-3c39ed6066c24859b523b55711c55f0e/session.jsonl",
+      "source_directory": "运行结果/M2/训练补跑7题/runs/deepseek-v4-flash-M2/task232",
+      "source_main_steps": 24,
+      "source_tool_calls": 36,
+      "source_tool_counts": {
+        "read": 13,
+        "grep": 23
+      },
+      "source_wmx3_submissions": 0,
+      "task_body_empty": true,
+      "program_changed_from_template": false,
+      "program_anchors": [
+        {
+          "text": "const std::vector<int> Axes{};",
+          "lines": [
+            59
+          ]
+        },
+        {
+          "text": "// Add task-specific helper functions and data declarations here.",
+          "lines": [
+            566
+          ]
+        },
+        {
+          "text": "    // Insert generated task code here. Check every WMX3 return code, wait for",
+          "lines": [
+            571
+          ]
+        }
+      ],
+      "source_task_file": "datasets/unified/232_Task.json",
+      "source_task_sha256": "dbf91cf32590e8c1ce6bb9959ca58abcec1c8b9a10b3f4769b3bce43b3970be3",
+      "source_program_sha256": "dc1e1cbc28f4dd5059d54e345e48a51d52e8481369c24de63098306d039eab33",
+      "source_session_sha256": "c5ee8a3451ce868fba5fa40f076af145a967cc8384d82f06dd9d49e3203647ed",
+      "api_documents": [
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/PathIntpl3DCommand.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/StartPathIntpl3DPos.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AdvMotion/CreatePathIntplBuffer.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/constants/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Profile/SetupTrapezoidal.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/AxisSelection/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/Motion/Wait.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/CoreMotionAxisStatus/_overview.md",
+        "wmx3_kb/grep_docs/api/wmx3Api/OperationState/_overview.md"
+      ],
+      "language": "en",
+      "status": "english_translation_prepared_not_executed",
+      "prompt_sha256": "f5293dc0bb7dfa78f1e06e9f15bb50b74f99284a20abe970167c1cabb27c44c2",
+      "translation_source": "experiment/M2/prompts/training_remaining3_guidance/task232_resume_zh.txt",
+      "translation_source_sha256": "baa88e0a26c33fa8202546012b07033a94fbd6dea2b6d101521cd4b383187fe9",
+      "guidance_injected": false,
+      "model_calls_for_translation": 0,
+      "vm_submissions_for_translation": 0,
+      "prompt_file": "task232_resume_en.txt",
+      "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/training_remaining3_guidance/guidance_manifest.json"
+    }
+  ],
+  "guidance_injected": false,
+  "original_code_and_sessions_preserved": true,
+  "runtime_code_changed": false,
+  "external_model_api_calls": 0,
+  "embedding_calls": 0,
+  "vm_submissions": 0,
+  "actual_main_model_calls": 0,
+  "actual_compaction_calls": 0,
+  "actual_wmx3_submissions": 0,
+  "historical_execution_manifest": "experiment/M2/prompts/archive/chinese_guidance_before_english/training_remaining3_guidance/guidance_manifest.json"
+}

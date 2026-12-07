@@ -1,0 +1,47 @@
+# wmx3Api::Home::SetCommandPos
+
+SDK version: 3.7
+
+Reference edition: sdk37-r3
+Target SDK: 3.7 project environment
+
+
+Kind: method family
+Owner: wmx3Api::Home
+
+Aliases:
+- wmx3Api::Home::SetCommandPos
+- SetCommandPos
+- WMX3APIFUNC SetCommandPos(int axis, double position);
+- wmx3Api::Home
+- Home
+
+## Signatures
+
+```cpp
+WMX3APIFUNC SetCommandPos ( int axis , double position )
+```
+
+## Documentation
+
+```cpp
+WMX3APIFUNC SetCommandPos ( int axis , double position )
+```
+
+Source: classwmx3_api_1_1_home.html#a8b101dfc9690613ae0186125a42281d1
+
+Set the current command position of the axis to the specified value.
+
+Parameters [in] axis The axis to set the command position of. [in] position The value to set the axis command position to.
+
+Remarks
+
+This function will set the current command position of the specified axis to the specified value by shifting the home position. The axis will not move during this operation (the command sent to the servo will remain the same).
+
+The specified axis must be in Idle state before calling this function. This function can be called for sync master axes or sync slave axes (in which case the axis will be in Sync instead of Idle ).
+
+If the API Wait Until Motion Start parameter is enabled, this function will not return until after the next cycle, when the home position has been updated. Motion functions can be called after this function returns, and the target positions
+will be calculated correctly based on the updated home position. If the API Wait Until Motion Start parameter is disabled, the user must wait until the next cycle and verify that the home position has been updated using the GetStatus
+function before calling motion functions. See Function Calls to blocking for additional information.
+
+See also Tutorial 4-2: Set coordinates

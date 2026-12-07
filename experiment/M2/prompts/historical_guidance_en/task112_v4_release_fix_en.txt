@@ -1,0 +1,7 @@
+Task 112 v4 supplemental guidance: Connect the existing Halt-then-free helper and verify immediately
+
+The actual run compiled and printed "API buffer executed 3 of 3 blocks" and "Axis 2 posCmd=150 opState=0", establishing that first-phase buffer-drain and endpoint checks worked. It then returned 295 at FreeApiBuffer(after phase 1) because the buffer remained in execution state. The SDK explicitly disallows Free on an executing buffer: drained does not mean Halted.
+
+Program.cpp now contains FreeTaskBuffer and FreeTaskBufferNoThrow, but Phase1 still directly calls CheckApi(FreeApiBuffer) after WaitForApiBufferToFinish and WaitForAxisSettled. Replace that call site with FreeTaskBuffer(apiBuffer,"after phase 1"). In FreeTaskBuffer, check Halt first, then use the already implemented bounded release retries. Do not ignore a required Halt error. Exceptional cleanup may use NoThrow, without letting undefined-event cleanup warnings hide the primary failure.
+
+This round permits at most 3 model Steps. Keep all other task logic and real logging. Make only the targeted call-site and required return-code changes, then immediately verify with wmx3_submit. Do not resume broad searches or rewrite the program. Success requires Axis1=80, Axis2=410, Axis3=110 and the high/low pulse on output1.2, not merely the first motion.

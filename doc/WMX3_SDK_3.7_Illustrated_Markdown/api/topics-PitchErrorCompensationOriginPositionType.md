@@ -1,0 +1,3 @@
+# PitchErrorCompensationOriginPositionType
+
+- [wmx3Api::PitchErrorCompensationOriginPositionType](wmx3Api/PitchErrorCompensationOriginPositionType/_overview.md)
